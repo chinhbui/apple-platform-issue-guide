@@ -7,6 +7,14 @@
     {"name":"framework/network","color":"6F42C1","description":"Apple networking framework or API","aliases":["framework:network"]},
     {"name":"framework/uikit","color":"B392F0","description":"Apple UIKit framework","aliases":["framework:uikit"]},
 
+    {"name":"player/avplayer","color":"7B61A8","description":"Native AVPlayer playback engine, including AVQueuePlayer","aliases":[]},
+    {"name":"player/avqueueplayer","color":"7B61A8","description":"AVQueuePlayer-specific queue and item-transition behavior","aliases":[]},
+    {"name":"player/shaka","color":"7B61A8","description":"Shaka Player","aliases":[]},
+    {"name":"player/hlsjs","color":"7B61A8","description":"hls.js","aliases":[]},
+    {"name":"player/videojs","color":"7B61A8","description":"Video.js","aliases":[]},
+    {"name":"player/react-native-video","color":"7B61A8","description":"react-native-video wrapper","aliases":[]},
+    {"name":"player/safari-native","color":"7B61A8","description":"Safari native HTML media / HLS playback, distinct from AVPlayer API","aliases":[]},
+
     {"name":"area/hls","color":"1D76DB","description":"HTTP Live Streaming","aliases":["area:hls"]},
     {"name":"area/ll-hls","color":"1D76DB","description":"Low-Latency HLS","aliases":["area:ll-hls"]},
     {"name":"area/fairplay","color":"1D76DB","description":"FairPlay Streaming","aliases":["area:fairplay"]},
