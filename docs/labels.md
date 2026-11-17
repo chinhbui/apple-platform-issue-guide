@@ -22,6 +22,20 @@ Which Apple framework or API surface is involved?
 
 Framework labels use blue.
 
+## Player
+
+Which named playback implementation or player wrapper is directly implicated or explicitly compared in the investigation?
+
+- `player/avplayer` — Native AVPlayer playback engine, including AVQueuePlayer
+- `player/avqueueplayer` — AVQueuePlayer-specific queue and item-transition behavior
+- `player/shaka` — Shaka Player
+- `player/hlsjs` — hls.js
+- `player/videojs` — Video.js
+- `player/react-native-video` — react-native-video wrapper
+- `player/safari-native` — Safari native HTML media / HLS playback, distinct from AVPlayer API
+
+Player labels share a purple color. Use `player/avplayer` for the native AVPlayer family and additionally `player/avqueueplayer` for queue-specific cases. Use `player/safari-native` only when native Safari playback is explicitly observed or its resource ownership is investigated; Safari as a browser environment alone is not enough. Multiple player labels can identify meaningful observed comparisons or wrappers; they do not mean every named player is affected. Do not infer a player solely from an Apple framework, a suggested diagnostic control, or an unexecuted test. Leave the player family unset for player-independent framework, DRM, or authoring issues.
+
 ## Area
 
 Which technical domain is involved?
