@@ -11,3 +11,5 @@ The independently packaged kit was checked before publication.
 - Published JavaScript syntax, Markdown links, bounded artifact inventory and sensitive/local-path scan checked. No downloaded source trees, npm dependencies, compiled bundles, public demo JWTs or private device metadata are committed.
 
 The original playback/scoped-source measurements are retained separately in per-issue reports. This packaging check does not expand their Safari/device scope or claim that every helper was rerun on every OS.
+
+Whitespace validation applies to authored helpers/documentation. Embedded diff/log formats and byte-preserved issue54 before.js/after.js are excluded; their existing EOF/context whitespace is intentionally retained.

@@ -11,3 +11,5 @@ Saved logs are historical observations. Personal filesystem prefixes are replace
 Reproduction helpers were made portable for this publication. Original recorded test counts refer to the recorded runs; rerun results should be recorded separately with their browser/OS versions. Unit regressions, real playback and unresolved field reports are distinct evidence scopes.
 
 The included TS fixtures are generated FFmpeg testsrc2 outputs with their commands/audits; no FairPlay keys or protected movie segments are included.
+
+Archival patches, raw logs and the two pinned issue54 source snapshots preserve original whitespace, including context-only patch lines and final blank lines. Whitespace checks for new helpers/docs exclude those byte-preserved artifacts.
