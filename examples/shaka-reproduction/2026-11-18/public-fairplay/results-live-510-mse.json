@@ -1,0 +1,78 @@
+{
+  "run": "live-510-mse",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.3.1 Safari/605.1.15",
+  "version": "v5.1.0",
+  "rows": [
+    {
+      "at": 346,
+      "kind": "airplay.availability",
+      "availability": "not-available"
+    },
+    {
+      "at": 466,
+      "kind": "airplay.availability",
+      "availability": "available"
+    },
+    {
+      "at": 4204,
+      "kind": "load.start"
+    },
+    {
+      "at": 4208,
+      "kind": "shaka.buffering",
+      "buffering": true
+    },
+    {
+      "at": 4209,
+      "kind": "network.request",
+      "type": 0
+    },
+    {
+      "at": 4754,
+      "kind": "network.response",
+      "type": 0,
+      "status": 200
+    },
+    {
+      "at": 4762,
+      "kind": "network.request",
+      "type": 0
+    },
+    {
+      "at": 4762,
+      "kind": "network.request",
+      "type": 0
+    },
+    {
+      "at": 4935,
+      "kind": "network.response",
+      "type": 0,
+      "status": 200
+    },
+    {
+      "at": 4937,
+      "kind": "network.request",
+      "type": 1
+    },
+    {
+      "at": 5279,
+      "kind": "network.response",
+      "type": 0,
+      "status": 200
+    },
+    {
+      "at": 5283,
+      "kind": "shaka.buffering",
+      "buffering": false
+    },
+    {
+      "at": 5284,
+      "kind": "failure",
+      "code": 4040,
+      "name": null
+    }
+  ],
+  "state": "failed",
+  "fixture": "Tears of Steel (HLS AVC - FairPlay - SingleKey)",
+  "mode": "modern"
+}

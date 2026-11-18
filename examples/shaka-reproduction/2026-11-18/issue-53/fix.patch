@@ -1,0 +1,67 @@
+From 4ec2abd55f80d7d8ec1605b78396b8297c913a49 Mon Sep 17 00:00:00 2001
+From: karimlaham <karim.laham@anghami.com>
+Date: Thu, 12 Nov 2026 11:57:41 +0400
+Subject: [PATCH] fix(DRM): Close sessions dropped after a failed
+ generateRequest
+
+Fixes #10953
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+---
+ lib/drm/drm_engine.js       |  4 ++++
+ test/drm/drm_engine_unit.js | 27 +++++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+)
+
+diff --git a/lib/drm/drm_engine.js b/lib/drm/drm_engine.js
+index 0599c7ee5b..084f325d23 100644
+--- a/lib/drm/drm_engine.js
++++ b/lib/drm/drm_engine.js
+@@ -1488,6 +1488,10 @@ shaka.drm.DrmEngine = class {
+       goog.asserts.assert(error instanceof Error, 'Wrong error type!');
+ 
+       this.activeSessions_.delete(session);
++      // Close it too: closeOpenSessions_() only closes the sessions still in
++      // activeSessions_, so the CDM would keep it open until the page
++      // unloads.
++      this.closeSession_(session);
+ 
+       // This may be supplied by some polyfills.
+       /** @type {MediaKeyError} */
+diff --git a/test/drm/drm_engine_unit.js b/test/drm/drm_engine_unit.js
+index 126e69548c..9a2af4c96b 100644
+--- a/test/drm/drm_engine_unit.js
++++ b/test/drm/drm_engine_unit.js
+@@ -1423,6 +1423,33 @@ describe('DrmEngine', () => {
+           message, nativeError, undefined));
+     });
+ 
++    it('closes a session whose generateRequest fails', async () => {
++      // Set up an init data override in the manifest to get an immediate call
++      // to generateRequest:
++      const initData1 = new Uint8Array(5);
++
++      tweakDrmInfos((drmInfos) => {
++        drmInfos[0].initData = [
++          {initData: initData1, initDataType: 'cenc', keyId: null},
++        ];
++      });
++
++      // Fail generateRequest.
++      const session1 = createMockSession();
++      session1.generateRequest.and.returnValue(
++          Promise.reject(new Error('whoops!')));
++      mockMediaKeys.createSession.and.returnValue(session1);
++
++      onErrorSpy.and.stub();
++      await initAndAttach();
++      await Util.shortDelay();
++
++      // The failed session is dropped.  Dropping it must close it, since
++      // destroy() only closes the sessions it still tracks.
++      expect(onErrorSpy).toHaveBeenCalled();
++      expect(session1.close).toHaveBeenCalled();
++    });
++
+     it('should throw a OFFLINE_SESSION_REMOVED error', async () => {
+       // Given persistent session is not available
+       session1.load.and.returnValue(false);

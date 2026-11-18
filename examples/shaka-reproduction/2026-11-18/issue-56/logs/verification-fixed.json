@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "name": "Build inputs match pinned Git commit",
+      "status": "PASS"
+    },
+    {
+      "name": "Executed bundle hash matches compiled artifact",
+      "status": "PASS"
+    },
+    {
+      "name": "Fresh affected-release control reproduces 3018 on 1.ts",
+      "status": "PASS"
+    },
+    {
+      "name": "Integrated fixed AVC playback ends with 100 frames and continuous buffer",
+      "status": "PASS"
+    },
+    {
+      "name": "Fixed AVC warm/cold/seek cases have no player/page/media errors or timeout",
+      "status": "PASS"
+    },
+    {
+      "name": "Cold load and warmed seek reach requested 1.2 s position",
+      "status": "PASS"
+    },
+    {
+      "name": "Served media bytes match original audited fixtures",
+      "status": "PASS"
+    }
+  ],
+  "unresolved": [
+    {
+      "name": "HEVC picture completeness",
+      "status": "OPEN",
+      "observation": {
+        "ended": true,
+        "frames": 92,
+        "buffered": [
+          [
+            0.08,
+            1.92
+          ],
+          [
+            2.24,
+            4.24
+          ]
+        ]
+      },
+      "reason": "No 3018, but fewer than 100 reported video frames and a buffer gap; not accepted as a full HEVC pass."
+    }
+  ]
+}

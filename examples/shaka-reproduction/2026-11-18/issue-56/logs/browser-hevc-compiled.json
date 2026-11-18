@@ -1,0 +1,1677 @@
+{
+  "date": "2026-11-18T02:09:29.255Z",
+  "commit": "ed8e14db624bea92239f46ec24fa319149e20699",
+  "build": {
+    "path": "private-source/dist/shaka-player.hevc-continuity.js",
+    "sha256": "a39f34a1186f0ad176b8257461c7d71021536b442e7d231f6c105f22bcea79e9"
+  },
+  "browser": "158.0.8127.36",
+  "results": [
+    {
+      "name": "release-avc-warm",
+      "bundle": "sources/shaka-5.2.12.js",
+      "fixture": "exact",
+      "start": 0,
+      "capability": {
+        "avc": true,
+        "hevc": true
+      },
+      "timedOut": false,
+      "events": [
+        {
+          "event": "version",
+          "version": "v5.2.12"
+        },
+        {
+          "event": "loadResolved",
+          "wall": 85.1000000005588,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": []
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 705,
+          "wall": 87.40000000037253,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": []
+        },
+        {
+          "event": "waiting",
+          "wall": 87.5,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [],
+          "error": null
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 6715,
+          "wall": 87.90000000037253,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": []
+        },
+        {
+          "event": "updateend",
+          "wall": 87.90000000037253,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": []
+        },
+        {
+          "event": "loadedmetadata",
+          "wall": 88.29999999981374,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.081,
+              1.081
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "updateend",
+          "wall": 88.6000000005588,
+          "time": 0.081,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.081,
+              1.081
+            ]
+          ]
+        },
+        {
+          "event": "seeking",
+          "wall": 88.70000000018626,
+          "time": 0.081,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.081,
+              1.081
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "seeked",
+          "wall": 132.90000000037253,
+          "time": 0.0811,
+          "duration": 4.12,
+          "ready": 4,
+          "ended": false,
+          "frames": 4,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.081,
+              1.081
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "playing",
+          "wall": 133.1000000005588,
+          "time": 0.0812,
+          "duration": 4.12,
+          "ready": 4,
+          "ended": false,
+          "frames": 4,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.081,
+              1.081
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "waiting",
+          "wall": 1014.2000000001863,
+          "time": 0.962,
+          "duration": 4.12,
+          "ready": 2,
+          "ended": false,
+          "frames": 23,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.081,
+              1.081
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "shakaError",
+          "code": 3018,
+          "data": [
+            "http://127.0.0.1:18705/fixtures/exact/1.ts"
+          ],
+          "severity": 2,
+          "wall": 1123,
+          "time": 0.962,
+          "duration": 4.12,
+          "ready": 2,
+          "ended": false,
+          "frames": 23,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.081,
+              1.081
+            ]
+          ]
+        }
+      ],
+      "final": {
+        "wall": 1140.1000000005588,
+        "time": 0.962,
+        "duration": 4.12,
+        "ready": 2,
+        "ended": false,
+        "frames": 23,
+        "dropped": 0,
+        "buffered": [
+          [
+            0.081,
+            1.081
+          ]
+        ]
+      },
+      "consoleLog": [],
+      "pageErrors": []
+    },
+    {
+      "name": "fixed-avc-warm",
+      "bundle": "private-source/dist/shaka-player.hevc-continuity.js",
+      "fixture": "exact",
+      "start": 0,
+      "capability": {
+        "avc": true,
+        "hevc": true
+      },
+      "timedOut": false,
+      "events": [
+        {
+          "event": "version",
+          "version": "5.3.0-npm-dirty"
+        },
+        {
+          "event": "loadResolved",
+          "wall": 83.40000000037253,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": []
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 705,
+          "wall": 85.90000000037253,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": []
+        },
+        {
+          "event": "waiting",
+          "wall": 86,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [],
+          "error": null
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 6715,
+          "wall": 86.40000000037253,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": []
+        },
+        {
+          "event": "updateend",
+          "wall": 86.5,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": []
+        },
+        {
+          "event": "loadedmetadata",
+          "wall": 87,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              1.08
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "updateend",
+          "wall": 87.5,
+          "time": 0.08,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              1.08
+            ]
+          ]
+        },
+        {
+          "event": "seeking",
+          "wall": 87.5,
+          "time": 0.08,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              1.08
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 7266,
+          "wall": 87.90000000037253,
+          "time": 0.08,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              1.08
+            ]
+          ]
+        },
+        {
+          "event": "updateend",
+          "wall": 88.5,
+          "time": 0.08,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              2.08
+            ]
+          ]
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 7612,
+          "wall": 90.90000000037253,
+          "time": 0.08,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 1,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              2.08
+            ]
+          ]
+        },
+        {
+          "event": "updateend",
+          "wall": 91.1000000005588,
+          "time": 0.08,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 1,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              3
+            ]
+          ]
+        },
+        {
+          "event": "seeked",
+          "wall": 91.5,
+          "time": 0.0801,
+          "duration": 4.12,
+          "ready": 4,
+          "ended": false,
+          "frames": 4,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              3
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "playing",
+          "wall": 91.5,
+          "time": 0.0801,
+          "duration": 4.12,
+          "ready": 4,
+          "ended": false,
+          "frames": 4,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              3
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 6865,
+          "wall": 92.6000000005588,
+          "time": 0.0811,
+          "duration": 4.12,
+          "ready": 4,
+          "ended": false,
+          "frames": 4,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              3
+            ]
+          ]
+        },
+        {
+          "event": "updateend",
+          "wall": 92.70000000018626,
+          "time": 0.0813,
+          "duration": 4.12,
+          "ready": 4,
+          "ended": false,
+          "frames": 4,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              4.08
+            ]
+          ]
+        },
+        {
+          "event": "ended",
+          "wall": 4093.5,
+          "time": 4.08,
+          "duration": 4.08,
+          "ready": 4,
+          "ended": true,
+          "frames": 100,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              4.08
+            ]
+          ],
+          "error": null
+        }
+      ],
+      "final": {
+        "wall": 4101,
+        "time": 4.08,
+        "duration": 4.08,
+        "ready": 4,
+        "ended": true,
+        "frames": 100,
+        "dropped": 0,
+        "buffered": [
+          [
+            0.08,
+            4.08
+          ]
+        ]
+      },
+      "consoleLog": [],
+      "pageErrors": []
+    },
+    {
+      "name": "fixed-avc-cold-1.2",
+      "bundle": "private-source/dist/shaka-player.hevc-continuity.js",
+      "fixture": "exact",
+      "start": 1.2,
+      "capability": {
+        "avc": true,
+        "hevc": true
+      },
+      "timedOut": false,
+      "events": [
+        {
+          "event": "version",
+          "version": "5.3.0-npm-dirty"
+        },
+        {
+          "event": "loadResolved",
+          "wall": 122.90000000037253,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": []
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 705,
+          "wall": 126.09999999962747,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": []
+        },
+        {
+          "event": "waiting",
+          "wall": 126.29999999981374,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [],
+          "error": null
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 6715,
+          "wall": 127.09999999962747,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": []
+        },
+        {
+          "event": "updateend",
+          "wall": 127.09999999962747,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": []
+        },
+        {
+          "event": "loadedmetadata",
+          "wall": 127.5,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              1.08
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "updateend",
+          "wall": 127.70000000018626,
+          "time": 1.2,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              1.08
+            ]
+          ]
+        },
+        {
+          "event": "seeking",
+          "wall": 127.79999999981374,
+          "time": 1.2,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              1.08
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 7266,
+          "wall": 128.20000000018626,
+          "time": 1.2,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              1.08
+            ]
+          ]
+        },
+        {
+          "event": "updateend",
+          "wall": 128.79999999981374,
+          "time": 1.2,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              2.08
+            ]
+          ]
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 7612,
+          "wall": 130.5,
+          "time": 1.2,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              2.08
+            ]
+          ]
+        },
+        {
+          "event": "updateend",
+          "wall": 130.70000000018626,
+          "time": 1.2,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              3
+            ]
+          ]
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 6865,
+          "wall": 131.70000000018626,
+          "time": 1.2,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              3
+            ]
+          ]
+        },
+        {
+          "event": "updateend",
+          "wall": 131.79999999981374,
+          "time": 1.2,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              4.08
+            ]
+          ]
+        },
+        {
+          "event": "seeked",
+          "wall": 137,
+          "time": 1.2001,
+          "duration": 4.08,
+          "ready": 4,
+          "ended": false,
+          "frames": 32,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              4.08
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "playing",
+          "wall": 137.09999999962747,
+          "time": 1.2002,
+          "duration": 4.08,
+          "ready": 4,
+          "ended": false,
+          "frames": 32,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              4.08
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "ended",
+          "wall": 3018.5,
+          "time": 4.08,
+          "duration": 4.08,
+          "ready": 4,
+          "ended": true,
+          "frames": 100,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              4.08
+            ]
+          ],
+          "error": null
+        }
+      ],
+      "final": {
+        "wall": 3025.4000000003725,
+        "time": 4.08,
+        "duration": 4.08,
+        "ready": 4,
+        "ended": true,
+        "frames": 100,
+        "dropped": 0,
+        "buffered": [
+          [
+            0.08,
+            4.08
+          ]
+        ]
+      },
+      "consoleLog": [],
+      "pageErrors": []
+    },
+    {
+      "name": "fixed-avc-seek-1.2",
+      "bundle": "private-source/dist/shaka-player.hevc-continuity.js",
+      "fixture": "exact",
+      "start": 0,
+      "seek": 1.2,
+      "capability": {
+        "avc": true,
+        "hevc": true
+      },
+      "timedOut": false,
+      "events": [
+        {
+          "event": "version",
+          "version": "5.3.0-npm-dirty"
+        },
+        {
+          "event": "loadResolved",
+          "wall": 89.3999999994412,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": []
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 705,
+          "wall": 91.59999999962747,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": []
+        },
+        {
+          "event": "waiting",
+          "wall": 91.79999999981374,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [],
+          "error": null
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 6715,
+          "wall": 92.20000000018626,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": []
+        },
+        {
+          "event": "updateend",
+          "wall": 92.20000000018626,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": []
+        },
+        {
+          "event": "loadedmetadata",
+          "wall": 92.5,
+          "time": 0,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              1.08
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "updateend",
+          "wall": 93.09999999962747,
+          "time": 0.08,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              1.08
+            ]
+          ]
+        },
+        {
+          "event": "seeking",
+          "wall": 93.09999999962747,
+          "time": 0.08,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              1.08
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 7266,
+          "wall": 94,
+          "time": 0.08,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              1.08
+            ]
+          ]
+        },
+        {
+          "event": "updateend",
+          "wall": 94.09999999962747,
+          "time": 0.08,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              2.08
+            ]
+          ]
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 7612,
+          "wall": 95.59999999962747,
+          "time": 0.08,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              2.08
+            ]
+          ]
+        },
+        {
+          "event": "updateend",
+          "wall": 95.79999999981374,
+          "time": 0.08,
+          "duration": 4.12,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              3
+            ]
+          ]
+        },
+        {
+          "event": "seeked",
+          "wall": 97.59999999962747,
+          "time": 0.0801,
+          "duration": 4.12,
+          "ready": 4,
+          "ended": false,
+          "frames": 4,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              3
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "playing",
+          "wall": 97.70000000018626,
+          "time": 0.0802,
+          "duration": 4.12,
+          "ready": 4,
+          "ended": false,
+          "frames": 4,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              3
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 6865,
+          "wall": 98.79999999981374,
+          "time": 0.0813,
+          "duration": 4.12,
+          "ready": 4,
+          "ended": false,
+          "frames": 4,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              3
+            ]
+          ]
+        },
+        {
+          "event": "updateend",
+          "wall": 98.8999999994412,
+          "time": 0.0814,
+          "duration": 4.12,
+          "ready": 4,
+          "ended": false,
+          "frames": 4,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              4.08
+            ]
+          ]
+        },
+        {
+          "event": "requestedSeek",
+          "target": 1.2,
+          "wall": 437.79999999981374,
+          "time": 0.4203,
+          "duration": 4.08,
+          "ready": 4,
+          "ended": false,
+          "frames": 13,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              4.08
+            ]
+          ]
+        },
+        {
+          "event": "seeking",
+          "wall": 438,
+          "time": 1.2,
+          "duration": 4.08,
+          "ready": 1,
+          "ended": false,
+          "frames": 13,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              4.08
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "waiting",
+          "wall": 438.09999999962747,
+          "time": 1.2,
+          "duration": 4.08,
+          "ready": 1,
+          "ended": false,
+          "frames": 13,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              4.08
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "seeked",
+          "wall": 445.5,
+          "time": 1.2001,
+          "duration": 4.08,
+          "ready": 4,
+          "ended": false,
+          "frames": 45,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              4.08
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "playing",
+          "wall": 445.5,
+          "time": 1.2002,
+          "duration": 4.08,
+          "ready": 4,
+          "ended": false,
+          "frames": 45,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              4.08
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "ended",
+          "wall": 3327.7999999998137,
+          "time": 4.08,
+          "duration": 4.08,
+          "ready": 4,
+          "ended": true,
+          "frames": 113,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              4.08
+            ]
+          ],
+          "error": null
+        }
+      ],
+      "final": {
+        "wall": 3342.7000000001863,
+        "time": 4.08,
+        "duration": 4.08,
+        "ready": 4,
+        "ended": true,
+        "frames": 113,
+        "dropped": 0,
+        "buffered": [
+          [
+            0.08,
+            4.08
+          ]
+        ]
+      },
+      "consoleLog": [],
+      "pageErrors": []
+    },
+    {
+      "name": "fixed-hevc-warm",
+      "bundle": "private-source/dist/shaka-player.hevc-continuity.js",
+      "fixture": "hevc",
+      "start": 0,
+      "capability": {
+        "avc": true,
+        "hevc": true
+      },
+      "timedOut": false,
+      "events": [
+        {
+          "event": "version",
+          "version": "5.3.0-npm-dirty"
+        },
+        {
+          "event": "loadResolved",
+          "wall": 93.3999999994412,
+          "time": 0,
+          "duration": 4.16,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": []
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 777,
+          "wall": 95.79999999981374,
+          "time": 0,
+          "duration": 4.16,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": []
+        },
+        {
+          "event": "waiting",
+          "wall": 96,
+          "time": 0,
+          "duration": 4.16,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [],
+          "error": null
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 8549,
+          "wall": 96.3999999994412,
+          "time": 0,
+          "duration": 4.16,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": []
+        },
+        {
+          "event": "updateend",
+          "wall": 96.3999999994412,
+          "time": 0,
+          "duration": 4.16,
+          "ready": 0,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": []
+        },
+        {
+          "event": "loadedmetadata",
+          "wall": 96.79999999981374,
+          "time": 0,
+          "duration": 4.16,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              0.92
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "updateend",
+          "wall": 97.09999999962747,
+          "time": 0.08,
+          "duration": 4.16,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              0.92
+            ]
+          ]
+        },
+        {
+          "event": "seeking",
+          "wall": 97.19999999925494,
+          "time": 0.08,
+          "duration": 4.16,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              0.92
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 7362,
+          "wall": 97.79999999981374,
+          "time": 0.08,
+          "duration": 4.16,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              0.92
+            ]
+          ]
+        },
+        {
+          "event": "updateend",
+          "wall": 97.8999999994412,
+          "time": 0.08,
+          "duration": 4.16,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              1.92
+            ]
+          ]
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 10592,
+          "wall": 100,
+          "time": 0.08,
+          "duration": 4.16,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              1.92
+            ]
+          ]
+        },
+        {
+          "event": "updateend",
+          "wall": 100.09999999962747,
+          "time": 0.08,
+          "duration": 4.16,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              2.92
+            ]
+          ]
+        },
+        {
+          "event": "appendBuffer",
+          "bytes": 7731,
+          "wall": 101.5,
+          "time": 0.08,
+          "duration": 4.16,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              2.92
+            ]
+          ]
+        },
+        {
+          "event": "updateend",
+          "wall": 101.69999999925494,
+          "time": 0.08,
+          "duration": 4.16,
+          "ready": 1,
+          "ended": false,
+          "frames": 0,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              4.08
+            ]
+          ]
+        },
+        {
+          "event": "seeked",
+          "wall": 103.19999999925494,
+          "time": 0.0801,
+          "duration": 4.08,
+          "ready": 4,
+          "ended": false,
+          "frames": 4,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              4.08
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "playing",
+          "wall": 103.29999999981374,
+          "time": 0.0801,
+          "duration": 4.08,
+          "ready": 4,
+          "ended": false,
+          "frames": 4,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              4.08
+            ]
+          ],
+          "error": null
+        },
+        {
+          "event": "ended",
+          "wall": 4105.5,
+          "time": 4.08,
+          "duration": 4.08,
+          "ready": 4,
+          "ended": true,
+          "frames": 100,
+          "dropped": 0,
+          "buffered": [
+            [
+              0.08,
+              4.08
+            ]
+          ],
+          "error": null
+        }
+      ],
+      "final": {
+        "wall": 4111.199999999255,
+        "time": 4.08,
+        "duration": 4.08,
+        "ready": 4,
+        "ended": true,
+        "frames": 100,
+        "dropped": 0,
+        "buffered": [
+          [
+            0.08,
+            4.08
+          ]
+        ]
+      },
+      "consoleLog": [],
+      "pageErrors": []
+    }
+  ],
+  "network": [
+    {
+      "url": "/sources/shaka-5.2.12.js",
+      "status": 200,
+      "bytes": 831369,
+      "sha256": "b22dfdba631104c48a654cb623b08b0f79e2d52c83c0e9b4b7cff54730b55894",
+      "wall": 1794967769411
+    },
+    {
+      "url": "/fixtures/exact/index.m3u8",
+      "status": 200,
+      "bytes": 205,
+      "sha256": "7ab4e2ec8e7075677448596114a180efe95d5d3ae1d85bca9b9f437a704d612f",
+      "wall": 1794967769462
+    },
+    {
+      "url": "/fixtures/exact/0.ts",
+      "status": 200,
+      "bytes": 9400,
+      "sha256": "c1064b8198254e3c4c9f53e9355105313e53a4f6f6e27d1f08afe091ea17071b",
+      "wall": 1794967769465
+    },
+    {
+      "url": "/fixtures/exact/1.ts",
+      "status": 200,
+      "bytes": 11280,
+      "sha256": "e7fc90382ec0a9132cdfec67a70bef49a9e5e855a926d4745d0b9b949d1483ee",
+      "wall": 1794967769475
+    },
+    {
+      "url": "/private-source/dist/shaka-player.hevc-continuity.js",
+      "status": 200,
+      "bytes": 996470,
+      "sha256": "a39f34a1186f0ad176b8257461c7d71021536b442e7d231f6c105f22bcea79e9",
+      "wall": 1794967770656
+    },
+    {
+      "url": "/fixtures/exact/index.m3u8",
+      "status": 200,
+      "bytes": 205,
+      "sha256": "7ab4e2ec8e7075677448596114a180efe95d5d3ae1d85bca9b9f437a704d612f",
+      "wall": 1794967770714
+    },
+    {
+      "url": "/fixtures/exact/0.ts",
+      "status": 200,
+      "bytes": 9400,
+      "sha256": "c1064b8198254e3c4c9f53e9355105313e53a4f6f6e27d1f08afe091ea17071b",
+      "wall": 1794967770716
+    },
+    {
+      "url": "/fixtures/exact/1.ts",
+      "status": 200,
+      "bytes": 11280,
+      "sha256": "e7fc90382ec0a9132cdfec67a70bef49a9e5e855a926d4745d0b9b949d1483ee",
+      "wall": 1794967770723
+    },
+    {
+      "url": "/fixtures/exact/2.ts",
+      "status": 200,
+      "bytes": 11092,
+      "sha256": "459430e3302b668441f7158914e8890dae00d40f40b610a9dedda84427ff429c",
+      "wall": 1794967770728
+    },
+    {
+      "url": "/fixtures/exact/3.ts",
+      "status": 200,
+      "bytes": 9964,
+      "sha256": "dc5ddfc983ee62980ad4ec57bb3235098c5f80213f7013625cbeb935cfcaa15f",
+      "wall": 1794967770730
+    },
+    {
+      "url": "/private-source/dist/shaka-player.hevc-continuity.js",
+      "status": 200,
+      "bytes": 996470,
+      "sha256": "a39f34a1186f0ad176b8257461c7d71021536b442e7d231f6c105f22bcea79e9",
+      "wall": 1794967775162
+    },
+    {
+      "url": "/fixtures/exact/index.m3u8",
+      "status": 200,
+      "bytes": 205,
+      "sha256": "7ab4e2ec8e7075677448596114a180efe95d5d3ae1d85bca9b9f437a704d612f",
+      "wall": 1794967775223
+    },
+    {
+      "url": "/fixtures/exact/0.ts",
+      "status": 200,
+      "bytes": 9400,
+      "sha256": "c1064b8198254e3c4c9f53e9355105313e53a4f6f6e27d1f08afe091ea17071b",
+      "wall": 1794967775227
+    },
+    {
+      "url": "/fixtures/exact/1.ts",
+      "status": 200,
+      "bytes": 11280,
+      "sha256": "e7fc90382ec0a9132cdfec67a70bef49a9e5e855a926d4745d0b9b949d1483ee",
+      "wall": 1794967775235
+    },
+    {
+      "url": "/fixtures/exact/2.ts",
+      "status": 200,
+      "bytes": 11092,
+      "sha256": "459430e3302b668441f7158914e8890dae00d40f40b610a9dedda84427ff429c",
+      "wall": 1794967775240
+    },
+    {
+      "url": "/fixtures/exact/3.ts",
+      "status": 200,
+      "bytes": 9964,
+      "sha256": "dc5ddfc983ee62980ad4ec57bb3235098c5f80213f7013625cbeb935cfcaa15f",
+      "wall": 1794967775242
+    },
+    {
+      "url": "/private-source/dist/shaka-player.hevc-continuity.js",
+      "status": 200,
+      "bytes": 996470,
+      "sha256": "a39f34a1186f0ad176b8257461c7d71021536b442e7d231f6c105f22bcea79e9",
+      "wall": 1794967778257
+    },
+    {
+      "url": "/fixtures/exact/index.m3u8",
+      "status": 200,
+      "bytes": 205,
+      "sha256": "7ab4e2ec8e7075677448596114a180efe95d5d3ae1d85bca9b9f437a704d612f",
+      "wall": 1794967778314
+    },
+    {
+      "url": "/fixtures/exact/0.ts",
+      "status": 200,
+      "bytes": 9400,
+      "sha256": "c1064b8198254e3c4c9f53e9355105313e53a4f6f6e27d1f08afe091ea17071b",
+      "wall": 1794967778317
+    },
+    {
+      "url": "/fixtures/exact/1.ts",
+      "status": 200,
+      "bytes": 11280,
+      "sha256": "e7fc90382ec0a9132cdfec67a70bef49a9e5e855a926d4745d0b9b949d1483ee",
+      "wall": 1794967778323
+    },
+    {
+      "url": "/fixtures/exact/2.ts",
+      "status": 200,
+      "bytes": 11092,
+      "sha256": "459430e3302b668441f7158914e8890dae00d40f40b610a9dedda84427ff429c",
+      "wall": 1794967778328
+    },
+    {
+      "url": "/fixtures/exact/3.ts",
+      "status": 200,
+      "bytes": 9964,
+      "sha256": "dc5ddfc983ee62980ad4ec57bb3235098c5f80213f7013625cbeb935cfcaa15f",
+      "wall": 1794967778329
+    },
+    {
+      "url": "/private-source/dist/shaka-player.hevc-continuity.js",
+      "status": 200,
+      "bytes": 996470,
+      "sha256": "a39f34a1186f0ad176b8257461c7d71021536b442e7d231f6c105f22bcea79e9",
+      "wall": 1794967781724
+    },
+    {
+      "url": "/fixtures/hevc/index.m3u8",
+      "status": 200,
+      "bytes": 205,
+      "sha256": "6054e1b79867619959f239eed71d41b893c547fe3fb6abbefadc4bf6034f87a4",
+      "wall": 1794967781781
+    },
+    {
+      "url": "/fixtures/hevc/0.ts",
+      "status": 200,
+      "bytes": 11656,
+      "sha256": "9441df8bd055a1fc405a5473661ca10370bcf78fe2d3f8f87e5c796ed3d18d2b",
+      "wall": 1794967781784
+    },
+    {
+      "url": "/fixtures/hevc/1.ts",
+      "status": 200,
+      "bytes": 10528,
+      "sha256": "23b9c033d9bed7e23207ad2dc04c901d4e599fa7f7073daaa56e3f6ee314ecd5",
+      "wall": 1794967781791
+    },
+    {
+      "url": "/fixtures/hevc/2.ts",
+      "status": 200,
+      "bytes": 13348,
+      "sha256": "6114e9c981311a4c27e6c2909fad3e1ef9b0732ff8b6cea3f54f93681ba7509e",
+      "wall": 1794967781796
+    },
+    {
+      "url": "/fixtures/hevc/3.ts",
+      "status": 200,
+      "bytes": 10904,
+      "sha256": "e7a651ca01420cae02b689298e5ecceff36c2a95c56104536031dd59857f81a4",
+      "wall": 1794967781797
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "state": "before",
+    "sequence": 0,
+    "explicit": false,
+    "match": true
+  },
+  {
+    "state": "before",
+    "sequence": 0,
+    "explicit": true,
+    "match": true
+  },
+  {
+    "state": "before",
+    "sequence": 2147483647,
+    "explicit": false,
+    "match": true
+  },
+  {
+    "state": "before",
+    "sequence": 2147483647,
+    "explicit": true,
+    "match": true
+  },
+  {
+    "state": "before",
+    "sequence": 2147483648,
+    "explicit": false,
+    "match": false
+  },
+  {
+    "state": "before",
+    "sequence": 2147483648,
+    "explicit": true,
+    "match": true
+  },
+  {
+    "state": "before",
+    "sequence": 3000000000,
+    "explicit": false,
+    "match": false
+  },
+  {
+    "state": "before",
+    "sequence": 3000000000,
+    "explicit": true,
+    "match": true
+  },
+  {
+    "state": "before",
+    "sequence": 4294967296,
+    "explicit": false,
+    "match": false
+  },
+  {
+    "state": "before",
+    "sequence": 4294967296,
+    "explicit": true,
+    "match": true
+  },
+  {
+    "state": "before",
+    "sequence": 4294967297,
+    "explicit": false,
+    "match": false
+  },
+  {
+    "state": "before",
+    "sequence": 4294967297,
+    "explicit": true,
+    "match": true
+  },
+  {
+    "state": "before",
+    "sequence": 9007199254740991,
+    "explicit": false,
+    "match": false
+  },
+  {
+    "state": "before",
+    "sequence": 9007199254740991,
+    "explicit": true,
+    "match": true
+  },
+  {
+    "state": "after",
+    "sequence": 0,
+    "explicit": false,
+    "match": true
+  },
+  {
+    "state": "after",
+    "sequence": 0,
+    "explicit": true,
+    "match": true
+  },
+  {
+    "state": "after",
+    "sequence": 2147483647,
+    "explicit": false,
+    "match": true
+  },
+  {
+    "state": "after",
+    "sequence": 2147483647,
+    "explicit": true,
+    "match": true
+  },
+  {
+    "state": "after",
+    "sequence": 2147483648,
+    "explicit": false,
+    "match": true
+  },
+  {
+    "state": "after",
+    "sequence": 2147483648,
+    "explicit": true,
+    "match": true
+  },
+  {
+    "state": "after",
+    "sequence": 3000000000,
+    "explicit": false,
+    "match": true
+  },
+  {
+    "state": "after",
+    "sequence": 3000000000,
+    "explicit": true,
+    "match": true
+  },
+  {
+    "state": "after",
+    "sequence": 4294967296,
+    "explicit": false,
+    "match": true
+  },
+  {
+    "state": "after",
+    "sequence": 4294967296,
+    "explicit": true,
+    "match": true
+  },
+  {
+    "state": "after",
+    "sequence": 4294967297,
+    "explicit": false,
+    "match": true
+  },
+  {
+    "state": "after",
+    "sequence": 4294967297,
+    "explicit": true,
+    "match": true
+  },
+  {
+    "state": "after",
+    "sequence": 9007199254740991,
+    "explicit": false,
+    "match": true
+  },
+  {
+    "state": "after",
+    "sequence": 9007199254740991,
+    "explicit": true,
+    "match": true
+  }
+]

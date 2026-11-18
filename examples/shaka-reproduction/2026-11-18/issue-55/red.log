@@ -1,0 +1,224 @@
+Running tests on: ChromeHeadless
+DUMP: [36m'User agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36'[39m
+ChromeHeadless - not connected
+[1A[2KDUMP: [36m'Platform support: {
+  "manifest": {
+    "application/dash+xml": true,
+    "video/vnd.mpeg.dash.mpd": true,
+    "application/x-mpegurl": true,
+    "application/vnd.apple.mpegurl": true,
+    "audio/x-mpegurl": true,
+    "video/x-matroska": true,
+    "video/matroska": true,
+    "audio/x-matroska": true,
+    "audio/matroska": true,
+    "application/msf": true,
+    "application/x-offline-manifest": true,
+    "application/x-test-manifest": true
+  },
+  "media": {
+    "video/mp4; codecs=\"avc1.42E01E\"": true,
+    "video/mp4": true,
+    "video/mp4; codecs=\"avc3.42E01E\"": true,
+    "video/mp4; codecs=\"hev1.1.6.L93.90\"": false,
+    "video/mp4; codecs=\"hvc1.1.6.L93.90\"": false,
+    "video/mp4; codecs=\"hev1.2.4.L153.B0\"; eotf=\"smpte2084\"": false,
+    "video/mp4; codecs=\"hvc1.2.4.L153.B0\"; eotf=\"smpte2084\"": false,
+    "video/mp4; codecs=\"hvc1.2.20000000.L153.B0\"": false,
+    "video/mp4; codecs=\"hvc1.2.4.L120.b0\"": false,
+    "video/mp4; codecs=\"hvc1.2.4.L123.b0\"": false,
+    "video/mp4; codecs=\"vp9\"": false,
+    "video/mp4; codecs=\"vp09.00.10.08\"": true,
+    "video/mp4; codecs=\"av01.0.01M.08\"": true,
+    "video/mp4; codecs=\"av01.0.31M.10.0.111.09.16.09.0\"": true,
+    "video/mp4; codecs=\"av01.0.31M.10.0.112.09.18.09.0\"": true,
+    "video/mp4; codecs=\"dvh1.05.01\"": false,
+    "video/mp4; codecs=\"dvh1.08.01\"": false,
+    "video/mp4; codecs=\"dav1.10.01\"": false,
+    "video/mp4; codecs=\"dvh1.20.01\"": false,
+    "audio/mp4; codecs=\"mp4a.40.2\"": true,
+    "audio/mp4": true,
+    "audio/mp4; codecs=\"ac-3\"": false,
+    "audio/mp4; codecs=\"ec-3\"": false,
+    "audio/mp4; codecs=\"ac-4.02.01.03\"": false,
+    "audio/mp4; codecs=\"opus\"": true,
+    "audio/mp4; codecs=\"flac\"": true,
+    "audio/mp4; codecs=\"mp3\"": false,
+    "audio/mp4; codecs=\"mp4a.6B\"": false,
+    "audio/mp4; codecs=\"mp4a.69\"": false,
+    "audio/mp4; codecs=\"dtsc\"": false,
+    "audio/mp4; codecs=\"dtse\"": false,
+    "audio/mp4; codecs=\"dtsx\"": false,
+    "audio/mp4; codecs=\"apac.31.00\"": false,
+    "audio/mp4; codecs=\"iamf.000.000.Opus\"": true,
+    "audio/mp4; codecs=\"iamf.000.000.mp4a.40.2\"": true,
+    "audio/mp4; codecs=\"iamf.000.000.fLaC\"": true,
+    "audio/mp4; codecs=\"iamf.000.000.ipcm\"": true,
+    "video/webm; codecs=\"vp8\"": true,
+    "video/webm": true,
+    "video/webm; codecs=\"vp9\"": true,
+    "video/webm; codecs=\"vp09.00.10.08\"": true,
+    "audio/webm; codecs=\"vorbis\"": true,
+    "audio/webm": true,
+    "audio/webm; codecs=\"opus\"": true,
+    "video/mp2t; codecs=\"avc1.42E01E\"": true,
+    "video/mp2t": true,
+    "video/mp2t; codecs=\"avc3.42E01E\"": true,
+    "video/mp2t; codecs=\"hvc1.1.6.L93.90\"": false,
+    "video/mp2t; codecs=\"mp4a.40.2\"": true,
+    "video/mp2t; codecs=\"ac-3\"": false,
+    "video/mp2t; codecs=\"ec-3\"": false,
+    "text/vtt": true,
+    "application/mp4; codecs=\"wvtt\"": true,
+    "application/mp4": true,
+    "application/ttml+xml": true,
+    "application/mp4; codecs=\"stpp\"": true,
+    "audio/aac": true,
+    "audio/ac3": false,
+    "audio/ec3": false,
+    "audio/mpeg": true
+  },
+  "drm": {
+    "org.w3.clearkey": {
+      "persistentState": false,
+      "encryptionSchemes": [
+        "cenc",
+        "cbcs"
+      ],
+      "videoRobustnessLevels": [],
+      "audioRobustnessLevels": [],
+      "minHdcpVersions": [
+        "1.0",
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "2.0",
+        "2.1",
+        "2.2",
+        "2.3"
+      ]
+    },
+    "com.widevine.alpha": {
+      "persistentState": false,
+      "encryptionSchemes": [
+        "cenc",
+        "cbcs"
+      ],
+      "videoRobustnessLevels": [
+        "SW_SECURE_CRYPTO",
+        "SW_SECURE_DECODE"
+      ],
+      "audioRobustnessLevels": [
+        "SW_SECURE_CRYPTO"
+      ],
+      "minHdcpVersions": []
+    },
+    "com.microsoft.playready": null,
+    "com.microsoft.playready.hardware": null,
+    "com.microsoft.playready.recommendation": null,
+    "com.microsoft.playready.recommendation.3000": null,
+    "com.microsoft.playready.recommendation.3000.clearlead": null,
+    "com.chromecast.playready": null,
+    "com.apple.fps.1_0": null,
+    "com.apple.fps": null,
+    "com.huawei.wiseplay": null
+  },
+  "hardwareResolution": {
+    "width": null,
+    "height": null
+  },
+  "offline": true
+}'[39m
+ChromeHeadless - not connected
+[1A[2KDUMP: [36m'Platform support check took 107 ms.'[39m
+ChromeHeadless - not connected
+[1A[2KDUMP: [36m'Device: Chrome v158; Type: DESKTOP'[39m
+ChromeHeadless - not connected
+[1A[2KChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7): Executed 0 of 5208[32m SUCCESS[39m (0 secs / 0 secs) (5208 left)
+[1A[2K[31mChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7) NetworkingEngine retry with a stream data callback does not deliver the same bytes again on retry FAILED[39m
+	Expected $[1].length = 10 to equal 6.
+	Expected $[1][0] = 0 to equal 4.
+	Expected $[1][1] = 1 to equal 5.
+	Expected $[1][2] = 2 to equal 6.
+	Expected $[1][3] = 3 to equal 7.
+	Expected $[1][4] = 4 to equal 8.
+	Expected $[1][5] = 5 to equal 9.
+	Unexpected $[1][6] = 6 in array.
+	Unexpected $[1][7] = 7 in array.
+	Unexpected $[1][8] = 8 in array.
+	Unexpected $[1][9] = 9 in array.
+	Error: Expected $[1].length = 10 to equal 6.
+	Expected $[1][0] = 0 to equal 4.
+	Expected $[1][1] = 1 to equal 5.
+	Expected $[1][2] = 2 to equal 6.
+	Expected $[1][3] = 3 to equal 7.
+	Expected $[1][4] = 4 to equal 8.
+	Expected $[1][5] = 5 to equal 9.
+	Unexpected $[1][6] = 6 in array.
+	Unexpected $[1][7] = 7 in array.
+	Unexpected $[1][8] = 8 in array.
+	Unexpected $[1][9] = 9 in array.
+	    at <Jasmine>
+	    at UserContext.<anonymous> (test/net/networking_engine_unit.js:169:26)
+ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7): Executed 1 of 5208[31m (1 FAILED)[39m (skipped 3002) (0 secs / 0.003 secs) (2205 left)
+[1A[2K[31mChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7) NetworkingEngine retry with a stream data callback skips delivered bytes across chunk boundaries FAILED[39m
+	Expected $.length = 5 to equal 4.
+	Expected $[2].length = 3 to equal 1.
+	Expected $[2][0] = 0 to equal 5.
+	Unexpected $[2][1] = 1 in array.
+	Unexpected $[2][2] = 2 in array.
+	Expected $[3].length = 3 to equal 1.
+	Expected $[3][0] = 3 to equal 6.
+	Unexpected $[3][1] = 4 in array.
+	Unexpected $[3][2] = 5 in array.
+	Unexpected $[4] = [ 6 ] in array.
+	Error: Expected $.length = 5 to equal 4.
+	Expected $[2].length = 3 to equal 1.
+	Expected $[2][0] = 0 to equal 5.
+	Unexpected $[2][1] = 1 in array.
+	Unexpected $[2][2] = 2 in array.
+	Expected $[3].length = 3 to equal 1.
+	Expected $[3][0] = 3 to equal 6.
+	Unexpected $[3][1] = 4 in array.
+	Unexpected $[3][2] = 5 in array.
+	Unexpected $[4] = [ 6 ] in array.
+	    at <Jasmine>
+	    at UserContext.<anonymous> (test/net/networking_engine_unit.js:178:26)
+ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7): Executed 2 of 5208[31m (2 FAILED)[39m (skipped 3002) (0 secs / 0.003 secs) (2204 left)
+[1A[2K[31mChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7) NetworkingEngine retry with a stream data callback keeps the delivered bytes across several retries FAILED[39m
+	Expected $.length = 4 to equal 2.
+	Expected $[1].length = 1 to equal 2.
+	Expected $[1][0] = 0 to equal 3.
+	Expected $[1][1] = undefined to equal 4.
+	Unexpected $[2] = [ 1 ] in array.
+	Unexpected $[3] = [ 0, 1, 2, 3, 4 ] in array.
+	Error: Expected $.length = 4 to equal 2.
+	Expected $[1].length = 1 to equal 2.
+	Expected $[1][0] = 0 to equal 3.
+	Expected $[1][1] = undefined to equal 4.
+	Unexpected $[2] = [ 1 ] in array.
+	Unexpected $[3] = [ 0, 1, 2, 3, 4 ] in array.
+	    at <Jasmine>
+	    at UserContext.<anonymous> (test/net/networking_engine_unit.js:188:26)
+ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7): Executed 3 of 5208[31m (3 FAILED)[39m (skipped 3002) (0 secs / 0.003 secs) (2203 left)
+[1A[2K[31mChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7) NetworkingEngine retry with a stream data callback ignores late data from a failed attempt FAILED[39m
+	Expected $.length = 3 to equal 2.
+	Expected $[1].length = 4 to equal 2.
+	Expected $[1][0] = 0 to equal 2.
+	Expected $[1][1] = 1 to equal 3.
+	Unexpected $[1][2] = 2 in array.
+	Unexpected $[1][3] = 3 in array.
+	Unexpected $[2] = [ 2, 3 ] in array.
+	Error: Expected $.length = 3 to equal 2.
+	Expected $[1].length = 4 to equal 2.
+	Expected $[1][0] = 0 to equal 2.
+	Expected $[1][1] = 1 to equal 3.
+	Unexpected $[1][2] = 2 in array.
+	Unexpected $[1][3] = 3 in array.
+	Unexpected $[2] = [ 2, 3 ] in array.
+	    at <Jasmine>
+	    at UserContext.<anonymous> (test/net/networking_engine_unit.js:198:26)
+ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7): Executed 4 of 5208[31m (4 FAILED)[39m (skipped 3002) (0 secs / 0.004 secs) (2202 left)
+[1A[2KChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7): Executed 4 of 5208[31m (4 FAILED)[39m (skipped 5204) (0.161 secs / 0.004 secs) (0 left)
+[31mTOTAL: 4 FAILED, 0 SUCCESS[39m

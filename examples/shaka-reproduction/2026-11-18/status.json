@@ -1,0 +1,449 @@
+{
+  "snapshotDate": "2026-11-17",
+  "auditDate": "2026-11-18",
+  "repository": "chinhbui/apple-platform-issue-guide",
+  "label": "player/shaka",
+  "totalIssues": 16,
+  "uniqueUpstreamCases": 15,
+  "originalGoalComplete": false,
+  "counts": {
+    "regression_fix_verified": 8,
+    "original_symptom_unreproduced": 5,
+    "workaround_verified": 1,
+    "physical_device_outside_mac_scope": 1,
+    "mitigation_only": 1
+  },
+  "statusDefinitions": {
+    "regression_fix_verified": "Actual source regression fails before and passes after a supplied patch; remaining playback scope is listed per issue.",
+    "mitigation_only": "Tested app-level mitigation/ownership evidence; original field recovery is unverified.",
+    "original_symptom_unreproduced": "Public controls or diagnostics exist, but the exact reported failure/fix is not established.",
+    "workaround_verified": "The same public browser/asset/receiver fails with one configuration and progresses with the supplied conditional workaround.",
+    "physical_device_outside_mac_scope": "User selected Mac completion; original physical-device outcome is explicitly unverified."
+  },
+  "issues": [
+    {
+      "number": 56,
+      "title": "HLS mid-GOP TS segment triggers Shaka transmuxing failure — codec parameter-set continuity investigation",
+      "url": "https://github.com/chinhbui/apple-platform-issue-guide/issues/56",
+      "owner": "transport",
+      "status": "regression_fix_verified",
+      "report": "issue-56/REPORT.md",
+      "upstream": 10703,
+      "summary": "Upstream AVC patch plus reviewed local HEVC candidate: compiled and uncompiled 100-frame continuous playback.",
+      "reproduction": {
+        "level": "compiled_and_uncompiled_integrated_player",
+        "avcFrames": 100,
+        "hevcFrames": 100,
+        "scopedUnitPasses": 136,
+        "pixelHashesMatched": 100
+      },
+      "artifacts": [
+        "issue-56/fix.patch",
+        "issue-56/hevc-continuity-fix.patch",
+        "issue-56/HEVC-FOLLOWUP.md",
+        "issue-56/logs/hevc-compiled-verification.json",
+        "issue-56/logs/hevc-final-controls.log"
+      ],
+      "remaining": [
+        "Custom HEVC candidate is not merged/released; Safari/physical-device HEVC and broader ABR/LL-HLS stress remain unverified."
+      ]
+    },
+    {
+      "number": 55,
+      "title": "LL-HLS mid-segment retry: byte-range reassembly and Safari MEDIA_ERR_DECODE — evidence review",
+      "url": "https://github.com/chinhbui/apple-platform-issue-guide/issues/55",
+      "owner": "transport",
+      "status": "regression_fix_verified",
+      "report": "issue-55/REPORT.md",
+      "upstream": 10939,
+      "summary": "Real NetworkingEngine retry byte-order regressions fail before and pass after upstream fix.",
+      "reproduction": {
+        "level": "real_source_browser_unit",
+        "redFailures": 4,
+        "greenPasses": 4
+      },
+      "artifacts": [
+        "issue-55/fix.patch",
+        "issue-55/red.log",
+        "issue-55/parent-green.log"
+      ],
+      "remaining": [
+        "Original Safari proxy/decode playback not run locally."
+      ]
+    },
+    {
+      "number": 54,
+      "title": "HLS AES-128 implicit IV corruption at media sequence ≥ 2³¹ — source-level investigation",
+      "url": "https://github.com/chinhbui/apple-platform-issue-guide/issues/54",
+      "owner": "transport",
+      "status": "regression_fix_verified",
+      "report": "issue-54/REPORT.md",
+      "upstream": 10936,
+      "summary": "Actual AES decrypt function corrected for five high implicit-IV media sequences.",
+      "reproduction": {
+        "level": "real_source_webcrypto",
+        "baselineCorruptCases": 5,
+        "fixedPasses": 14,
+        "fixedTotal": 14,
+        "explicitControlPassesAcrossBothRevisions": 14
+      },
+      "artifacts": [
+        "issue-54/fix.patch",
+        "issue-54/results.json",
+        "issue-54/test.log",
+        "issue-54/test.mjs"
+      ],
+      "remaining": [
+        "Full HLS playback not tested; Number sequence arithmetic requires safe integers."
+      ]
+    },
+    {
+      "number": 53,
+      "title": "DRM session leak after generateRequest rejection — Shaka #10953, WebKit/AVPlayer boundaries",
+      "url": "https://github.com/chinhbui/apple-platform-issue-guide/issues/53",
+      "owner": "drm",
+      "status": "regression_fix_verified",
+      "report": "issue-53/REPORT.md",
+      "upstream": 10953,
+      "summary": "Actual DrmEngine closes sessions after generateRequest rejection; complete scoped suite passes.",
+      "reproduction": {
+        "level": "real_source_browser_unit_mock_eme",
+        "redFailures": 1,
+        "greenPasses": 121
+      },
+      "artifacts": [
+        "issue-53/fix.patch",
+        "issue-53/red.log",
+        "issue-53/parent-green.log"
+      ],
+      "remaining": [
+        "Real CDM resource exhaustion, PlayStation and FairPlay device limits not tested."
+      ]
+    },
+    {
+      "number": 52,
+      "title": "[FairPlay/Safari] Mixed clear/encrypted HLS audio fails across MSE discontinuity — verified Shaka fix",
+      "url": "https://github.com/chinhbui/apple-platform-issue-guide/issues/52",
+      "owner": "drm",
+      "status": "regression_fix_verified",
+      "report": "issue-52/REPORT.md",
+      "upstream": 8335,
+      "summary": "Same-base MP4 workaround red/green verified; public Safari failure/success pair crosses both mixed boundaries.",
+      "reproduction": {
+        "level": "real_source_unit_and_public_safari",
+        "redPathFailures": 1,
+        "greenPasses": 84,
+        "safariAffectedVersion": "4.10.0",
+        "safariControlVersion": "5.2.12",
+        "encryptedToClearFinalTime": 127.7036359996666,
+        "clearToEncryptedFinalTime": 379.70383958300016
+      },
+      "artifacts": [
+        "issue-52/production.patch",
+        "issue-52/path-red.log",
+        "issue-52/parent-green.log",
+        "public-fairplay/results-mixed-410-modern.json",
+        "public-fairplay/results-mixed-512-modern.json",
+        "public-fairplay/results-clear-encrypted-512-modern.json",
+        "public-fairplay/results-clear-encrypted-512-long.json",
+        "public-fairplay/results-clear-encrypted-512-native-legacy.json",
+        "public-fairplay/reviewed-results.json"
+      ],
+      "remaining": [
+        "Longer Safari26.3.1 MSE clear→encrypted control emits media error3 then recovers; not a clean continuous pass.",
+        "Native legacy crosses without errors in30s with delay; audible continuity and original Safari18.3 not tested."
+      ]
+    },
+    {
+      "number": 48,
+      "title": "FairPlay multi-key: intermittent missing audio/video license request — evidence review",
+      "url": "https://github.com/chinhbui/apple-platform-issue-guide/issues/48",
+      "owner": "drm",
+      "status": "original_symptom_unreproduced",
+      "report": "issue-48/REPORT.md",
+      "upstream": 9268,
+      "summary": "Public distinct-key media exercised; original missing-license-request symptom not observed.",
+      "sharedInvestigationWith": 34,
+      "reproduction": {
+        "level": "public_safari_control",
+        "modern4166AttemptedCycles": 1,
+        "modern4166LicenseResponsesBeforeStall": 2,
+        "legacy4166CompletedCycles": 30,
+        "legacy4166License200Responses": 90
+      },
+      "artifacts": [
+        "public-fairplay/http-audit.json",
+        "public-fairplay/results-axinom-multi-modern.json",
+        "public-fairplay/results-multikey-4166-30.json",
+        "public-fairplay/results-multikey-4166-legacy-30.json"
+      ],
+      "remaining": [
+        "Need a failing public/original fixture with one required key request missing; current older modern stall occurs after licenses and usable keys."
+      ],
+      "relatedPublicEvidence": {
+        "version": "5.0.4",
+        "modern": "3016 with one license observed; media error preceded response",
+        "legacy": "Same-version control passes;4.16.6 legacy30cycles also pass",
+        "limit": "Different version/public asset; selected-track identity and original intermittent cause unverified."
+      }
+    },
+    {
+      "number": 47,
+      "title": "AirPlay + FairPlay: modern EME license-request failure on Safari 26.x — evidence review",
+      "url": "https://github.com/chinhbui/apple-platform-issue-guide/issues/47",
+      "owner": "native_hls",
+      "status": "workaround_verified",
+      "report": "issue-47/REPORT.md",
+      "upstream": 9491,
+      "summary": "Real Apple TV A/B: modern Shaka4.16.11 emits6006; explicit legacy path continues without error.",
+      "reproduction": {
+        "level": "real_safari_airplay_receiver",
+        "modern6006Count": 2,
+        "legacyCaptureSeconds": 30,
+        "legacyMediaProgressSeconds": 19.875881464667017
+      },
+      "artifacts": [
+        "issue-47/REPORT.md",
+        "public-fairplay/results-airplay-41611-modern-handoff.json",
+        "public-fairplay/results-airplay-41611-legacy-handoff.json",
+        "public-fairplay/reviewed-results.json"
+      ],
+      "remaining": [
+        "Conditional legacy workaround only; underlying browser fix, receiver firmware coverage and independent TV frame/audio measurement are not established."
+      ]
+    },
+    {
+      "number": 46,
+      "title": "FairPlay live HLS plays but buffering=false never fires — Shaka #9989",
+      "url": "https://github.com/chinhbui/apple-platform-issue-guide/issues/46",
+      "owner": "native_hls",
+      "status": "original_symptom_unreproduced",
+      "report": "issue-46/REPORT.md",
+      "upstream": 9989,
+      "summary": "Exact-version generated-live control emits buffering=false and progresses; optional spinner policy is not a Shaka fix.",
+      "reproduction": {
+        "level": "public_safari_generated_live_control",
+        "playerVersion": "5.1.0",
+        "durationSeconds": 30,
+        "bufferingFalseAtMs": 6049
+      },
+      "artifacts": [
+        "public-fairplay/results-live-510-native.json",
+        "issue-46/spinner.cjs",
+        "issue-46/spinner-test.log"
+      ],
+      "remaining": [
+        "Original live provider/configuration or a captured failing buffering trace needed.",
+        "Generated sliding-window public VOD is not the original live stream."
+      ],
+      "additionalControl": {
+        "forcedMseError": 4040,
+        "nativeLive": "buffering=false and playback observed",
+        "limit": "Generated live fixture, not original provider stream."
+      }
+    },
+    {
+      "number": 45,
+      "title": "LL-HLS live playlist refresh drops updated partial references — Shaka stall after ~10s",
+      "url": "https://github.com/chinhbui/apple-platform-issue-guide/issues/45",
+      "owner": "transport",
+      "status": "regression_fix_verified",
+      "report": "issue-45/REPORT.md",
+      "upstream": 10149,
+      "summary": "Actual HlsParser refresh retains updated partial references after upstream patch.",
+      "reproduction": {
+        "level": "real_source_browser_unit",
+        "redFailures": 1,
+        "greenPasses": 1
+      },
+      "artifacts": [
+        "issue-45/fix.patch",
+        "issue-45/red.log",
+        "issue-45/parent-green.log"
+      ],
+      "remaining": [
+        "Long-running LL-HLS playback/device stall not tested."
+      ]
+    },
+    {
+      "number": 44,
+      "title": "FairPlay HLS: macOS Safari succeeds, physical iPhone fails with Shaka 3016 — evidence-led investigation",
+      "url": "https://github.com/chinhbui/apple-platform-issue-guide/issues/44",
+      "owner": "native_hls",
+      "status": "physical_device_outside_mac_scope",
+      "report": "issue-44/REPORT.md",
+      "upstream": 7890,
+      "summary": "Public Mac FairPlay controls work; fresh paired-iPhone probe fails, user chose Mac completion.",
+      "reproduction": {
+        "level": "public_macos_safari_control"
+      },
+      "artifacts": [
+        "public-fairplay/results-axinom-single-modern.json",
+        "issue-44/diagnostics.js",
+        "issue-44/diagnostics-test.log"
+      ],
+      "remaining": [
+        "Original iPhone/provider failure not reproduced on hardware."
+      ]
+    },
+    {
+      "number": 43,
+      "title": "Safari FairPlay HLS: CDN token expiry bypasses Shaka network filters — request ownership investigation",
+      "url": "https://github.com/chinhbui/apple-platform-issue-guide/issues/43",
+      "owner": "native_hls",
+      "status": "mitigation_only",
+      "report": "issue-43/REPORT.md",
+      "upstream": 6932,
+      "summary": "Actual native src request-ownership boundary verified; opt-in URL renewal helper tested.",
+      "reproduction": {
+        "level": "real_source_method_and_application_helper",
+        "ownershipChecks": 3,
+        "renewalChecks": 10
+      },
+      "artifacts": [
+        "issue-43/test.log",
+        "issue-43/native-url-renewal.js",
+        "issue-43/native-url-renewal-test.log"
+      ],
+      "remaining": [
+        "Original signed-CDN410 recovery not reproduced in Safari.",
+        "Helper requires authoritative expiry/fresh URL API and can interrupt playback; it does not intercept native media requests."
+      ]
+    },
+    {
+      "number": 41,
+      "title": "[HLS Audio] Repeated sine-wave pops in Shaka vs hls.js: timestamp and PCM boundary investigation",
+      "url": "https://github.com/chinhbui/apple-platform-issue-guide/issues/41",
+      "owner": "transport",
+      "status": "regression_fix_verified",
+      "report": "issue-41/REPORT.md",
+      "upstream": 10887,
+      "summary": "Actual audio timestamp regression corrected; seek and discontinuity controls retained.",
+      "reproduction": {
+        "level": "real_source_browser_unit",
+        "redFailures": 1,
+        "baselineControlPasses": 2,
+        "greenPasses": 3
+      },
+      "artifacts": [
+        "issue-41/fix.patch",
+        "issue-41/red.log",
+        "issue-41/parent-green.log"
+      ],
+      "remaining": [
+        "Audible/PCM continuity and physical Safari playback not measured."
+      ]
+    },
+    {
+      "number": 39,
+      "title": "[FairPlay/Safari] Native HLS src= can stall before EME license dispatch (Shaka #9794)",
+      "url": "https://github.com/chinhbui/apple-platform-issue-guide/issues/39",
+      "owner": "native_hls",
+      "status": "original_symptom_unreproduced",
+      "report": "issue-39/REPORT.md",
+      "upstream": 9794,
+      "summary": "Public modern/legacy controls exercised; original pre-license-dispatch stall not yet established.",
+      "reproduction": {
+        "level": "public_safari_control"
+      },
+      "artifacts": [
+        "public-fairplay/results-axinom-single-modern.json",
+        "public-fairplay/results-axinom-single-legacy.json",
+        "public-fairplay/results-multikey-4166-30.json",
+        "public-fairplay/results-multikey-4166-legacy-30.json"
+      ],
+      "remaining": [
+        "Parent is extending exact Shaka5.0.4 modern/legacy A/B; new results require interpretation.",
+        "Post-license4.16.6 stall is not the reported pre-license failure; broad DRM early-attach patch remains unverified."
+      ],
+      "relatedPublicEvidence": {
+        "version": "5.0.4",
+        "modern": "Post-encrypted startup3016",
+        "legacy": "Same-version public control passes",
+        "limit": "Original pre-license first divergence remains unverified."
+      }
+    },
+    {
+      "number": 38,
+      "title": "[HLS/Safari] Native HLS audio-track UI desync caused by non-unique HTML5 IDs and incomplete track matching",
+      "url": "https://github.com/chinhbui/apple-platform-issue-guide/issues/38",
+      "owner": "native_hls",
+      "status": "regression_fix_verified",
+      "report": "issue-38/REPORT.md",
+      "upstream": 10551,
+      "summary": "Five actual-source audio-selection regressions fail before and pass after pinned upstream fix.",
+      "reproduction": {
+        "level": "ast_extracted_real_methods_mock_tracks",
+        "redFailures": 5,
+        "greenPasses": 5
+      },
+      "artifacts": [
+        "issue-38/upstream-fix.patch",
+        "issue-38/test.log",
+        "issue-38/regression.cjs"
+      ],
+      "remaining": [
+        "Real native AudioTrackList, audible output and affected physical iPhone not tested."
+      ]
+    },
+    {
+      "number": 36,
+      "title": "[FairPlay/EME] Second-title playback failure may originate in MediaCapabilities before license acquisition",
+      "url": "https://github.com/chinhbui/apple-platform-issue-guide/issues/36",
+      "owner": "drm",
+      "status": "original_symptom_unreproduced",
+      "report": "issue-36/REPORT.md",
+      "upstream": 8550,
+      "summary": "Public4.14.10 legacy same-page SingleKey-to-MultiKey control succeeds; historical6010 failure not observed.",
+      "reproduction": {
+        "level": "public_safari_second_title_control",
+        "playerVersion": "4.14.10",
+        "secondTitleTime": 9.768925703333615
+      },
+      "artifacts": [
+        "public-fairplay/results-second-title-414-legacy.json"
+      ],
+      "remaining": [
+        "Need failing release/debug A-to-B trace to prove first negotiation/MediaKeys divergence.",
+        "A passing public control does not establish the original capability-query race or a timeout fix."
+      ]
+    },
+    {
+      "number": 34,
+      "title": "[FairPlay] Multi-key HLS can fail when one audio/video license request is missing in Safari/Shaka",
+      "url": "https://github.com/chinhbui/apple-platform-issue-guide/issues/34",
+      "owner": "drm",
+      "status": "original_symptom_unreproduced",
+      "report": "issue-34/REPORT.md",
+      "upstream": 9268,
+      "summary": "Duplicate investigation of issue48; original missing-license request not reproduced.",
+      "sharedInvestigationWith": 48,
+      "reproduction": {
+        "level": "public_safari_control",
+        "modern4166AttemptedCycles": 1,
+        "legacy4166CompletedCycles": 30
+      },
+      "artifacts": [
+        "issue-48/REPORT.md",
+        "public-fairplay/results-multikey-4166-30.json",
+        "public-fairplay/results-multikey-4166-legacy-30.json"
+      ],
+      "remaining": [
+        "Same missing evidence as issue48; do not count as independent reproduction."
+      ],
+      "relatedPublicEvidence": {
+        "version": "5.0.4",
+        "modern": "3016 with one license observed; media error preceded response",
+        "legacy": "Same-version control passes;4.16.6 legacy30cycles also pass",
+        "limit": "Different version/public asset; selected-track identity and original intermittent cause unverified."
+      }
+    }
+  ],
+  "userScope": "Complete the work runnable on Mac; physical iPhone acceptance remains unverified.",
+  "macWorkState": "Local patches, controls, workarounds and unresolved original cases documented.",
+  "publication": {
+    "date": "2026-11-18",
+    "type": "Curated evidence and reproduction kit",
+    "localSourcesAndBuildsOmitted": true
+  }
+}

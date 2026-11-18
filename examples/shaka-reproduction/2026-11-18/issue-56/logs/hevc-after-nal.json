@@ -1,0 +1,1222 @@
+{
+  "rows": [
+    {
+      "segment": 0,
+      "input": [
+        35,
+        32,
+        33,
+        34,
+        39,
+        20
+      ],
+      "retained": [
+        35,
+        32,
+        33,
+        34,
+        39,
+        20
+      ],
+      "ok": true
+    },
+    {
+      "segment": 0,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 0,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 0,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 0,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 0,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 0,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 0,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 0,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 0,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 0,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 0,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 0,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 0,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 0,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 0,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 0,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 0,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 0,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 0,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 0,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        32,
+        33,
+        34,
+        39,
+        21
+      ],
+      "retained": [
+        35,
+        32,
+        33,
+        34,
+        39,
+        21
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        9
+      ],
+      "retained": [
+        35,
+        9
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        8
+      ],
+      "retained": [
+        35,
+        8
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        8
+      ],
+      "retained": [
+        35,
+        8
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        8
+      ],
+      "retained": [
+        35,
+        8
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        1
+      ],
+      "retained": [
+        35,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "input": [
+        35,
+        0
+      ],
+      "retained": [
+        35,
+        0
+      ],
+      "ok": true
+    }
+  ],
+  "leadingPictures": 4,
+  "droppedLeadingSlices": 0
+}

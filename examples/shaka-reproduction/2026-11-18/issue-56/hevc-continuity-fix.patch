@@ -1,0 +1,361 @@
+diff --git a/lib/codec/h265.js b/lib/codec/h265.js
+--- a/lib/codec/h265.js
++++ b/lib/codec/h265.js
+@@ -658,7 +658,9 @@
+       let push = false;
+       switch (nalu.type) {
+         case H265.NALU_TYPE_TRAIL_N_:
+-        case H265.NALU_TYPE_TRAIL_R_: {
++        case H265.NALU_TYPE_TRAIL_R_:
++        case H265.NALU_TYPE_RASL_N_:
++        case H265.NALU_TYPE_RASL_R_: {
+           hvcSample = true;
+           push = true;
+           break;
+@@ -747,6 +749,23 @@
+ 
+ 
+ /**
++ * Non-reference random-access skipped leading picture for H.265.
++ * These pictures are needed when continuing through a CRA in the same stream.
++ * @const {number}
++ * @private
++ */
++shaka.codec.H265.NALU_TYPE_RASL_N_ = 0x08;
++
++
++/**
++ * Reference random-access skipped leading picture for H.265.
++ * @const {number}
++ * @private
++ */
++shaka.codec.H265.NALU_TYPE_RASL_R_ = 0x09;
++
++
++/**
+  * NALU type for Instantaneous Decoder Refresh (IDR) for H.265.
+  * @const {number}
+  */
+diff --git a/lib/util/ts_parser.js b/lib/util/ts_parser.js
+--- a/lib/util/ts_parser.js
++++ b/lib/util/ts_parser.js
+@@ -1257,9 +1257,10 @@
+    * transmuxer does.  Video that does not start with one carries on a GOP
+    * started earlier, in the segment before.
+    *
++   * @param {boolean=} includeCra Whether a CRA counts as a reset boundary.
+    * @return {?boolean} Null when there is no H.264 or H.265 video to tell.
+    */
+-  startsWithVideoKeyframe() {
++  startsWithVideoKeyframe(includeCra = true) {
+     const H264 = shaka.codec.H264;
+     const H265 = shaka.codec.H265;
+     const isHvc = this.videoCodec_ == 'hvc';
+@@ -1289,7 +1290,7 @@
+           if (nalu.type < H265.NALU_TYPE_VPS) {
+             return nalu.type == H265.NALU_TYPE_IDR_W_RADL ||
+                 nalu.type == H265.NALU_TYPE_IDR_N_LP ||
+-                nalu.type == H265.NALU_TYPE_CRA_NUT;
++                (includeCra && nalu.type == H265.NALU_TYPE_CRA_NUT);
+           }
+         } else if (nalu.type == H264.NALU_TYPE_SPS) {
+           spsFound = true;
+diff --git a/lib/media/media_source_engine.js b/lib/media/media_source_engine.js
+--- a/lib/media/media_source_engine.js
++++ b/lib/media/media_source_engine.js
+@@ -202,6 +202,15 @@
+     /** @private {?number} */
+     this.firstVideoReferenceStartTime_ = null;
+ 
++    /**
++     * @private {?{streamId: number, endTime: number,
++     *     discontinuitySequence: number}}
++     */
++    this.lastVideoSegment_ = null;
++
++    /** @private {number} */
++    this.videoAppendGeneration_ = 0;
++
+     /** @private {?number} */
+     this.firstAudioTimestamp_ = null;
+ 
+@@ -604,6 +613,8 @@
+     this.reportedScte35Ids_.clear();
+     this.firstVideoTimestamp_ = null;
+     this.firstVideoReferenceStartTime_ = null;
++    this.lastVideoSegment_ = null;
++    ++this.videoAppendGeneration_;
+     this.firstAudioTimestamp_ = null;
+     this.firstAudioReferenceStartTime_ = null;
+     this.audioCompensation_ = Promise.withResolvers();
+@@ -1089,7 +1100,15 @@
+         timestamp = startTime;
+       }
+       if (contentType == shaka.util.ManifestParserUtils.ContentType.VIDEO) {
+-        startsMidGop = tsParser.startsWithVideoKeyframe() === false;
++        // A CRA can have leading pictures that depend on the earlier GOP.
++        // Preserve that decoder state only for a contiguous append from the
++        // same stream and discontinuity; a seek/adaptation is handled below.
++        const previous = this.lastVideoSegment_;
++        const contiguous = !isChunkedData && previous != null &&
++            previous.streamId == stream.id &&
++            previous.discontinuitySequence == reference.discontinuitySequence &&
++            Math.abs(previous.endTime - reference.startTime) < 0.001;
++        startsMidGop = tsParser.startsWithVideoKeyframe(!contiguous) === false;
+       }
+       metadata = tsParser.getMetadata();
+       scte35 = tsParser.getScte35Sections();
+@@ -1362,6 +1381,58 @@
+       contentType, data, reference, stream, hasClosedCaptions, seeked = false,
+       adaptation = false, isChunkedData = false, fromSplit = false,
+       continuityTimeline) {
++    const video = shaka.util.ManifestParserUtils.ContentType.VIDEO;
++    const tracksVideo = contentType == video &&
++        (fromSplit || !this.needSplitMuxedContent_);
++    const generation = tracksVideo ? ++this.videoAppendGeneration_ : null;
++    if (tracksVideo && (!reference || isChunkedData)) {
++      this.lastVideoSegment_ = null;
++    }
++    try {
++      const operation = this.appendBufferInternal_(
++          contentType, data, reference, stream, hasClosedCaptions, seeked,
++          adaptation, isChunkedData, fromSplit, continuityTimeline, generation);
++      if (tracksVideo && generation == this.videoAppendGeneration_) {
++        this.lastVideoSegment_ = null;
++      }
++      const result = await operation;
++      if (tracksVideo && generation == this.videoAppendGeneration_) {
++        this.lastVideoSegment_ = reference && !isChunkedData &&
++            this.sourceBuffers_.has(video) ? {
++              streamId: stream.id,
++              endTime: reference.endTime,
++              discontinuitySequence: reference.discontinuitySequence,
++            } : null;
++      }
++      return result;
++    } catch (error) {
++      if (tracksVideo && generation == this.videoAppendGeneration_) {
++        this.lastVideoSegment_ = null;
++      }
++      throw error;
++    }
++  }
++
++  /**
++   * Performs an append; the public wrapper commits continuity only on success.
++   * @param {shaka.util.ManifestParserUtils.ContentType} contentType
++   * @param {!BufferSource} data
++   * @param {?shaka.media.SegmentReference} reference
++   * @param {shaka.extern.Stream} stream
++   * @param {?boolean} hasClosedCaptions
++   * @param {boolean=} seeked
++   * @param {boolean=} adaptation
++   * @param {boolean=} isChunkedData
++   * @param {boolean=} fromSplit
++   * @param {number=} continuityTimeline
++   * @param {?number=} videoAppendGeneration
++   * @return {!Promise<!shaka.media.MediaSourceEngine.AppendBufferInfo>}
++   * @private
++   */
++  async appendBufferInternal_(
++      contentType, data, reference, stream, hasClosedCaptions, seeked = false,
++      adaptation = false, isChunkedData = false, fromSplit = false,
++      continuityTimeline, videoAppendGeneration) {
+     const ContentType = shaka.util.ManifestParserUtils.ContentType;
+ 
+     if (contentType == ContentType.TEXT) {
+@@ -1444,6 +1515,11 @@
+       const {timestamp, metadata, scte35, startsMidGop} =
+           this.getTimestampAndDispatchMetadata(
+               contentType, data, reference, stream, mimeType, isChunkedData);
++      if (contentType == ContentType.VIDEO) {
++        // The previous append may guide this decision, but it must not stay
++        // available while transmuxing or SourceBuffer work is still pending.
++        this.lastVideoSegment_ = null;
++      }
+       if (timestamp != null) {
+         mediaTimestamp = timestamp;
+         if (this.firstVideoTimestamp_ == null &&
+@@ -1545,7 +1621,7 @@
+           if (this.attemptTimestampOffsetCalculation_) {
+             this.enqueueOperation_(
+                 contentType,
+-                () => this.abort_(contentType),
++                () => this.abort_(contentType, videoAppendGeneration),
+                 null);
+             this.enqueueOperation_(
+                 contentType,
+@@ -1673,7 +1749,7 @@
+         // previous SourceBuffer#appendBuffer() call.
+         this.enqueueOperation_(
+             contentType,
+-            () => this.abort_(contentType),
++            () => this.abort_(contentType, videoAppendGeneration),
+             null);
+         this.enqueueOperation_(
+             contentType,
+@@ -2179,9 +2255,16 @@
+    * This resets MSE's last_decode_timestamp on all track buffers, which should
+    * trigger the splicing logic for overlapping segments.
+    * @param {shaka.util.ManifestParserUtils.ContentType} contentType
++   * @param {?number=} videoAppendGeneration The append that owns this reset.
+    * @private
+    */
+-  abort_(contentType) {
++  abort_(contentType, videoAppendGeneration) {
++    if (contentType == shaka.util.ManifestParserUtils.ContentType.VIDEO) {
++      this.lastVideoSegment_ = null;
++      if (videoAppendGeneration == null) {
++        ++this.videoAppendGeneration_;
++      }
++    }
+     const sourceBuffer = this.sourceBuffers_.get(contentType);
+     // Save the append window, which is reset on abort().
+     const appendWindowStart = sourceBuffer.appendWindowStart;
+diff --git a/test/codec/h265_unit.js b/test/codec/h265_unit.js
+--- a/test/codec/h265_unit.js
++++ b/test/codec/h265_unit.js
+@@ -55,6 +55,15 @@
+   const IDR = 19;
+ 
+   describe('parseFrame', () => {
++    for (const type of [8, 9]) {
++      it(`preserves RASL slice type ${type} during continuous decoding`, () => {
++        const frame = {data: new Uint8Array(0), isKeyframe: false};
++        expect(H265.parseFrame([nalu(AUD), nalu(type)], frame)).toBe(true);
++        expect(sampleNaluTypes(frame.data)).toEqual([AUD, type]);
++        expect(frame.isKeyframe).toBe(false);
++      });
++    }
++
+     it('keeps the non-VCL units that precede the first slice', () => {
+       // This is the ordinary access unit layout when there is no AUD: the
+       // parameter sets and the prefix SEI come BEFORE the slice.  CEA
+diff --git a/test/media/media_source_engine_unit.js b/test/media/media_source_engine_unit.js
+--- a/test/media/media_source_engine_unit.js
++++ b/test/media/media_source_engine_unit.js
+@@ -1336,7 +1336,124 @@
+         expect(videoSourceBuffer.abort).toHaveBeenCalled();
+         expect(videoSourceBuffer.timestampOffset)
+             .toBeCloseTo(-midGopShift, 6);
++      });
++
++      it('moves the timestampOffset after adaptation', async () => {
++        getTimestampSpy.and.returnValue({
++          timestamp: 11 + midGopShift,
++          metadata: [],
++          scte35: [],
++          startsMidGop: true,
++        });
++        const append = mediaSourceEngine.appendBuffer(
++            ContentType.VIDEO, buffer, dummyReference(11, 12), fakeStream,
++            /* hasClosedCaptions= */ false, /* seeked= */ false,
++            /* adaptation= */ true);
++        videoSourceBuffer.updateend();
++        await append;
++        expect(videoSourceBuffer.abort).toHaveBeenCalled();
++        expect(videoSourceBuffer.timestampOffset)
++            .toBeCloseTo(-midGopShift, 6);
++      });
++
++      const expectCraReset = async (startTime) => {
++        const data = await Util.fetch(
++            '/base/test/test/assets/hls-ts-h265-gop-spans-segments/2.ts');
++        getTimestampSpy.and.callThrough();
++        const info = mediaSourceEngine.getTimestampAndDispatchMetadata(
++            ContentType.VIDEO, data,
++            dummyReference(startTime, startTime + 1), fakeStream, 'video/mp2t');
++        expect(info.startsMidGop).toBeFalse();
++      };
++
++      it('does not commit continuity until updateend', async () => {
++        const pending = mediaSourceEngine.appendBuffer(
++            ContentType.VIDEO, buffer, dummyReference(11, 12), fakeStream,
++            /* hasClosedCaptions= */ false);
++        expect(mediaSourceEngine.lastVideoSegment_).toBeNull();
++        videoSourceBuffer.updateend();
++        await pending;
++        expect(mediaSourceEngine.lastVideoSegment_.endTime).toBe(12);
+       });
++
++      it('resets the next CRA after a synchronous append failure', async () => {
++        videoSourceBuffer.appendBuffer.and.throwError('failed append');
++        await expectAsync(mediaSourceEngine.appendBuffer(
++            ContentType.VIDEO, buffer, dummyReference(11, 12), fakeStream,
++            /* hasClosedCaptions= */ false)).toBeRejected();
++        await expectCraReset(12);
++      });
++
++      it('resets the next CRA after an async append failure', async () => {
++        const pending = mediaSourceEngine.appendBuffer(
++            ContentType.VIDEO, buffer, dummyReference(11, 12), fakeStream,
++            /* hasClosedCaptions= */ false);
++        const rejected = expectAsync(pending).toBeRejected();
++        videoSourceBuffer.error();
++        videoSourceBuffer.updateend();
++        await rejected;
++        await expectCraReset(12);
++      });
++
++      it('invalidates continuity for a chunked append', async () => {
++        const pending = mediaSourceEngine.appendBuffer(
++            ContentType.VIDEO, buffer, dummyReference(11, 12), fakeStream,
++            /* hasClosedCaptions= */ false, /* seeked= */ false,
++            /* adaptation= */ false, /* isChunkedData= */ true);
++        videoSourceBuffer.updateend();
++        await pending;
++        expect(mediaSourceEngine.lastVideoSegment_).toBeNull();
++        await expectCraReset(11);
++      });
++
++      it('accepts an init append and clears continuity', async () => {
++        const pending = mediaSourceEngine.appendBuffer(
++            ContentType.VIDEO, buffer, null, fakeStream,
++            /* hasClosedCaptions= */ false);
++        videoSourceBuffer.updateend();
++        await pending;
++        expect(mediaSourceEngine.lastVideoSegment_).toBeNull();
++        await expectCraReset(11);
++      });
++
++      it('resets the next CRA after a decoder abort', async () => {
++        await mediaSourceEngine.enqueueOperation_(ContentType.VIDEO,
++            () => mediaSourceEngine.abort_(ContentType.VIDEO), null);
++        await expectCraReset(11);
++      });
++
++      for (const init of [false, true]) {
++        it(`does not restore old continuity across queued ${init ? 'init' :
++          'chunked'} appends`, async () => {
++          const first = mediaSourceEngine.appendBuffer(
++              ContentType.VIDEO, buffer, dummyReference(11, 12), fakeStream,
++              /* hasClosedCaptions= */ false);
++          const second = mediaSourceEngine.appendBuffer(
++              ContentType.VIDEO, buffer, init ? null : dummyReference(12, 13),
++              fakeStream, /* hasClosedCaptions= */ false, /* seeked= */ false,
++              /* adaptation= */ false, /* isChunkedData= */ !init);
++          videoSourceBuffer.updateend();
++          await first;
++          expect(mediaSourceEngine.lastVideoSegment_).toBeNull();
++          videoSourceBuffer.updateend();
++          await second;
++          expect(mediaSourceEngine.lastVideoSegment_).toBeNull();
++          await expectCraReset(12);
++        });
++      }
++
++      it('does not restore old continuity across a queued decoder abort',
++          async () => {
++            const pending = mediaSourceEngine.appendBuffer(
++                ContentType.VIDEO, buffer, dummyReference(11, 12), fakeStream,
++                /* hasClosedCaptions= */ false);
++            const abort = mediaSourceEngine.enqueueOperation_(ContentType.VIDEO,
++                () => mediaSourceEngine.abort_(ContentType.VIDEO), null);
++            videoSourceBuffer.updateend();
++            await Promise.all([pending, abort]);
++            expect(mediaSourceEngine.lastVideoSegment_).toBeNull();
++            await expectCraReset(12);
++          });
+     });
+ 
+     // Chromium, Gecko and WebKit have all been measured to place the first

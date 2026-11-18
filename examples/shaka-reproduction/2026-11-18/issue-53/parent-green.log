@@ -1,0 +1,316 @@
+Running tests on: 
+17 11 2026 20:02:35.105:WARN [filelist]: Pattern "<LOCAL_WORKSPACE>/shaka-triage/issue-53/source/dist/shaka-player.experimental.js" does not match any file.
+17 11 2026 20:02:35.106:WARN [filelist]: Pattern "<LOCAL_WORKSPACE>/shaka-triage/issue-53/source/dist/shaka-player.transmuxer-worker.js" does not match any file.
+17 11 2026 20:02:35.106:WARN [filelist]: Pattern "<LOCAL_WORKSPACE>/shaka-triage/issue-53/source/dist/shaka-player.transmuxer-worker.debug.js" does not match any file.
+17 11 2026 20:02:35.106:WARN [filelist]: Pattern "<LOCAL_WORKSPACE>/shaka-triage/issue-53/source/demo/locales/en.json" does not match any file.
+17 11 2026 20:02:35.106:WARN [filelist]: Pattern "<LOCAL_WORKSPACE>/shaka-triage/issue-53/source/demo/locales/source.json" does not match any file.
+17 11 2026 20:02:35.255:INFO [karma-server]: Karma v6.4.3 server started at http://localhost:9883/
+17 11 2026 20:02:35.255:INFO [launcher]: Launching browsers ChromeHeadless with concurrency unlimited
+17 11 2026 20:02:35.257:INFO [launcher]: Starting browser ChromeHeadless
+17 11 2026 20:02:35.791:INFO [Chrome Headless 158.0.0.0 (macOS 10.15.7)]: Connected on socket OYaUUOW-K-2NpAEsAAAB with id 33475107
+ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7) INFO LOG: 'Using native ARIAMixin interface.'
+ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7) INFO LOG: 'Device: Chrome v158; Type: DESKTOP'
+ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7) INFO LOG: 'Using native MSE as-is.'
+ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7) INFO LOG: 'Using native screen.orientation'
+ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7) INFO LOG: 'Using native VTTCue.'
+ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7) INFO LOG: 'MediaCapabilities: Native mediaCapabilities support found.'
+ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7) ERROR LOG: 'goog.require could not find: cml.cmcd.createFetchTransport'
+ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7) ERROR LOG: 'goog.require could not find: cml.cmcd.createXhrTransport'
+ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7) DUMP LOG: 'User agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36'
+ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7) DUMP LOG: 'Platform support: {
+  "manifest": {
+    "application/dash+xml": true,
+    "video/vnd.mpeg.dash.mpd": true,
+    "application/x-mpegurl": true,
+    "application/vnd.apple.mpegurl": true,
+    "audio/x-mpegurl": true,
+    "video/x-matroska": true,
+    "video/matroska": true,
+    "audio/x-matroska": true,
+    "audio/matroska": true,
+    "application/msf": true,
+    "application/x-offline-manifest": true,
+    "application/x-test-manifest": true
+  },
+  "media": {
+    "video/mp4; codecs=\"avc1.42E01E\"": true,
+    "video/mp4": true,
+    "video/mp4; codecs=\"avc3.42E01E\"": true,
+    "video/mp4; codecs=\"hev1.1.6.L93.90\"": false,
+    "video/mp4; codecs=\"hvc1.1.6.L93.90\"": false,
+    "video/mp4; codecs=\"hev1.2.4.L153.B0\"; eotf=\"smpte2084\"": false,
+    "video/mp4; codecs=\"hvc1.2.4.L153.B0\"; eotf=\"smpte2084\"": false,
+    "video/mp4; codecs=\"hvc1.2.20000000.L153.B0\"": false,
+    "video/mp4; codecs=\"hvc1.2.4.L120.b0\"": false,
+    "video/mp4; codecs=\"hvc1.2.4.L123.b0\"": false,
+    "video/mp4; codecs=\"vp9\"": false,
+    "video/mp4; codecs=\"vp09.00.10.08\"": true,
+    "video/mp4; codecs=\"av01.0.01M.08\"": true,
+    "video/mp4; codecs=\"av01.0.31M.10.0.111.09.16.09.0\"": true,
+    "video/mp4; codecs=\"av01.0.31M.10.0.112.09.18.09.0\"": true,
+    "video/mp4; codecs=\"dvh1.05.01\"": false,
+    "video/mp4; codecs=\"dvh1.08.01\"": false,
+    "video/mp4; codecs=\"dav1.10.01\"": false,
+    "video/mp4; codecs=\"dvh1.20.01\"": false,
+    "audio/mp4; codecs=\"mp4a.40.2\"": true,
+    "audio/mp4": true,
+    "audio/mp4; codecs=\"ac-3\"": false,
+    "audio/mp4; codecs=\"ec-3\"": false,
+    "audio/mp4; codecs=\"ac-4.02.01.03\"": false,
+    "audio/mp4; codecs=\"opus\"": true,
+    "audio/mp4; codecs=\"flac\"": true,
+    "audio/mp4; codecs=\"mp3\"": false,
+    "audio/mp4; codecs=\"mp4a.6B\"": false,
+    "audio/mp4; codecs=\"mp4a.69\"": false,
+    "audio/mp4; codecs=\"dtsc\"": false,
+    "audio/mp4; codecs=\"dtse\"": false,
+    "audio/mp4; codecs=\"dtsx\"": false,
+    "audio/mp4; codecs=\"apac.31.00\"": false,
+    "audio/mp4; codecs=\"iamf.000.000.Opus\"": true,
+    "audio/mp4; codecs=\"iamf.000.000.mp4a.40.2\"": true,
+    "audio/mp4; codecs=\"iamf.000.000.fLaC\"": true,
+    "audio/mp4; codecs=\"iamf.000.000.ipcm\"": true,
+    "video/webm; codecs=\"vp8\"": true,
+    "video/webm": true,
+    "video/webm; codecs=\"vp9\"": true,
+    "video/webm; codecs=\"vp09.00.10.08\"": true,
+    "audio/webm; codecs=\"vorbis\"": true,
+    "audio/webm": true,
+    "audio/webm; codecs=\"opus\"": true,
+    "video/mp2t; codecs=\"avc1.42E01E\"": true,
+    "video/mp2t": true,
+    "video/mp2t; codecs=\"avc3.42E01E\"": true,
+    "video/mp2t; codecs=\"hvc1.1.6.L93.90\"": false,
+    "video/mp2t; codecs=\"mp4a.40.2\"": true,
+    "video/mp2t; codecs=\"ac-3\"": false,
+    "video/mp2t; codecs=\"ec-3\"": false,
+    "text/vtt": true,
+    "application/mp4; codecs=\"wvtt\"": true,
+    "application/mp4": true,
+    "application/ttml+xml": true,
+    "application/mp4; codecs=\"stpp\"": true,
+    "audio/aac": true,
+    "audio/ac3": false,
+    "audio/ec3": false,
+    "audio/mpeg": true
+  },
+  "drm": {
+    "org.w3.clearkey": {
+      "persistentState": false,
+      "encryptionSchemes": [
+        "cenc",
+        "cbcs"
+      ],
+      "videoRobustnessLevels": [],
+      "audioRobustnessLevels": [],
+      "minHdcpVersions": [
+        "1.0",
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "2.0",
+        "2.1",
+        "2.2",
+        "2.3"
+      ]
+    },
+    "com.widevine.alpha": {
+      "persistentState": false,
+      "encryptionSchemes": [
+        "cenc",
+        "cbcs"
+      ],
+      "videoRobustnessLevels": [
+        "SW_SECURE_CRYPTO",
+        "SW_SECURE_DECODE"
+      ],
+      "audioRobustnessLevels": [
+        "SW_SECURE_CRYPTO"
+      ],
+      "minHdcpVersions": []
+    },
+    "com.microsoft.playready": null,
+    "com.microsoft.playready.hardware": null,
+    "com.microsoft.playready.recommendation": null,
+    "com.microsoft.playready.recommendation.3000": null,
+    "com.microsoft.playready.recommendation.3000.clearlead": null,
+    "com.chromecast.playready": null,
+    "com.apple.fps.1_0": null,
+    "com.apple.fps": null,
+    "com.huawei.wiseplay": null
+  },
+  "hardwareResolution": {
+    "width": null,
+    "height": null
+  },
+  "offline": true
+}'
+ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7) DUMP LOG: 'Platform support check took 331 ms.'
+ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7) DUMP LOG: 'Device: Chrome v158; Type: DESKTOP'
+ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7) LOG LOG: 'Set up test environment.'
+ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7) LOG LOG: 'Loaded all tests.'
+LOG LOG: 'Less has finished and no sheets were loaded.'
+
+  DrmEngine
+    createOrLoad
+      ✓ does not hang when given empty init data for offline [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    init
+      ✓ stops on first available key system [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ tries to get the key systems in the order they appear in [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ tries the second key system if the first fails [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ chooses systems by configured preferredKeySystems [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ chooses systems with configured license servers [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ overrides manifest with configured license server [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ overrides manifest Clear Key license server with configured one [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ does not override Clear Key raw keys with configured server [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ fails to initialize if no key systems are available [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ does not error for unencrypted assets with no EME [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ fails to initialize if no key systems are recognized [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ fails to initialize if the CDM cannot be created [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ queries audio/video capabilities [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ asks for persistent state and license for offline [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ honors distinctive identifier and persistent state [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ makes no queries for key systems with clear content if no key config [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ makes queries for clear content if key is configured [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ uses advanced config to fill in DrmInfo, single robustness [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ uses advanced config to fill in DrmInfo, single robustness, default [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ uses advanced config to fill in DrmInfo, multiple video robustness [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ uses advanced config to fill in DrmInfo, multiple audio robustness [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ prefers advanced config from manifest if present [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ sets unique initDataTypes if specified from the initData [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ fails if license server is not configured [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ uses key system IDs from keySystemsMapping config [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ maps TS MIME types through the transmuxer [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    attach
+      ✓ does nothing for unencrypted content [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ sets server certificate if present in config [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ fetches and sets server certificate from uri [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ fetches server certificate from uri and triggers error [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ prefers server certificate from DrmInfo [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ does not set server certificate if absent [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ creates sessions for init data overrides [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ ignores duplicate init data overrides [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ ignores duplicate init data from newInitData [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ updates mediaTypes from updateCurrentDrmInfo [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ uses clearKeys config to override DrmInfo [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ fails if clearKeys config fails [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+WARN LOG: 'DrmEngine.destroyNow_ exception', Error: whoops!
+Error: whoops!
+    at UserContext.<anonymous> (http://localhost:9883/base/test/drm/drm_engine_unit.js:1359:11)
+    at QueueRunner.attempt (http://localhost:9883/absolute<LOCAL_WORKSPACE>/shaka-10703/sources/shaka-player-ed8e14db624bea92239f46ec24fa319149e20699/node_modules/jasmine-core/lib/jasmine-core/jasmine.js:8656:40)
+    at QueueRunner.run (http://localhost:9883/absolute<LOCAL_WORKSPACE>/shaka-10703/sources/shaka-player-ed8e14db624bea92239f46ec24fa319149e20699/node_modules/jasmine-core/lib/jasmine-core/jasmine.js:8698:25)
+    at runNext (http://localhost:9883/absolute<LOCAL_WORKSPACE>/shaka-10703/sources/shaka-player-ed8e14db624bea92239f46ec24fa319149e20699/node_modules/jasmine-core/lib/jasmine-core/jasmine.js:8597:20)
+    at next (http://localhost:9883/absolute<LOCAL_WORKSPACE>/shaka-10703/sources/shaka-player-ed8e14db624bea92239f46ec24fa319149e20699/node_modules/jasmine-core/lib/jasmine-core/jasmine.js:8604:13)
+    at QueueRunner.onComplete (http://localhost:9883/absolute<LOCAL_WORKSPACE>/shaka-10703/sources/shaka-player-ed8e14db624bea92239f46ec24fa319149e20699/node_modules/jasmine-core/lib/jasmine-core/jasmine.js:8478:9)
+    at http://localhost:9883/absolute<LOCAL_WORKSPACE>/shaka-10703/sources/shaka-player-ed8e14db624bea92239f46ec24fa319149e20699/node_modules/jasmine-core/lib/jasmine-core/jasmine.js:8718:14
+    at channel.port1.onmessage (http://localhost:9883/absolute<LOCAL_WORKSPACE>/shaka-10703/sources/shaka-player-ed8e14db624bea92239f46ec24fa319149e20699/node_modules/jasmine-core/lib/jasmine-core/jasmine.js:3591:11)
+      ✓ fails with an error if setMediaKeys fails [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ fails with an error if setServerCertificate fails [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ dispatches an error if generateRequest fails [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ closes a session whose generateRequest fails [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ should throw a OFFLINE_SESSION_REMOVED error [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ uses persistent session ids when available [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ tries persistent session ids before requesting a license [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    events
+      encrypted
+        ✓ is listened for [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ is not listened for if parseInbandPsshEnabled is true [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ triggers the creation of a session [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ suppresses duplicate initDatas [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ set media keys when not already done at startup [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ dispatches an error if createSession fails [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ dispatches an error if manifest says unencrypted [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      message
+        ✓ is listened for [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ triggers a license request [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ prefers a license server URI from configuration [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ handles "individualization-request" messages special [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ uses license server for "individualization-request" by default [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ dispatches an error if license request fails [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ closes a session whose license request fails while others are open [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      keystatuseschange
+        ✓ is listened for [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ triggers callback [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ does not update public key statuses before callback [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ does not invoke callback until all sessions are loaded [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ causes an EXPIRED error when all keys expire [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ causes only one error when two keys expire at once [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    update
+      ✓ receives a license [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ uses clearKeys config to override DrmInfo [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ publishes an event if update succeeds [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ dispatches an error if update fails [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    destroy
+      ✓ ignores session creation throughout teardown [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ tears down MediaKeys and active sessions [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ tears down & removes active persistent sessions [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ tears down & does not remove active persistent sessions based on configuration flag [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ swallows errors when closing sessions [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+WARN LOG: 'DrmEngine.destroyNow_ exception', Error
+Error
+    at UserContext.<anonymous> (http://localhost:9883/base/test/drm/drm_engine_unit.js:2285:61)
+      ✓ swallows errors when clearing MediaKeys [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ interrupts failing MediaKeys queries [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ interrupts successful MediaKeys queries [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ interrupts successful calls to createMediaKeys [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ interrupts failed calls to setMediaKeys [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ interrupts successful calls to setMediaKeys [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ interrupts failed calls to setServerCertificate [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ interrupts successful calls to setServerCertificate [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ does not trigger errors if it fails generateRequest [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ interrupts successful license requests [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ interrupts failed license requests [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ does not trigger errors if it fails update [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ still completes if session is not callable [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    getDrmInfo
+      ✓ includes correct info [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    configure
+      ✓ delays initial license requests if configured to [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ does not delay license renewal requests [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    removeSession
+      ✓ waits until update() is complete [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ is rejected when network request fails [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ is rejected when update() is rejected [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ is rejected when the session cannot be loaded [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ does not remove the same session again on destroy [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    expiration
+      ✓ calls the callback when the expiration changes [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ gets the current expiration times [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    license renewal
+      ✓ triggers manual renewal and dispatches event [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ sends "renew" message for FairPlay [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ re-requests license for PlayReady [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+WARN LOG: 'Manual license renewal is not supported for com.widevine.alpha'
+      ✓ does not dispatch event for Widevine [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ triggers auto renewal when interval passes [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    retryLicensing
+      ✓ retries licensing by recreating session [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ returns false for non-existent session [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ handles retry delay [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    failureCallback
+      ✓ calls failureCallback on LICENSE_REQUEST_FAILED [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ prevents error propagation when handled is set [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    parseInbandPssh
+      ✓ calls newInitData when enabled [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ does not call newInitData when disabled [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    MediaKeySessionClosedReason
+      ✓ recreates session after hardware-context-reset [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ handles internal-error correctly [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ logs closed-by-application normally [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ logs resource-evicted as warning [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+
+  Player
+    load/unload
+      config drm.keepDrmEngineOnDetach
+        ✓ does not reuse the DrmEngine by default [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ reuses the kept DrmEngine when reloading the same asset [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ does not reuse the DrmEngine for a different asset [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ evicts an unused kept engine once superseded by a new one [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ does not keep a DrmEngine that never negotiated DRM [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ survives an intervening load of unrelated clear content [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+        ✓ destroys a kept DrmEngine on player destroy [ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+
+ChromeHeadless - Chrome Headless 158.0.0.0 (macOS 10.15.7): Executed 121 of 5173 (skipped 5052) SUCCESS (2.66 secs / 2.503 secs) (0 left)
+TOTAL: 121 SUCCESS
+

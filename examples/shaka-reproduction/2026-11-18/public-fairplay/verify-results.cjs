@@ -1,0 +1,23 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=__dirname;
+const read=name=>JSON.parse(fs.readFileSync(path.join(root,`results-${name}.json`)));
+const errors=d=>d.rows.filter(r=>r.kind==='shaka.error'||(r.kind==='media.error'&&r.error));
+const licenses=d=>d.rows.filter(r=>r.kind==='network.response'&&r.type===2&&r.status===200).length;
+const last=d=>d.rows.findLast(r=>r.kind==='control.complete');
+const review=[];
+function check(name,fn,verdict){const d=read(name);fn(d);review.push({run:name,rawState:d.state,reviewedVerdict:verdict,licenseResponses:licenses(d),errors:errors(d).map(r=>({at:r.at,kind:r.kind,code:r.code??r.error}))});}
+check('mixed-410-modern',d=>{assert(errors(d).some(r=>r.code===3016));assert.equal(last(d).error,3);},'reproduced_3016');
+check('mixed-512-modern',d=>{assert.equal(errors(d).length,0);assert(last(d).time>120);},'short_encrypted_to_clear_control_pass');
+check('clear-encrypted-512-long',d=>{assert(errors(d).some(r=>r.error===3));assert(last(d).time>372.35);assert.equal(last(d).error,null);},'decode_error_recovered_not_clean_pass');
+check('clear-encrypted-512-native-legacy',d=>{assert.equal(errors(d).length,0);assert.equal(last(d).source,'url');assert(last(d).time>372.35);},'native_legacy_boundary_control_pass_with_startup_delay');
+check('multikey-4166-legacy-30',d=>{const trials=d.rows.filter(r=>r.kind==='trial.complete');assert.deepEqual(trials.map(r=>r.trial),Array.from({length:29},(_,i)=>i+1));assert(trials.every(r=>r.time>0.5&&!r.error));assert(last(d).time>0.5);assert.equal(errors(d).length,0);assert.equal(licenses(d),90);},'thirty_legacy_load_play_cycles_pass');
+check('multikey-4166-30',d=>{assert.equal(licenses(d),2);assert.equal(d.rows.findLast(r=>r.kind==='observation').time,0);},'one_modern_trial_stalled_after_licenses');
+check('multikey-504-modern',d=>{assert(errors(d).some(r=>r.code===3016));assert.equal(licenses(d),1);},'related_public_multikey_3016_one_license_observed');
+check('multikey-504-legacy',d=>{assert.equal(errors(d).length,0);assert(last(d).time>2);},'same_version_legacy_control_pass');
+check('airplay-41611-modern-handoff',d=>{assert(d.rows.some(r=>r.kind==='airplay.wireless'&&r.wireless));assert.equal(errors(d).filter(r=>r.code===6006).length,2);assert(d.rows.some(r=>r.kind==='airplay.wireless'&&!r.wireless));},'failed_6006_despite_advancing_clock');
+check('airplay-41611-legacy-handoff',d=>{const samples=d.rows.filter(r=>r.kind==='airplay.sample');assert(samples.length>=29);assert(samples.every(r=>r.wireless===true));assert.equal(errors(d).length,0);assert(d.rows.find(r=>r.kind==='airplay.complete').progress>5);assert(d.rows.some(r=>r.kind==='airplay.wireless'&&!r.wireless));},'legacy_handoff_workaround_pass_with_delay');
+check('live-510-native',d=>{assert(d.rows.some(r=>r.kind==='load.complete'&&r.live));assert(d.rows.some(r=>r.kind==='shaka.buffering'&&r.buffering===false));assert.equal(errors(d).length,0);},'generated_live_native_control_pass');
+check('live-510-mse',d=>{assert(d.rows.some(r=>r.kind==='failure'&&r.code===4040));},'forced_mse_encrypted_ts_unsupported');
+check('second-title-414-legacy',d=>{assert(d.rows.some(r=>r.kind==='sequence.next'));assert.equal(errors(d).length,0);assert(last(d).time>2);},'public_second_title_control_pass');
+fs.writeFileSync(path.join(root,'reviewed-results.json'),JSON.stringify({reviewedAt:new Date().toISOString(),runs:review},null,2));
+console.log(`${review.length} evidence checks pass; historical raw state labels corrected in reviewed-results.json.`);

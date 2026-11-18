@@ -1,0 +1,13 @@
+node_modules/
+.cache/
+issue-*/source/
+issue-38/source-before/
+issue-38/source-after/
+issue-43/player-v4.3.3.js
+issue-56/private-source/
+issue-56/sources/
+issue-56/hevc-before/
+issue-56/hevc-after/
+public-fairplay/.cache/
+public-fairplay/fixtures.json
+issue-*/prepared.json

@@ -1,0 +1,10 @@
+PASS proactive expiry renewal, VOD position, playing state and next scheduling
+PASS paused VOD remains paused
+PASS live-edge offset preserved against refreshed seek range
+PASS old live offset clamps into available window
+PASS unavailable post-load seek range preserves native position
+PASS concurrent renewal deduplicates and observes latest pre-load pause intent
+PASS inadequate TTL rejected before reload without retry
+PASS load failure is reported once and stops automatic renewal
+PASS autoplay rejection surfaces without retry
+PASS stop while fetching prevents reload

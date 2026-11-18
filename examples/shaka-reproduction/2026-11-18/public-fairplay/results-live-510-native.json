@@ -1,0 +1,626 @@
+{
+  "run": "live-510-native",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.3.1 Safari/605.1.15",
+  "version": "v5.1.0",
+  "rows": [
+    {
+      "at": 318,
+      "kind": "airplay.availability",
+      "availability": "not-available"
+    },
+    {
+      "at": 3270,
+      "kind": "load.start"
+    },
+    {
+      "at": 3273,
+      "kind": "shaka.buffering",
+      "buffering": true
+    },
+    {
+      "at": 3276,
+      "kind": "network.request",
+      "type": 5
+    },
+    {
+      "at": 3277,
+      "kind": "network.response",
+      "type": 5,
+      "status": 200
+    },
+    {
+      "at": 3278,
+      "kind": "shaka.buffering",
+      "buffering": true
+    },
+    {
+      "at": 3824,
+      "kind": "media.loadedmetadata",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 3836,
+      "kind": "media.encrypted",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 3836,
+      "kind": "media.waitingforkey",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 3836,
+      "kind": "eme.createSession"
+    },
+    {
+      "at": 3850,
+      "kind": "eme.message",
+      "type": "license-request"
+    },
+    {
+      "at": 3851,
+      "kind": "network.request",
+      "type": 2
+    },
+    {
+      "at": 4091,
+      "kind": "network.response",
+      "type": 2,
+      "status": 200
+    },
+    {
+      "at": 4099,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 4099,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 4099,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 4326,
+      "kind": "load.complete",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": [],
+      "live": true
+    },
+    {
+      "at": 4328,
+      "kind": "media.waiting",
+      "time": 0,
+      "readyState": 1,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 4331,
+      "kind": "airplay.availability",
+      "availability": "not-available"
+    },
+    {
+      "at": 4926,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 4926,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 6049,
+      "kind": "media.playing",
+      "time": 8,
+      "readyState": 3,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          8,
+          11.916666666666666
+        ]
+      ]
+    },
+    {
+      "at": 6049,
+      "kind": "shaka.buffering",
+      "buffering": false
+    },
+    {
+      "at": 7050,
+      "kind": "sample",
+      "time": 8.704327433999808,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          8,
+          11.916666666666666
+        ]
+      ]
+    },
+    {
+      "at": 8051,
+      "kind": "sample",
+      "time": 9.7052789343335,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          8,
+          23.603809523809524
+        ]
+      ]
+    },
+    {
+      "at": 9052,
+      "kind": "sample",
+      "time": 10.706150059000038,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          8,
+          23.603809523809524
+        ]
+      ]
+    },
+    {
+      "at": 10053,
+      "kind": "sample",
+      "time": 11.707196308666674,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          8,
+          23.916666666666668
+        ]
+      ]
+    },
+    {
+      "at": 11054,
+      "kind": "sample",
+      "time": 12.707752058666664,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          8,
+          23.916666666666668
+        ]
+      ]
+    },
+    {
+      "at": 12054,
+      "kind": "sample",
+      "time": 13.70802118433354,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          8,
+          24
+        ]
+      ]
+    },
+    {
+      "at": 13055,
+      "kind": "sample",
+      "time": 14.709067476333331,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          8,
+          24
+        ]
+      ]
+    },
+    {
+      "at": 14056,
+      "kind": "sample",
+      "time": 15.71016047500013,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          8.453875510204082,
+          31.859589795918367
+        ]
+      ]
+    },
+    {
+      "at": 15057,
+      "kind": "sample",
+      "time": 16.71123110099993,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          8.453875510204082,
+          31.859589795918367
+        ]
+      ]
+    },
+    {
+      "at": 16058,
+      "kind": "sample",
+      "time": 17.712333308333555,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          8.453875510204082,
+          31.859589795918367
+        ]
+      ]
+    },
+    {
+      "at": 17059,
+      "kind": "sample",
+      "time": 18.713256683666714,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          8.453875510204082,
+          31.859589795918367
+        ]
+      ]
+    },
+    {
+      "at": 18060,
+      "kind": "sample",
+      "time": 19.71429589299991,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          12.354819954648526,
+          31.85958185941043
+        ]
+      ]
+    },
+    {
+      "at": 19061,
+      "kind": "sample",
+      "time": 20.715376475666673,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          12.354819954648526,
+          31.85958185941043
+        ]
+      ]
+    },
+    {
+      "at": 20062,
+      "kind": "sample",
+      "time": 21.716229600333186,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          12.354819954648526,
+          35.76053424036281
+        ]
+      ]
+    },
+    {
+      "at": 21063,
+      "kind": "sample",
+      "time": 22.716770433666635,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          12.354819954648526,
+          35.76053424036281
+        ]
+      ]
+    },
+    {
+      "at": 22064,
+      "kind": "sample",
+      "time": 23.717632809000346,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          16.25577551020408,
+          35.76053741496599
+        ]
+      ]
+    },
+    {
+      "at": 23064,
+      "kind": "sample",
+      "time": 24.71769914199977,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          16.25577551020408,
+          35.76053741496599
+        ]
+      ]
+    },
+    {
+      "at": 24064,
+      "kind": "sample",
+      "time": 25.7179324746667,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          16.25577551020408,
+          35.76053741496599
+        ]
+      ]
+    },
+    {
+      "at": 25065,
+      "kind": "sample",
+      "time": 26.718996891333447,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          16.25577551020408,
+          35.76053741496599
+        ]
+      ]
+    },
+    {
+      "at": 26066,
+      "kind": "sample",
+      "time": 27.719690934666897,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          20.156731065759637,
+          39.916666666666664
+        ]
+      ]
+    },
+    {
+      "at": 27066,
+      "kind": "sample",
+      "time": 28.719913142999705,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          20.156731065759637,
+          39.916666666666664
+        ]
+      ]
+    },
+    {
+      "at": 28066,
+      "kind": "sample",
+      "time": 29.720454101666444,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          20.156731065759637,
+          43.562445351473926
+        ]
+      ]
+    },
+    {
+      "at": 29067,
+      "kind": "sample",
+      "time": 30.72059280866644,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          20.156731065759637,
+          43.562445351473926
+        ]
+      ]
+    },
+    {
+      "at": 30068,
+      "kind": "sample",
+      "time": 31.721660308666596,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          24.05768662131519,
+          43.916666666666664
+        ]
+      ]
+    },
+    {
+      "at": 31069,
+      "kind": "sample",
+      "time": 32.7227009756664,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          24.05768662131519,
+          43.916666666666664
+        ]
+      ]
+    },
+    {
+      "at": 32069,
+      "kind": "sample",
+      "time": 33.72318901666659,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          28,
+          43.958333333333336
+        ]
+      ]
+    },
+    {
+      "at": 33070,
+      "kind": "sample",
+      "time": 34.72422785033335,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          28,
+          43.958333333333336
+        ]
+      ]
+    },
+    {
+      "at": 34071,
+      "kind": "sample",
+      "time": 35.724711642333254,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          28.44625328798186,
+          47.95101519274377
+        ]
+      ]
+    },
+    {
+      "at": 34945,
+      "kind": "airplay.picker"
+    },
+    {
+      "at": 35072,
+      "kind": "sample",
+      "time": 36.72573610033307,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          28.44625328798186,
+          47.95101519274377
+        ]
+      ]
+    },
+    {
+      "at": 36050,
+      "kind": "control.complete",
+      "time": 37.70429701633331,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          28.44625328798186,
+          47.95101519274377
+        ]
+      ],
+      "progress": 37.70433926633306
+    }
+  ],
+  "state": "playback-progress",
+  "fixture": "Tears of Steel (HLS AVC - FairPlay - SingleKey)",
+  "mode": "modern"
+}

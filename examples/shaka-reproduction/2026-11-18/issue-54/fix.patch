@@ -1,0 +1,103 @@
+From 64d477d9a733cd068fc2fb699ee2a9d245a6fb3f Mon Sep 17 00:00:00 2001
+From: Muhammad Abdullah Butt
+ <168034895+1AbdullahButt@users.noreply.github.com>
+Date: Tue, 10 Nov 2026 03:54:04 +0500
+Subject: [PATCH] fix(HLS): Fix AES-128 decryption for media sequence numbers
+ >= 2^31 (#10937)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Fixes #10936
+
+## Cause
+When `#EXT-X-KEY` has no `IV` attribute, RFC 8216 §5.2 says the IV is
+the media sequence number as a big-endian 128-bit integer.
+`SegmentUtils.aesDecrypt` built it with `sequence >>= 8`, which converts
+`sequence` to a signed 32-bit integer. From 2^31 the upper bytes became
+`0xff` (sign extension), and from 2^32 the high bits were lost, so those
+segments decrypted to garbage.
+
+## Fix
+Take each byte with `% 256` and move to the next one with
+`Math.floor(sequence / 256)`, which stays exact for any safe integer.
+
+## Tests
+- Added a unit test in `test/media/segment_utils_unit.js` (next to the
+existing AES tests) that encrypts a segment with the RFC 8216 IV for
+media sequences 2^31, 3,000,000,000 and 2^32 + 1, then decrypts it
+through `aesDecrypt` with no explicit IV.
+- I could not run the Karma suite on this machine (no Java for the
+Closure build), so the new spec has **not** run in a browser yet; CI
+will run it.
+- What did run: a Node 24 script that loads the real
+`lib/media/segment_utils.js` with small `goog` stubs and performs the
+same check with Node's WebCrypto. Before the fix, sequences 2^31,
+3,000,000,000 and 2^32 + 1 fail and 0 / 2^31 − 1 pass; after the fix all
+five pass.
+- `npx eslint` passes on both changed files.
+
+This change was written with Claude Code (Claude Opus 5.5); the commit
+has a `Co-Authored-By` trailer per `AGENT-ATTRIBUTION.md`.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+---
+ lib/media/segment_utils.js       |  6 ++++--
+ test/media/segment_utils_unit.js | 27 +++++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+), 2 deletions(-)
+
+diff --git a/lib/media/segment_utils.js b/lib/media/segment_utils.js
+index 3288363c57..8267bad5d6 100644
+--- a/lib/media/segment_utils.js
++++ b/lib/media/segment_utils.js
+@@ -918,8 +918,10 @@ shaka.media.SegmentUtils = class {
+       iv = shaka.util.BufferUtils.toUint8(new ArrayBuffer(16));
+       let sequence = key.firstMediaSequenceNumber + position;
+       for (let i = iv.byteLength - 1; i >= 0; i--) {
+-        iv[i] = sequence & 0xff;
+-        sequence >>= 8;
++        iv[i] = sequence % 256;
++        // Don't use bitwise shifts here: they truncate to signed 32 bits and
++        // break media sequence numbers >= 2^31.
++        sequence = Math.floor(sequence / 256);
+       }
+     }
+     let algorithm;
+diff --git a/test/media/segment_utils_unit.js b/test/media/segment_utils_unit.js
+index 60d1f0feb8..17278d5f60 100644
+--- a/test/media/segment_utils_unit.js
++++ b/test/media/segment_utils_unit.js
+@@ -775,6 +775,33 @@ describe('SegmentUtils', () => {
+     runCTRDecryptTest('AES-256-CTR', aes256Key, iv16);
+     runGCMDecryptTest('AES-256-GCM', aes256Key);
+ 
++    // https://github.com/shaka-project/shaka-player/issues/10936
++    for (const sequence of [2147483648, 3000000000, 4294967297]) {
++      it(`derives implicit IV from media sequence ${sequence}`, async () => {
++        // RFC 8216: the IV is the media sequence number as a big-endian
++        // 128-bit integer.
++        const iv = new Uint8Array(16);
++        let remaining = sequence;
++        for (let i = 15; i >= 0; i--) {
++          iv[i] = remaining % 256;
++          remaining = Math.floor(remaining / 256);
++        }
++        const cryptoKey = await window.crypto.subtle.importKey(
++            'raw', aes128Key, {name: 'AES-CBC'}, false, ['decrypt']);
++        const ciphertext = await encryptSegmentCBC(aes128Key, iv);
++        const aesKey = {
++          bitsKey: 128,
++          blockCipherMode: 'CBC',
++          cryptoKey,
++          iv: undefined,
++          firstMediaSequenceNumber: sequence - 1,
++        };
++        const decrypted = await SegmentUtils.aesDecrypt(ciphertext, aesKey, 1);
++        expect(shaka.util.StringUtils.fromUTF8(decrypted))
++            .toBe('Shaka AES test segment');
++      });
++    }
++
+     it('throws HLS_INVALID_GCM_SEGMENT if GCM segment too short', async () => {
+       const aesKey = {
+         bitsKey: 256,

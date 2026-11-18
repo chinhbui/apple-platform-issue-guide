@@ -1,0 +1,5 @@
+{"method":"shouldUseSrcEquals_","line":1343,"end":1417,"sha256":"54cae8b02718020c872e18d835d149d2a58c0e6018b6d91fdb6482709e1c28d4"}
+{"method":"onSrcEquals_","line":2411,"end":2626,"sha256":"54cae8b02718020c872e18d835d149d2a58c0e6018b6d91fdb6482709e1c28d4"}
+PASS compatible MSE can select Shaka path
+PASS MSE flag cannot create unsupported MSE capability
+PASS actual onSrcEquals_ assigns native src and makes zero NetworkingEngine requests

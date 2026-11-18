@@ -1,0 +1,98 @@
+[
+  {
+    "state": "before",
+    "ended": true,
+    "frames": 96,
+    "dropped": 0,
+    "events": [
+      {
+        "name": "0-init.mp4",
+        "buffered": []
+      },
+      {
+        "name": "0.m4s",
+        "buffered": [
+          [
+            0.08,
+            0.92
+          ]
+        ]
+      },
+      {
+        "name": "1.m4s",
+        "buffered": [
+          [
+            0.08,
+            1.92
+          ]
+        ]
+      },
+      {
+        "name": "2.m4s",
+        "buffered": [
+          [
+            0.08,
+            2.92
+          ]
+        ]
+      },
+      {
+        "name": "3.m4s",
+        "buffered": [
+          [
+            0.08,
+            4.08
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "state": "after",
+    "ended": true,
+    "frames": 100,
+    "dropped": 0,
+    "events": [
+      {
+        "name": "0-init.mp4",
+        "buffered": []
+      },
+      {
+        "name": "0.m4s",
+        "buffered": [
+          [
+            0.08,
+            0.92
+          ]
+        ]
+      },
+      {
+        "name": "1.m4s",
+        "buffered": [
+          [
+            0.08,
+            1.92
+          ]
+        ]
+      },
+      {
+        "name": "2.m4s",
+        "buffered": [
+          [
+            0.08,
+            2.92
+          ]
+        ]
+      },
+      {
+        "name": "3.m4s",
+        "buffered": [
+          [
+            0.08,
+            4.08
+          ]
+        ]
+      }
+    ]
+  }
+]

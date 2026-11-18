@@ -1,0 +1,222 @@
+{
+  "run": "multikey-4166-30",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.3.1 Safari/605.1.15",
+  "version": "v4.16.6",
+  "rows": [
+    {
+      "at": 312,
+      "kind": "airplay.availability",
+      "availability": "not-available"
+    },
+    {
+      "at": 8508,
+      "kind": "load.start"
+    },
+    {
+      "at": 8511,
+      "kind": "shaka.buffering",
+      "buffering": true
+    },
+    {
+      "at": 8514,
+      "kind": "network.request",
+      "type": 5
+    },
+    {
+      "at": 8516,
+      "kind": "network.response",
+      "type": 5,
+      "status": 200
+    },
+    {
+      "at": 8517,
+      "kind": "shaka.buffering",
+      "buffering": true
+    },
+    {
+      "at": 8881,
+      "kind": "media.loadedmetadata",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 9073,
+      "kind": "media.encrypted",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 9074,
+      "kind": "media.waitingforkey",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 9074,
+      "kind": "media.encrypted",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 9075,
+      "kind": "eme.createSession"
+    },
+    {
+      "at": 9076,
+      "kind": "eme.createSession"
+    },
+    {
+      "at": 9091,
+      "kind": "eme.message",
+      "type": "license-request"
+    },
+    {
+      "at": 9092,
+      "kind": "network.request",
+      "type": 2
+    },
+    {
+      "at": 9096,
+      "kind": "eme.message",
+      "type": "license-request"
+    },
+    {
+      "at": 9096,
+      "kind": "network.request",
+      "type": 2
+    },
+    {
+      "at": 9280,
+      "kind": "network.response",
+      "type": 2,
+      "status": 200
+    },
+    {
+      "at": 9286,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 9286,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 9286,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 9287,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 9287,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 9330,
+      "kind": "network.response",
+      "type": 2,
+      "status": 200
+    },
+    {
+      "at": 9334,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 9335,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 9335,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 9382,
+      "kind": "load.complete",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": [],
+      "live": false
+    },
+    {
+      "at": 9386,
+      "kind": "media.waiting",
+      "time": 0,
+      "readyState": 1,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 9392,
+      "kind": "airplay.availability",
+      "availability": "not-available"
+    },
+    {
+      "at": 12377,
+      "kind": "media.stalled",
+      "time": 0,
+      "readyState": 1,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 279035,
+      "kind": "observation",
+      "time": 0,
+      "readyState": 1,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    }
+  ],
+  "state": "stalled-play-promise",
+  "fixture": "Tears of Steel (HLS AVC - FairPlay - MultiKey)",
+  "mode": "modern"
+}

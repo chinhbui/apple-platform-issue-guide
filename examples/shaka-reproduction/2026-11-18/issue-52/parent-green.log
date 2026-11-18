@@ -1,0 +1,260 @@
+Running tests on: 
+17 11 2026 20:03:31.546:WARN [filelist]: Pattern "<LOCAL_WORKSPACE>/shaka-triage/issue-52/source/node_modules/codem-isoboxer/dist/iso_boxer.min.js" does not match any file.
+17 11 2026 20:03:31.547:WARN [filelist]: Pattern "<LOCAL_WORKSPACE>/shaka-triage/issue-52/source/node_modules/eme-encryption-scheme-polyfill/dist/eme-encryption-scheme-polyfill.js" does not match any file.
+17 11 2026 20:03:31.547:WARN [filelist]: Pattern "<LOCAL_WORKSPACE>/shaka-triage/issue-52/source/dist/shaka-player.ui.js" does not match any file.
+17 11 2026 20:03:31.547:WARN [filelist]: Pattern "<LOCAL_WORKSPACE>/shaka-triage/issue-52/source/demo/locales/en.json" does not match any file.
+17 11 2026 20:03:31.547:WARN [filelist]: Pattern "<LOCAL_WORKSPACE>/shaka-triage/issue-52/source/demo/locales/source.json" does not match any file.
+17 11 2026 20:03:31.631:INFO [karma-server]: Karma v6.4.3 server started at http://localhost:9882/
+17 11 2026 20:03:31.631:INFO [launcher]: Launching browsers ChromeHeadless with concurrency unlimited
+17 11 2026 20:03:31.633:INFO [launcher]: Starting browser ChromeHeadless
+17 11 2026 20:03:32.178:INFO [Chrome Headless 158.0.0.0 (macOS 10.15.7)]: Connected on socket wtnp7bpE5ZiYSs3MAAAB with id 14068661
+17 11 2026 20:03:32.224:WARN [web-server]: 404: /base/node_modules/google-closure-library/closure/goog/deps.js
+Chrome Headless 158.0.0.0 (macOS 10.15.7) INFO LOG: 'Using native ARIAMixin interface.'
+Chrome Headless 158.0.0.0 (macOS 10.15.7) INFO LOG: 'Using native MSE as-is.'
+Chrome Headless 158.0.0.0 (macOS 10.15.7) INFO LOG: 'Using native screen.orientation'
+Chrome Headless 158.0.0.0 (macOS 10.15.7) INFO LOG: 'Using native VTTCue.'
+Chrome Headless 158.0.0.0 (macOS 10.15.7) INFO LOG: 'MediaCapabilities: Native mediaCapabilities support found.'
+Chrome Headless 158.0.0.0 (macOS 10.15.7) WARN LOG: 'Error installing polyfill!', ReferenceError: EncryptionSchemePolyfills is not defined
+ReferenceError: EncryptionSchemePolyfills is not defined
+    at Object.install [as callback] (http://localhost:9882/base/lib/polyfill/encryption_scheme.js:35:5)
+    at shaka.polyfill.installAll (http://localhost:9882/base/lib/polyfill/all.js:25:18)
+    at shaka.ui.Overlay.scanPageForShakaElements_ (http://localhost:9882/base/ui/ui.js:374:20)
+    at http://localhost:9882/base/ui/ui.js:631:22
+Chrome Headless 158.0.0.0 (macOS 10.15.7) INFO LOG: 'Using native ARIAMixin interface.'
+Chrome Headless 158.0.0.0 (macOS 10.15.7) INFO LOG: 'Using native MSE as-is.'
+Chrome Headless 158.0.0.0 (macOS 10.15.7) INFO LOG: 'Using native screen.orientation'
+Chrome Headless 158.0.0.0 (macOS 10.15.7) INFO LOG: 'Using native VTTCue.'
+Chrome Headless 158.0.0.0 (macOS 10.15.7) INFO LOG: 'MediaCapabilities: Native mediaCapabilities support found.'
+Chrome Headless 158.0.0.0 (macOS 10.15.7) WARN LOG: 'Error installing polyfill!', ReferenceError: EncryptionSchemePolyfills is not defined
+ReferenceError: EncryptionSchemePolyfills is not defined
+    at Object.install [as callback] (http://localhost:9882/base/lib/polyfill/encryption_scheme.js:35:5)
+    at shaka.polyfill.installAll (http://localhost:9882/base/lib/polyfill/all.js:25:18)
+    at setupTestEnvironment (http://localhost:9882/base/test/test/boot.js:467:18)
+    at window.__karma__.start (http://localhost:9882/base/test/test/boot.js:530:11)
+    at ContextKarma.loaded (http://localhost:9882/context.js:180:14)
+    at loadScript (http://localhost:9882/karma.js:136:30)
+    at ele.onload (http://localhost:9882/karma.js:132:15)
+Chrome Headless 158.0.0.0 (macOS 10.15.7) DUMP LOG: 'Platform support: {
+  "manifest": {
+    "application/dash+xml": true,
+    "video/vnd.mpeg.dash.mpd": true,
+    "application/x-mpegurl": true,
+    "application/vnd.apple.mpegurl": true,
+    "application/vnd.ms-sstr+xml": true,
+    "application/x-offline-manifest": true,
+    "application/x-test-manifest": true
+  },
+  "media": {
+    "video/mp4; codecs=\"avc1.42E01E\"": true,
+    "video/mp4": true,
+    "video/mp4; codecs=\"avc3.42E01E\"": true,
+    "video/mp4; codecs=\"hev1.1.6.L93.90\"": false,
+    "video/mp4; codecs=\"hvc1.1.6.L93.90\"": false,
+    "video/mp4; codecs=\"hev1.2.4.L153.B0\"; eotf=\"smpte2084\"": false,
+    "video/mp4; codecs=\"hvc1.2.4.L153.B0\"; eotf=\"smpte2084\"": false,
+    "video/mp4; codecs=\"vp9\"": false,
+    "video/mp4; codecs=\"vp09.00.10.08\"": true,
+    "video/mp4; codecs=\"av01.0.01M.08\"": true,
+    "video/mp4; codecs=\"dvh1.05.01\"": false,
+    "video/mp4; codecs=\"dvh1.20.01\"": false,
+    "audio/mp4; codecs=\"mp4a.40.2\"": true,
+    "audio/mp4": true,
+    "audio/mp4; codecs=\"ac-3\"": false,
+    "audio/mp4; codecs=\"ec-3\"": false,
+    "audio/mp4; codecs=\"ac-4.02.01.01\"": false,
+    "audio/mp4; codecs=\"opus\"": true,
+    "audio/mp4; codecs=\"flac\"": true,
+    "audio/mp4; codecs=\"dtsc\"": false,
+    "audio/mp4; codecs=\"dtse\"": false,
+    "audio/mp4; codecs=\"dtsx\"": false,
+    "video/webm; codecs=\"vp8\"": true,
+    "video/webm": true,
+    "video/webm; codecs=\"vp9\"": true,
+    "video/webm; codecs=\"vp09.00.10.08\"": true,
+    "audio/webm; codecs=\"vorbis\"": true,
+    "audio/webm": true,
+    "audio/webm; codecs=\"opus\"": true,
+    "video/mp2t; codecs=\"avc1.42E01E\"": true,
+    "video/mp2t": true,
+    "video/mp2t; codecs=\"avc3.42E01E\"": true,
+    "video/mp2t; codecs=\"hvc1.1.6.L93.90\"": false,
+    "video/mp2t; codecs=\"mp4a.40.2\"": true,
+    "video/mp2t; codecs=\"ac-3\"": false,
+    "video/mp2t; codecs=\"ec-3\"": false,
+    "text/vtt": true,
+    "application/mp4; codecs=\"wvtt\"": true,
+    "application/mp4": true,
+    "application/ttml+xml": true,
+    "application/mp4; codecs=\"stpp\"": true,
+    "audio/aac": true,
+    "audio/ac3": false,
+    "audio/ec3": false,
+    "audio/mpeg": true
+  },
+  "drm": {
+    "org.w3.clearkey": {
+      "persistentState": false,
+      "encryptionSchemes": [
+        "cenc",
+        "cbcs",
+        "cbcs-1-9"
+      ],
+      "videoRobustnessLevels": [],
+      "audioRobustnessLevels": [],
+      "minHdcpVersions": [
+        "1.0",
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "2.0",
+        "2.1",
+        "2.2",
+        "2.3"
+      ]
+    },
+    "com.widevine.alpha": {
+      "persistentState": false,
+      "encryptionSchemes": [
+        "cenc",
+        "cbcs",
+        "cbcs-1-9"
+      ],
+      "videoRobustnessLevels": [
+        "SW_SECURE_CRYPTO",
+        "SW_SECURE_DECODE"
+      ],
+      "audioRobustnessLevels": [
+        "SW_SECURE_CRYPTO"
+      ],
+      "minHdcpVersions": []
+    },
+    "com.widevine.alpha.experiment": null,
+    "com.microsoft.playready": null,
+    "com.microsoft.playready.hardware": null,
+    "com.microsoft.playready.recommendation": null,
+    "com.chromecast.playready": null,
+    "com.apple.fps.1_0": null,
+    "com.apple.fps": null,
+    "com.huawei.wiseplay": null
+  },
+  "hardwareResolution": {
+    "width": null,
+    "height": null
+  },
+  "offline": true
+}'
+Chrome Headless 158.0.0.0 (macOS 10.15.7) DUMP LOG: 'Platform support check took 99 ms.'
+Chrome Headless 158.0.0.0 (macOS 10.15.7) LOG LOG: 'Set up test environment.'
+Chrome Headless 158.0.0.0 (macOS 10.15.7) LOG LOG: 'Loaded all tests.'
+LOG LOG: 'Less has finished and no sheets were loaded.'
+
+  AppleTransitionRegression
+    ✓ selects clear sample description and preserves media payload [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+
+  ContentWorkarounds
+    fakeEncryption
+      ✓ adds encv box for hev1 [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ adds encv box for hvc1 [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ adds encv box for avc1 [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ adds encv box for avc3 [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ adds encv box for dvav [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ adds encv box for dva1 [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ adds encv box for dvh1 [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ adds encv box for dvhe [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ adds encv box for dvc1 [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ adds encv box for dvi1 [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ adds enca box for ac-3 [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ adds enca box for ec-3 [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ adds enca box for ac-4 [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ adds enca box for Opus [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ adds enca box for fLaC [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ adds enca box for mp4a [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ faked encryption on Edge returns two init segments [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    fakeMediaEncryption
+      ✓ replaces sample description index when no data offset [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ replaces sample description index when there is data offset [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ adds sample description index when missing [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ adjusts trun data offset [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ adjusts sizes of ancestor boxes [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    fakeEC3
+      ✓ replaces ac-3 with ec-3 [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+
+  MediaSourceEngine
+    constructor
+      ✓ creates a MediaSource object and sets video.src [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ revokes object URL after MediaSource opens [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    init
+      ✓ creates SourceBuffers for the given types [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ creates SourceBuffers with extra features [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+ERROR LOG: 'Expected MediaSource to be open during init(); reopening the media source.'
+      ✓ creates SourceBuffers when MediaSource readyState is closed [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+ERROR LOG: 'Expected MediaSource to be open during init(); reopening the media source.'
+      ✓ creates SourceBuffers when MediaSource readyState is ended [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ creates TextEngines for text types [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    bufferStart and bufferEnd
+      ✓ returns correct timestamps for one range [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ returns correct timestamps for multiple ranges [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ returns null if there are no ranges [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ will forward to TextEngine [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    bufferedAheadOf
+      ✓ returns the amount of data ahead of the given position [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ returns zero when given an unbuffered time [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ returns the correct amount with multiple ranges [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ will forward to TextEngine [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    appendBuffer
+      ✓ should apply fake encryption by default [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ should not apply fake encryption when config is off [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ appends the given data [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ rejects promise when operation throws [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ rejects promise when op. throws QuotaExceededError [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ handles QuotaExceededError for pending operations [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ rejects the promise if this operation fails async [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ queues operations on a single SourceBuffer [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ queues operations independently for different types [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ continues if an operation throws [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ forwards to TextEngine [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ appends transmuxed data [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ appends parsed closed captions from CaptionParser [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ sets timestampOffset on adaptations in sequence mode [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    remove
+      ✓ removes the given data [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ rejects promise when operation throws [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ rejects the promise if this operation fails async [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ queues operations on a single SourceBuffer [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ queues operations independently for different types [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ continues if an operation throws [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ will forward to TextEngine [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    clear
+      ✓ clears the given data [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ does not seek [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ will forward to TextEngine [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    endOfStream
+      ✓ ends the MediaSource stream with the given reason [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ waits for all previous operations to complete [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ makes subsequent operations wait [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ runs subsequent operations if this operation throws [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    setDuration
+      ✓ sets the given duration [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ waits for all previous operations to complete [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ makes subsequent operations wait [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ runs subsequent operations if this operation throws [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ allows duration to be shrunk [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    reload codec switching
+      ✓ should re-create a new MediaSource [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ should re-create the audio & video source buffers [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ should preserve autoplay and paused state [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ should not clear autoplay if playback has not begun [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ should preserve playing state [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+    destroy
+      ✓ waits for all operations to complete [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ resolves even when a pending operation fails [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ waits for blocking operations to complete [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ cancels operations that have not yet started [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ cancels blocking operations that have not yet started [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ prevents new operations from being added [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+      ✓ destroys text engines [Chrome Headless 158.0.0.0 (macOS 10.15.7)]
+
+Chrome Headless 158.0.0.0 (macOS 10.15.7): Executed 84 of 2517 (skipped 2433) SUCCESS (0.239 secs / 0.138 secs) (0 left)
+TOTAL: 84 SUCCESS
+

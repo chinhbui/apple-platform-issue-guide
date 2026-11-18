@@ -1,0 +1,131 @@
+{
+  "run": "axinom-single-legacy",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.3.1 Safari/605.1.15",
+  "version": "v5.2.12",
+  "rows": [
+    {
+      "at": 4555,
+      "kind": "load.start"
+    },
+    {
+      "at": 4558,
+      "kind": "shaka.buffering",
+      "buffering": true
+    },
+    {
+      "at": 4559,
+      "kind": "network.request",
+      "type": 5
+    },
+    {
+      "at": 4560,
+      "kind": "network.response",
+      "type": 5,
+      "status": 200
+    },
+    {
+      "at": 4560,
+      "kind": "shaka.buffering",
+      "buffering": true
+    },
+    {
+      "at": 4922,
+      "kind": "media.loadedmetadata",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 4929,
+      "kind": "media.encrypted",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 4930,
+      "kind": "media.waitingforkey",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 4948,
+      "kind": "network.request",
+      "type": 2
+    },
+    {
+      "at": 4999,
+      "kind": "network.response",
+      "type": 2,
+      "status": 200
+    },
+    {
+      "at": 5839,
+      "kind": "load.complete",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 5844,
+      "kind": "media.waiting",
+      "time": 0,
+      "readyState": 1,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 5974,
+      "kind": "media.playing",
+      "time": 0.000001,
+      "readyState": 3,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          0.000001,
+          3.9166666666666665
+        ]
+      ]
+    },
+    {
+      "at": 5974,
+      "kind": "shaka.buffering",
+      "buffering": false
+    },
+    {
+      "at": 17975,
+      "kind": "control.complete",
+      "time": 11.704313384666621,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          0.000001,
+          155.91666666666666
+        ]
+      ]
+    }
+  ],
+  "state": "playback-progress",
+  "fixture": "Tears of Steel (HLS AVC - FairPlay - SingleKey)",
+  "mode": "legacy"
+}

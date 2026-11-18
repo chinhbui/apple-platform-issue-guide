@@ -1,0 +1,547 @@
+{
+  "run": "clear-encrypted-512-modern",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.3.1 Safari/605.1.15",
+  "version": "v5.2.12",
+  "rows": [
+    {
+      "at": 298,
+      "kind": "airplay.availability",
+      "availability": "not-available"
+    },
+    {
+      "at": 3247,
+      "kind": "load.start"
+    },
+    {
+      "at": 3250,
+      "kind": "shaka.buffering",
+      "buffering": true
+    },
+    {
+      "at": 3250,
+      "kind": "network.request",
+      "type": 0
+    },
+    {
+      "at": 3841,
+      "kind": "network.response",
+      "type": 0,
+      "status": 200
+    },
+    {
+      "at": 3843,
+      "kind": "network.request",
+      "type": 0
+    },
+    {
+      "at": 3843,
+      "kind": "network.request",
+      "type": 0
+    },
+    {
+      "at": 4122,
+      "kind": "network.response",
+      "type": 0,
+      "status": 200
+    },
+    {
+      "at": 4123,
+      "kind": "network.response",
+      "type": 0,
+      "status": 200
+    },
+    {
+      "at": 4125,
+      "kind": "network.request",
+      "type": 1
+    },
+    {
+      "at": 4126,
+      "kind": "network.request",
+      "type": 1
+    },
+    {
+      "at": 4126,
+      "kind": "network.request",
+      "type": 1
+    },
+    {
+      "at": 4128,
+      "kind": "network.response",
+      "type": 1,
+      "status": 200
+    },
+    {
+      "at": 4131,
+      "kind": "network.response",
+      "type": 1,
+      "status": 200
+    },
+    {
+      "at": 4132,
+      "kind": "network.request",
+      "type": 1
+    },
+    {
+      "at": 4956,
+      "kind": "network.response",
+      "type": 1,
+      "status": 206
+    },
+    {
+      "at": 5668,
+      "kind": "network.response",
+      "type": 1,
+      "status": 200
+    },
+    {
+      "at": 5670,
+      "kind": "network.request",
+      "type": 1
+    },
+    {
+      "at": 6405,
+      "kind": "media.stalled",
+      "time": 0,
+      "readyState": 0,
+      "paused": true,
+      "error": null,
+      "source": "blob",
+      "buffered": []
+    },
+    {
+      "at": 6589,
+      "kind": "network.response",
+      "type": 1,
+      "status": 206
+    },
+    {
+      "at": 6589,
+      "kind": "network.request",
+      "type": 1
+    },
+    {
+      "at": 8248,
+      "kind": "network.response",
+      "type": 1,
+      "status": 206
+    },
+    {
+      "at": 8250,
+      "kind": "network.request",
+      "type": 1
+    },
+    {
+      "at": 9085,
+      "kind": "network.response",
+      "type": 1,
+      "status": 206
+    },
+    {
+      "at": 9090,
+      "kind": "network.request",
+      "type": 5
+    },
+    {
+      "at": 9319,
+      "kind": "network.response",
+      "type": 5,
+      "status": 200
+    },
+    {
+      "at": 9324,
+      "kind": "shaka.buffering",
+      "buffering": true
+    },
+    {
+      "at": 9326,
+      "kind": "load.complete",
+      "time": 0,
+      "readyState": 0,
+      "paused": true,
+      "error": null,
+      "source": "blob",
+      "buffered": []
+    },
+    {
+      "at": 9326,
+      "kind": "airplay.availability",
+      "availability": "not-available"
+    },
+    {
+      "at": 9329,
+      "kind": "media.waiting",
+      "time": 0,
+      "readyState": 0,
+      "paused": false,
+      "error": null,
+      "source": "blob",
+      "buffered": []
+    },
+    {
+      "at": 9330,
+      "kind": "network.request",
+      "type": 1
+    },
+    {
+      "at": 9330,
+      "kind": "network.request",
+      "type": 1
+    },
+    {
+      "at": 9331,
+      "kind": "network.request",
+      "type": 1
+    },
+    {
+      "at": 9332,
+      "kind": "airplay.availability",
+      "availability": "not-available"
+    },
+    {
+      "at": 9332,
+      "kind": "network.response",
+      "type": 1,
+      "status": 200
+    },
+    {
+      "at": 9335,
+      "kind": "media.loadedmetadata",
+      "time": 0,
+      "readyState": 1,
+      "paused": false,
+      "error": null,
+      "source": "blob",
+      "buffered": []
+    },
+    {
+      "at": 9939,
+      "kind": "network.response",
+      "type": 1,
+      "status": 200
+    },
+    {
+      "at": 9940,
+      "kind": "network.request",
+      "type": 1
+    },
+    {
+      "at": 10929,
+      "kind": "network.response",
+      "type": 1,
+      "status": 200
+    },
+    {
+      "at": 10930,
+      "kind": "network.request",
+      "type": 1
+    },
+    {
+      "at": 11149,
+      "kind": "network.response",
+      "type": 1,
+      "status": 200
+    },
+    {
+      "at": 11151,
+      "kind": "network.request",
+      "type": 1
+    },
+    {
+      "at": 11220,
+      "kind": "network.response",
+      "type": 1,
+      "status": 200
+    },
+    {
+      "at": 11221,
+      "kind": "network.request",
+      "type": 1
+    },
+    {
+      "at": 12513,
+      "kind": "network.response",
+      "type": 1,
+      "status": 200
+    },
+    {
+      "at": 12517,
+      "kind": "network.request",
+      "type": 1
+    },
+    {
+      "at": 12521,
+      "kind": "network.response",
+      "type": 1,
+      "status": 200
+    },
+    {
+      "at": 12524,
+      "kind": "shaka.buffering",
+      "buffering": false
+    },
+    {
+      "at": 12524,
+      "kind": "media.playing",
+      "time": 368,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "blob",
+      "buffered": [
+        [
+          364,
+          372
+        ]
+      ]
+    },
+    {
+      "at": 12525,
+      "kind": "media.waiting",
+      "time": 368,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "blob",
+      "buffered": [
+        [
+          364,
+          372
+        ]
+      ]
+    },
+    {
+      "at": 12525,
+      "kind": "shaka.buffering",
+      "buffering": true
+    },
+    {
+      "at": 12525,
+      "kind": "media.playing",
+      "time": 368,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "blob",
+      "buffered": [
+        [
+          364,
+          372
+        ]
+      ]
+    },
+    {
+      "at": 12525,
+      "kind": "shaka.buffering",
+      "buffering": false
+    },
+    {
+      "at": 12531,
+      "kind": "network.request",
+      "type": 1
+    },
+    {
+      "at": 12564,
+      "kind": "network.response",
+      "type": 1,
+      "status": 206
+    },
+    {
+      "at": 13450,
+      "kind": "network.response",
+      "type": 1,
+      "status": 206
+    },
+    {
+      "at": 13567,
+      "kind": "network.request",
+      "type": 1
+    },
+    {
+      "at": 14966,
+      "kind": "network.response",
+      "type": 1,
+      "status": 206
+    },
+    {
+      "at": 14969,
+      "kind": "media.encrypted",
+      "time": 370.148009417,
+      "readyState": 2,
+      "paused": false,
+      "error": null,
+      "source": "blob",
+      "buffered": [
+        [
+          364,
+          382.333
+        ]
+      ]
+    },
+    {
+      "at": 14970,
+      "kind": "media.waiting",
+      "time": 370.1486211670002,
+      "readyState": 2,
+      "paused": false,
+      "error": null,
+      "source": "blob",
+      "buffered": [
+        [
+          364,
+          382.333
+        ]
+      ]
+    },
+    {
+      "at": 14970,
+      "kind": "shaka.buffering",
+      "buffering": true
+    },
+    {
+      "at": 14970,
+      "kind": "media.waitingforkey",
+      "time": 370.1488368336667,
+      "readyState": 2,
+      "paused": false,
+      "error": null,
+      "source": "blob",
+      "buffered": [
+        [
+          364,
+          382.333
+        ]
+      ]
+    },
+    {
+      "at": 14971,
+      "kind": "eme.createSession"
+    },
+    {
+      "at": 14988,
+      "kind": "eme.message",
+      "type": "license-request"
+    },
+    {
+      "at": 14988,
+      "kind": "network.request",
+      "type": 2
+    },
+    {
+      "at": 15456,
+      "kind": "network.response",
+      "type": 2,
+      "status": 200
+    },
+    {
+      "at": 15463,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 15463,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 15463,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 15471,
+      "kind": "shaka.buffering",
+      "buffering": false
+    },
+    {
+      "at": 17462,
+      "kind": "network.request",
+      "type": 1
+    },
+    {
+      "at": 18327,
+      "kind": "media.stalled",
+      "time": 373.50589491766675,
+      "readyState": 2,
+      "paused": false,
+      "error": null,
+      "source": "blob",
+      "buffered": [
+        [
+          364,
+          382.333
+        ]
+      ]
+    },
+    {
+      "at": 19478,
+      "kind": "network.request",
+      "type": 1
+    },
+    {
+      "at": 20586,
+      "kind": "network.response",
+      "type": 1,
+      "status": 206
+    },
+    {
+      "at": 20828,
+      "kind": "network.response",
+      "type": 1,
+      "status": 206
+    },
+    {
+      "at": 23535,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 23536,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 24294,
+      "kind": "media.stalled",
+      "time": 379.4722710826668,
+      "readyState": 2,
+      "paused": false,
+      "error": null,
+      "source": "blob",
+      "buffered": [
+        [
+          364,
+          390.336
+        ]
+      ]
+    },
+    {
+      "at": 24525,
+      "kind": "control.complete",
+      "time": 379.70383958300016,
+      "readyState": 2,
+      "paused": false,
+      "error": null,
+      "source": "blob",
+      "buffered": [
+        [
+          364,
+          390.336
+        ]
+      ]
+    }
+  ],
+  "state": "playback-progress",
+  "fixture": "fairplay-mixed",
+  "mode": "modern"
+}

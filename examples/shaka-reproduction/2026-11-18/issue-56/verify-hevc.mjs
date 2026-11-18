@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const read=p=>JSON.parse(fs.readFileSync(p));
+const b=read('logs/hevc-before-nal.json'),a=read('logs/hevc-after-nal.json');
+const mse=read('logs/hevc-mse.json'),player=read('logs/hevc-player.json');
+assert.equal(b.droppedLeadingSlices,4);assert.equal(a.droppedLeadingSlices,0);
+assert.equal(mse[0].frames,96);assert.equal(mse[1].frames,100);
+const fixed=player.find(x=>x.state==='combined');
+assert.equal(fixed.frames,100);assert(fixed.ended);assert.deepEqual(fixed.errors,[]);
+assert.deepEqual(fixed.buffered,[[0.08,4.08]]);
+assert.equal(fixed.events.filter(x=>x.event==='offset').length,1);
+assert.deepEqual(fixed.controls.map(c=>c.continues),[false,true,false,false,false]);
+assert.equal(player.find(x=>x.state==='offset').frames,96);
+assert.equal(player.find(x=>x.state==='rasl').buffered.length,2);
+const hashes=p=>fs.readFileSync(p,'utf8').split('\n').filter(l=>l&&!l.startsWith('#')).map(l=>l.split(',').at(-1).trim());
+assert.equal(hashes('logs/hevc-original.md5').length,100);
+assert.deepEqual(hashes('logs/hevc-original.md5'),hashes('logs/hevc-after.md5'));
+console.log('HEVC real-source, MSE, full Player, continuity controls and 100 decoded picture hashes pass.');

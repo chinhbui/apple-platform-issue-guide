@@ -1,0 +1,49 @@
+{
+  "recordedAt": "2026-11-17T13:12:57.259Z",
+  "assetConfigurationSource": {
+    "repository": "https://github.com/shaka-project/shaka-player",
+    "commit": "5e16349ab38819107597506066de9f2e3f0f6a82",
+    "path": "demo/common/assets.js",
+    "method": "prepare.cjs AST extraction of public Axinom SingleKey/MultiKey configurations"
+  },
+  "mixedSource": "https://github.com/shaka-project/shaka-player/issues/8335",
+  "bundles": [
+    {
+      "file": "shaka-4.10.0.js",
+      "bytes": 640567,
+      "sha256": "f03e047f2efd0c06875ed7ac0c3fa22f1be572b95f7813c295e6113c8c03c176",
+      "distributionReference": "https://cdn.jsdelivr.net/npm/shaka-player@4.10.0/dist/shaka-player.compiled.js"
+    },
+    {
+      "file": "shaka-4.13.3.js",
+      "bytes": 702406,
+      "sha256": "d68799e5c995a179dec1f7f5519d5f60b51da2293f90c889129be3a58749f714",
+      "distributionReference": "https://cdn.jsdelivr.net/npm/shaka-player@4.13.3/dist/shaka-player.compiled.js"
+    },
+    {
+      "file": "shaka-4.14.10.js",
+      "bytes": 722014,
+      "sha256": "d5bfb9bbb4a66e095f6fe7701455c493f8862da01b41851142d87d6b692b2ef9",
+      "distributionReference": "https://cdn.jsdelivr.net/npm/shaka-player@4.14.10/dist/shaka-player.compiled.js"
+    },
+    {
+      "file": "shaka-4.16.6.js",
+      "bytes": 779076,
+      "sha256": "5db6c1f5337e2cdf690b00067515577bbaf67b350add8149894d6f37d21aff5d",
+      "distributionReference": "https://cdn.jsdelivr.net/npm/shaka-player@4.16.6/dist/shaka-player.compiled.js"
+    },
+    {
+      "file": "shaka-5.1.0.js",
+      "bytes": 784425,
+      "sha256": "e21b5e69ee82323b0201729f5576f71f8109cdda19599167acdb5f9d8a72cb42",
+      "distributionReference": "https://cdn.jsdelivr.net/npm/shaka-player@5.1.0/dist/shaka-player.compiled.js"
+    },
+    {
+      "file": "../../shaka-10703/sources/shaka-5.2.12.js",
+      "bytes": 831369,
+      "sha256": "b22dfdba631104c48a654cb623b08b0f79e2d52c83c0e9b4b7cff54730b55894",
+      "distributionReference": "https://cdn.jsdelivr.net/npm/shaka-player@5.2.12/dist/shaka-player.compiled.js"
+    }
+  ],
+  "note": "Distribution references identify expected upstream version locations, not an independently verified download chain. SHA256 identifies actual local tested bytes. Public demo authorization lives only in fixtures.json, never in result logs. No keys, SPC or CKC are collected."
+}

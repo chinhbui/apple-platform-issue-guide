@@ -1,0 +1,169 @@
+diff --git a/externs/shaka/player.js b/externs/shaka/player.js
+index 1e0bbd70b0..9266d1cef6 100644
+--- a/externs/shaka/player.js
++++ b/externs/shaka/player.js
+@@ -432,6 +432,7 @@ shaka.extern.Track;
+ 
+ /**
+  * @typedef {{
++ *   id: (number|undefined),
+  *   active: boolean,
+  *   language: string,
+  *   label: ?string,
+@@ -450,6 +451,8 @@ shaka.extern.Track;
+  * An object describing a audio track.  This object should be treated as
+  * read-only as changing any values does not have any effect.
+  *
++ * @property {(number|undefined)} id
++ *   The unique ID of the track, if available. Only available for src=.
+  * @property {boolean} active
+  *   If true, this is the track being streamed (another track may be
+  *   visible/audible in the buffer).
+diff --git a/lib/player.js b/lib/player.js
+index 8cca8f1a8f..e5973782f2 100644
+--- a/lib/player.js
++++ b/lib/player.js
+@@ -6400,12 +6400,21 @@ shaka.Player = class extends shaka.util.FakeEventTarget {
+         const audioTracks = Array.from(this.video_.audioTracks);
+         let trackMatch = null;
+         let activeTrack = null;
++        if (audioTrack.id != null) {
++          trackMatch = audioTracks.find(
++              (t) => shaka.util.StreamUtils.html5TrackId(t) === audioTrack.id);
++        }
+         for (const track of audioTracks) {
+-          const trackLanguage = track.language || 'und';
+-          if (!trackMatch && track.label == audioTrack.label &&
+-              LanguageUtils.normalize(trackLanguage) == inputLanguage &&
+-              track.kind == audioTrack.roles[0]) {
+-            trackMatch = track;
++          if (!trackMatch) {
++            const trackLanguage = track.language || 'und';
++            const trackKind = track.kind || '';
++            const audioTrackRole = audioTrack.roles && audioTrack.roles.length ?
++                audioTrack.roles[0] : '';
++            if ((track.label || '') == (audioTrack.label || '') &&
++                LanguageUtils.normalize(trackLanguage) == inputLanguage &&
++                trackKind == audioTrackRole) {
++              trackMatch = track;
++            }
+           }
+           if (track.enabled) {
+             activeTrack = track;
+@@ -8734,24 +8743,17 @@ shaka.Player = class extends shaka.util.FakeEventTarget {
+         'Video and video.audioTracks should not be null!');
+     const audioTracks = Array.from(this.video_.audioTracks);
+     const currentTrack = audioTracks.find((t) => t.enabled);
+-
+-    // This will reset the "enabled" of other tracks to false.
+-    track.enabled = true;
+-
+-    if (!currentTrack) {
+-      return;
+-    }
+-
+-    // AirPlay does not reset the "enabled" of other tracks to false, so
+-    // it must be changed by hand.
+-    if (track.id !== currentTrack.id) {
+-      currentTrack.enabled = false;
++    for (const audioTrack of audioTracks) {
++      if (audioTrack !== track) {
++        audioTrack.enabled = false;
++      }
+     }
++    track.enabled = true;
+ 
+     const videoTrack = this.getActiveHtml5VideoTrack_();
+ 
+-    const oldTrack =
+-        StreamUtils.html5TrackToShakaTrack(currentTrack, videoTrack);
++    const oldTrack = currentTrack ?
++        StreamUtils.html5TrackToShakaTrack(currentTrack, videoTrack) : null;
+     const newTrack = StreamUtils.html5TrackToShakaTrack(track, videoTrack);
+     // Dispatch a 'variantchanged' event
+     this.onVariantChanged_(oldTrack, newTrack);
+diff --git a/lib/util/stream_utils.js b/lib/util/stream_utils.js
+index bd66b440e3..1097e0c194 100644
+--- a/lib/util/stream_utils.js
++++ b/lib/util/stream_utils.js
+@@ -1574,6 +1574,7 @@ shaka.util.StreamUtils = class {
+ 
+     /** @type {shaka.extern.AudioTrack} */
+     const track = {
++      id: shaka.util.StreamUtils.html5TrackId(audioTrack),
+       active: audioTrack.enabled,
+       language: shaka.util.LanguageUtils.normalize(language || 'und'),
+       label: audioTrack.label,
+diff --git a/test/player_unit.js b/test/player_unit.js
+index 816775c30a..a4fde6a6a7 100644
+--- a/test/player_unit.js
++++ b/test/player_unit.js
+@@ -3275,6 +3275,68 @@ describe('Player', () => {
+     });
+   });  // describe('tracks')
+ 
++  describe('HTML5 audio tracks in src= mode', () => {
++    let trackEn1;
++    let trackEn2;
++    let trackEs;
++
++    beforeEach(() => {
++      trackEn1 = {
++        id: '',
++        label: 'Stereo',
++        language: 'en',
++        kind: 'main',
++        enabled: true,
++      };
++      trackEn2 = {
++        id: '',
++        label: 'Surround 5.1',
++        language: 'en',
++        kind: 'main',
++        enabled: false,
++      };
++      trackEs = {
++        id: '',
++        label: 'Spanish',
++        language: 'es',
++        kind: 'main',
++        enabled: false,
++      };
++      video.audioTracks = /** @type {?} */ ([trackEn1, trackEn2, trackEs]);
++    });
++
++    it('getAudioTracks assigns unique id and matches native tracks', () => {
++      const tracks = player.getAudioTracks();
++      expect(tracks.length).toBe(3);
++      expect(tracks[0].id).toBeDefined();
++      expect(tracks[1].id).toBeDefined();
++      expect(tracks[0].id).not.toBe(tracks[1].id);
++      expect(tracks[0].active).toBe(true);
++      expect(tracks[1].active).toBe(false);
++    });
++
++    it('selectAudioTrack disables other tracks when id is empty string', () => {
++      const tracks = player.getAudioTracks();
++      expect(trackEn1.enabled).toBe(true);
++      expect(trackEs.enabled).toBe(false);
++
++      player.selectAudioTrack(tracks[2]);
++
++      expect(trackEs.enabled).toBe(true);
++      expect(trackEn1.enabled).toBe(false);
++      expect(trackEn2.enabled).toBe(false);
++    });
++
++    it('selectAudioTrack distinguishes tracks with same language by id', () => {
++      const tracks = player.getAudioTracks();
++      player.selectAudioTrack(tracks[1]);
++
++      expect(trackEn2.enabled).toBe(true);
++      expect(trackEn1.enabled).toBe(false);
++      expect(trackEs.enabled).toBe(false);
++    });
++  });
++
+   describe('languages', () => {
+     it('chooses the first as default', async () => {
+       await runTest(['en', 'es'], 'pt', 0);

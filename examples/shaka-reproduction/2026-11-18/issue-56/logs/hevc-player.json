@@ -1,0 +1,278 @@
+[
+  {
+    "state": "before",
+    "ended": true,
+    "frames": 91,
+    "buffered": [
+      [
+        0.08,
+        1.92
+      ],
+      [
+        2.24,
+        4.24
+      ]
+    ],
+    "events": [
+      {
+        "event": "offset",
+        "value": -1.4
+      },
+      {
+        "event": "append",
+        "bytes": 777,
+        "offset": -1.4
+      },
+      {
+        "event": "append",
+        "bytes": 8549,
+        "offset": -1.4
+      },
+      {
+        "event": "append",
+        "bytes": 7362,
+        "offset": -1.4
+      },
+      {
+        "event": "offset",
+        "value": -1.2400000000000002
+      },
+      {
+        "event": "append",
+        "bytes": 9842,
+        "offset": -1.2400000000000002
+      },
+      {
+        "event": "append",
+        "bytes": 7731,
+        "offset": -1.2400000000000002
+      }
+    ],
+    "controls": [
+      {
+        "name": "cold",
+        "continues": false
+      },
+      {
+        "name": "contiguous",
+        "continues": false
+      },
+      {
+        "name": "stream switch",
+        "continues": false
+      },
+      {
+        "name": "discontinuity",
+        "continues": false
+      },
+      {
+        "name": "nonconsecutive",
+        "continues": false
+      }
+    ],
+    "errors": []
+  },
+  {
+    "state": "rasl",
+    "ended": true,
+    "frames": 92,
+    "buffered": [
+      [
+        0.08,
+        1.92
+      ],
+      [
+        2.24,
+        4.24
+      ]
+    ],
+    "events": [
+      {
+        "event": "offset",
+        "value": -1.4
+      },
+      {
+        "event": "append",
+        "bytes": 777,
+        "offset": -1.4
+      },
+      {
+        "event": "append",
+        "bytes": 8549,
+        "offset": -1.4
+      },
+      {
+        "event": "append",
+        "bytes": 7362,
+        "offset": -1.4
+      },
+      {
+        "event": "offset",
+        "value": -1.2400000000000002
+      },
+      {
+        "event": "append",
+        "bytes": 10592,
+        "offset": -1.2400000000000002
+      },
+      {
+        "event": "append",
+        "bytes": 7731,
+        "offset": -1.2400000000000002
+      }
+    ],
+    "controls": [
+      {
+        "name": "cold",
+        "continues": false
+      },
+      {
+        "name": "contiguous",
+        "continues": false
+      },
+      {
+        "name": "stream switch",
+        "continues": false
+      },
+      {
+        "name": "discontinuity",
+        "continues": false
+      },
+      {
+        "name": "nonconsecutive",
+        "continues": false
+      }
+    ],
+    "errors": []
+  },
+  {
+    "state": "offset",
+    "ended": true,
+    "frames": 96,
+    "buffered": [
+      [
+        0.08,
+        4.08
+      ]
+    ],
+    "events": [
+      {
+        "event": "offset",
+        "value": -1.4
+      },
+      {
+        "event": "append",
+        "bytes": 777,
+        "offset": -1.4
+      },
+      {
+        "event": "append",
+        "bytes": 8549,
+        "offset": -1.4
+      },
+      {
+        "event": "append",
+        "bytes": 7362,
+        "offset": -1.4
+      },
+      {
+        "event": "append",
+        "bytes": 9842,
+        "offset": -1.4
+      },
+      {
+        "event": "append",
+        "bytes": 7731,
+        "offset": -1.4
+      }
+    ],
+    "controls": [
+      {
+        "name": "cold",
+        "continues": false
+      },
+      {
+        "name": "contiguous",
+        "continues": true
+      },
+      {
+        "name": "stream switch",
+        "continues": false
+      },
+      {
+        "name": "discontinuity",
+        "continues": false
+      },
+      {
+        "name": "nonconsecutive",
+        "continues": false
+      }
+    ],
+    "errors": []
+  },
+  {
+    "state": "combined",
+    "ended": true,
+    "frames": 100,
+    "buffered": [
+      [
+        0.08,
+        4.08
+      ]
+    ],
+    "events": [
+      {
+        "event": "offset",
+        "value": -1.4
+      },
+      {
+        "event": "append",
+        "bytes": 777,
+        "offset": -1.4
+      },
+      {
+        "event": "append",
+        "bytes": 8549,
+        "offset": -1.4
+      },
+      {
+        "event": "append",
+        "bytes": 7362,
+        "offset": -1.4
+      },
+      {
+        "event": "append",
+        "bytes": 10592,
+        "offset": -1.4
+      },
+      {
+        "event": "append",
+        "bytes": 7731,
+        "offset": -1.4
+      }
+    ],
+    "controls": [
+      {
+        "name": "cold",
+        "continues": false
+      },
+      {
+        "name": "contiguous",
+        "continues": true
+      },
+      {
+        "name": "stream switch",
+        "continues": false
+      },
+      {
+        "name": "discontinuity",
+        "continues": false
+      },
+      {
+        "name": "nonconsecutive",
+        "continues": false
+      }
+    ],
+    "errors": []
+  }
+]

@@ -10,6 +10,7 @@ This is **not an official Apple repository**. Behavior marked as inferred is an 
 
 - [Browse issues](https://github.com/chinhbui/apple-platform-issue-guide/issues) — search known symptoms, APIs, error codes, and platform behavior.
 - [Example investigation](examples/ll-hls-manual-subtitle-selection.md) — see the expected structure of an engineering entry.
+- [Shaka reproduction and solutions, 18 November 2026](examples/shaka-reproduction/2026-11-18/README.md) — 16 issue reports, pinned patches, replayable evidence and public FairPlay/AirPlay controls.
 - [Issue authoring guide](docs/issue-authoring-guide.md) — how to document a new issue.
 - [Label taxonomy](docs/labels.md) — framework, area, kind, evidence, source, platform, triage, and resolution labels.
 - [Contributing](CONTRIBUTING.md) — contribution and evidence requirements.

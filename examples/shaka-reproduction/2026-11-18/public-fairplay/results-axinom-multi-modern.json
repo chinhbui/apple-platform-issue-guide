@@ -1,0 +1,605 @@
+{
+  "run": "axinom-multi-modern",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.3.1 Safari/605.1.15",
+  "version": "v5.2.12",
+  "rows": [
+    {
+      "at": 3114,
+      "kind": "load.start"
+    },
+    {
+      "at": 3116,
+      "kind": "shaka.buffering",
+      "buffering": true
+    },
+    {
+      "at": 3117,
+      "kind": "network.request",
+      "type": 5
+    },
+    {
+      "at": 3120,
+      "kind": "network.response",
+      "type": 5,
+      "status": 200
+    },
+    {
+      "at": 3120,
+      "kind": "shaka.buffering",
+      "buffering": true
+    },
+    {
+      "at": 3481,
+      "kind": "media.loadedmetadata",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 3487,
+      "kind": "media.encrypted",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 3487,
+      "kind": "media.waitingforkey",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 3488,
+      "kind": "eme.createSession"
+    },
+    {
+      "at": 3502,
+      "kind": "eme.message",
+      "type": "license-request"
+    },
+    {
+      "at": 3503,
+      "kind": "network.request",
+      "type": 2
+    },
+    {
+      "at": 3553,
+      "kind": "network.response",
+      "type": 2,
+      "status": 200
+    },
+    {
+      "at": 3558,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 3558,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 3558,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 3662,
+      "kind": "media.encrypted",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 3663,
+      "kind": "eme.createSession"
+    },
+    {
+      "at": 3672,
+      "kind": "eme.message",
+      "type": "license-request"
+    },
+    {
+      "at": 3672,
+      "kind": "network.request",
+      "type": 2
+    },
+    {
+      "at": 3720,
+      "kind": "network.response",
+      "type": 2,
+      "status": 200
+    },
+    {
+      "at": 3724,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 3724,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 3724,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 3836,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 3836,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 3896,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 3897,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 4348,
+      "kind": "media.encrypted",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 4349,
+      "kind": "eme.createSession"
+    },
+    {
+      "at": 4356,
+      "kind": "eme.message",
+      "type": "license-request"
+    },
+    {
+      "at": 4356,
+      "kind": "network.request",
+      "type": 2
+    },
+    {
+      "at": 4405,
+      "kind": "network.response",
+      "type": 2,
+      "status": 200
+    },
+    {
+      "at": 4406,
+      "kind": "load.complete",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 4409,
+      "kind": "media.waiting",
+      "time": 0,
+      "readyState": 1,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 4411,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 4411,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 4412,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 4518,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 4519,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 4538,
+      "kind": "media.playing",
+      "time": 0.000001,
+      "readyState": 3,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          0.000001,
+          3.9166666666666665
+        ]
+      ]
+    },
+    {
+      "at": 4539,
+      "kind": "shaka.buffering",
+      "buffering": false
+    },
+    {
+      "at": 16553,
+      "kind": "eme.keystatuseschange",
+      "statuses": []
+    },
+    {
+      "at": 16553,
+      "kind": "eme.keystatuseschange",
+      "statuses": []
+    },
+    {
+      "at": 16553,
+      "kind": "eme.keystatuseschange",
+      "statuses": []
+    },
+    {
+      "at": 16553,
+      "kind": "shaka.buffering",
+      "buffering": false
+    },
+    {
+      "at": 16554,
+      "kind": "sequence.unloaded"
+    },
+    {
+      "at": 16554,
+      "kind": "shaka.buffering",
+      "buffering": true
+    },
+    {
+      "at": 16555,
+      "kind": "network.request",
+      "type": 5
+    },
+    {
+      "at": 16556,
+      "kind": "network.response",
+      "type": 5,
+      "status": 200
+    },
+    {
+      "at": 16556,
+      "kind": "shaka.buffering",
+      "buffering": true
+    },
+    {
+      "at": 16911,
+      "kind": "media.loadedmetadata",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 16919,
+      "kind": "media.encrypted",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 16919,
+      "kind": "media.waitingforkey",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 16920,
+      "kind": "eme.createSession"
+    },
+    {
+      "at": 16934,
+      "kind": "eme.message",
+      "type": "license-request"
+    },
+    {
+      "at": 16934,
+      "kind": "network.request",
+      "type": 2
+    },
+    {
+      "at": 16984,
+      "kind": "network.response",
+      "type": 2,
+      "status": 200
+    },
+    {
+      "at": 16988,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 16988,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 16988,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 17092,
+      "kind": "media.encrypted",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 17093,
+      "kind": "eme.createSession"
+    },
+    {
+      "at": 17101,
+      "kind": "eme.message",
+      "type": "license-request"
+    },
+    {
+      "at": 17102,
+      "kind": "network.request",
+      "type": 2
+    },
+    {
+      "at": 17102,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 17102,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 17152,
+      "kind": "network.response",
+      "type": 2,
+      "status": 200
+    },
+    {
+      "at": 17159,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 17159,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 17160,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 17273,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 17274,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 17809,
+      "kind": "media.waiting",
+      "time": 0,
+      "readyState": 2,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          0,
+          3.900952380952381
+        ]
+      ]
+    },
+    {
+      "at": 17840,
+      "kind": "media.encrypted",
+      "time": 0,
+      "readyState": 2,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          0,
+          3.900952380952381
+        ]
+      ]
+    },
+    {
+      "at": 17841,
+      "kind": "eme.createSession"
+    },
+    {
+      "at": 17846,
+      "kind": "eme.message",
+      "type": "license-request"
+    },
+    {
+      "at": 17847,
+      "kind": "network.request",
+      "type": 2
+    },
+    {
+      "at": 17898,
+      "kind": "network.response",
+      "type": 2,
+      "status": 200
+    },
+    {
+      "at": 17907,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 17907,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 17907,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 18012,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 18012,
+      "kind": "eme.keystatuseschange",
+      "statuses": [
+        "usable"
+      ]
+    },
+    {
+      "at": 18033,
+      "kind": "media.playing",
+      "time": 0.000002,
+      "readyState": 3,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          0.000002,
+          3.9166666666666665
+        ]
+      ]
+    },
+    {
+      "at": 18033,
+      "kind": "shaka.buffering",
+      "buffering": false
+    },
+    {
+      "at": 28034,
+      "kind": "control.complete",
+      "time": 9.800110605666667,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          0.000002,
+          119.95428771428571
+        ]
+      ]
+    }
+  ],
+  "state": "playback-progress",
+  "fixture": "Tears of Steel (HLS AVC - FairPlay - MultiKey)",
+  "mode": "modern"
+}

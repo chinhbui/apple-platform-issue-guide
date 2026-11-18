@@ -1,0 +1,231 @@
+From 4753b11dfef70863bd1d3a3546636f0afdd22037 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?=C3=81lvaro=20Velad=20Galv=C3=A1n?= <ladvan91@hotmail.com>
+Date: Fri, 13 Nov 2026 21:23:33 +0100
+Subject: [PATCH] fix(net): Fix duplicates bytes from a retry (#10965)
+
+When a low-latency segment request failed mid-body (a stall or a dropped
+connection), NetworkingEngine retried it from the start and the stream
+data callback got the already-delivered bytes again. StreamingEngine
+joined the partial box it kept from the failed attempt to the start of
+the new body, and the append failed with MEDIA_ERR_DECODE.
+
+NetworkingEngine now makes the stream data callback see each byte of the
+response once and in order across retries: a retry requests the same
+range again, the bytes an earlier attempt delivered are skipped, and
+late data from an abandoned attempt is dropped. StreamingEngine,
+SegmentPrefetch and the HTTP plugins are unchanged.
+
+Fixes #10939
+---
+ lib/net/networking_engine.js       |  57 +++++++++++++++-
+ test/net/networking_engine_unit.js | 102 +++++++++++++++++++++++++++++
+ 2 files changed, 156 insertions(+), 3 deletions(-)
+
+diff --git a/lib/net/networking_engine.js b/lib/net/networking_engine.js
+index 19e9f1fb34..4e71990b0b 100644
+--- a/lib/net/networking_engine.js
++++ b/lib/net/networking_engine.js
+@@ -454,9 +454,55 @@ shaka.net.NetworkingEngine = class extends shaka.util.FakeEventTarget {
+       type, request, context, numBytesRemainingObj, originalHeaders) {
+     const backoff = new shaka.net.Backoff(
+         request.retryParameters, /* autoReset= */ false);
++    const streamDataCallbackForAttempt = request.streamDataCallback ?
++        shaka.net.NetworkingEngine.deduplicateStreamData_(
++            request, request.streamDataCallback) :
++        null;
+     return this.send_(
+         type, request, context, backoff, /* lastError= */ null,
+-        numBytesRemainingObj, originalHeaders);
++        numBytesRemainingObj, originalHeaders, streamDataCallbackForAttempt);
++  }
++
++  /**
++   * Makes a stream data callback see each byte of the response once and in
++   * order, even when the request is retried after part of the body was
++   * streamed.  A retry requests the same range again, and the bytes that an
++   * earlier attempt already delivered are skipped.  Otherwise the callback
++   * would get them twice, and a partial box it kept from the failed attempt
++   * would be joined to the start of the new body.
++   *
++   * @param {shaka.extern.Request} request
++   * @param {function(BufferSource):!Promise} streamDataCallback
++   * @return {function():function(BufferSource):!Promise} Gives the callback
++   *   for the current attempt.
++   * @private
++   */
++  static deduplicateStreamData_(request, streamDataCallback) {
++    // Bytes delivered to the callback, across all attempts.
++    let delivered = 0;
++    return () => {
++      const attempt = request.attempt;
++      // Bytes received in this attempt.
++      let received = 0;
++      return (data) => {
++        if (request.attempt != attempt) {
++          // A late chunk from an attempt that was already given up.
++          return Promise.resolve();
++        }
++        const start = received;
++        received += data.byteLength;
++        if (received <= delivered) {
++          // An earlier attempt already delivered these bytes.
++          return Promise.resolve();
++        }
++        let chunk = data;
++        if (start < delivered) {
++          chunk = shaka.util.BufferUtils.toUint8(data, delivered - start);
++        }
++        delivered = received;
++        return streamDataCallback(chunk);
++      };
++    };
+   }
+ 
+   /**
+@@ -470,18 +516,23 @@ shaka.net.NetworkingEngine = class extends shaka.util.FakeEventTarget {
+    * @param {shaka.net.NetworkingEngine.NumBytesRemainingClass
+    *        } numBytesRemainingObj
+    * @param {!Object<string, string>} originalHeaders
++   * @param {?function():function(BufferSource):!Promise
++   *        } streamDataCallbackForAttempt
+    * @return {!shaka.extern.IAbortableOperation.<
+    *               shaka.net.NetworkingEngine.ResponseAndGotProgress_>}
+    * @private
+    */
+   send_(type, request, context, backoff, lastError, numBytesRemainingObj,
+-      originalHeaders) {
++      originalHeaders, streamDataCallbackForAttempt) {
+     goog.asserts.assert(this.config_, 'Config must not be null!');
+ 
+     const index = request.attempt % request.uris.length;
+     // Request filters can add origin-specific headers. Reset them before each
+     // retry so headers from one URI are not reused for another URI.
+     request.headers = shaka.util.ObjectUtils.cloneObject(originalHeaders);
++    if (streamDataCallbackForAttempt) {
++      request.streamDataCallback = streamDataCallbackForAttempt();
++    }
+     const filterRequestOperation = this.filterRequest_(type, request, context);
+     const requestFilterStartTimeMs = Date.now();
+     let requestFilterTimeMs = 0;
+@@ -715,7 +766,7 @@ shaka.net.NetworkingEngine = class extends shaka.util.FakeEventTarget {
+           ++request.attempt;
+           return this.send_(
+               type, request, context, backoff, error, numBytesRemainingObj,
+-              originalHeaders);
++              originalHeaders, streamDataCallbackForAttempt);
+         }
+       }
+ 
+diff --git a/test/net/networking_engine_unit.js b/test/net/networking_engine_unit.js
+index 2e38a252c9..3d631ea594 100644
+--- a/test/net/networking_engine_unit.js
++++ b/test/net/networking_engine_unit.js
+@@ -97,6 +97,108 @@ describe('NetworkingEngine', /** @suppress {accessControls} */ () => {
+       expect(request.attempt).toBe(1);
+     });
+ 
++    describe('with a stream data callback', () => {
++      const retryParameters = {
++        maxAttempts: 3,
++        baseDelay: 0,
++        backoffFactor: 0,
++        fuzzFactor: 0,
++        timeout: 0,
++        stallTimeout: 0,
++        connectionTimeout: 0,
++      };
++
++      /** @type {!Array<!Array<number>>} */
++      let received;
++      /** @type {!Array<?function(BufferSource):!Promise>} */
++      let callbacks;
++
++      beforeEach(() => {
++        received = [];
++        callbacks = [];
++      });
++
++      afterEach(() => {
++        shaka.net.NetworkingEngine.unregisterScheme('stream');
++      });
++
++      /**
++       * Registers a scheme whose attempts stream the given chunks, and fail
++       * all but the last one.
++       *
++       * @param {!Array<!Array<!Array<number>>>} attempts
++       */
++      function registerStreamScheme(attempts) {
++        const plugin = jasmine.createSpy('stream scheme').and.callFake(
++            (uri, request) => {
++              const attempt = callbacks.length;
++              callbacks.push(request.streamDataCallback);
++              const promise = (async () => {
++                for (const chunk of attempts[attempt]) {
++                  // eslint-disable-next-line no-await-in-loop
++                  await request.streamDataCallback(new Uint8Array(chunk));
++                }
++                if (attempt < attempts.length - 1) {
++                  throw error;
++                }
++                return createResponse();
++              })();
++              return new shaka.util.AbortableOperation(
++                  promise, () => Promise.resolve());
++            });
++        shaka.net.NetworkingEngine.registerScheme(
++            'stream', Util.spyFunc(plugin));
++      }
++
++      /** @return {!Promise} */
++      async function streamRequest() {
++        const request = createRequest('stream://foo', retryParameters);
++        request.streamDataCallback = (data) => {
++          received.push(Array.from(shaka.util.BufferUtils.toUint8(data)));
++          return Promise.resolve();
++        };
++        await networkingEngine.request(requestType, request).promise;
++      }
++
++      it('does not deliver the same bytes again on retry', async () => {
++        registerStreamScheme([
++          [[0, 1, 2, 3]],
++          [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]],
++        ]);
++        await streamRequest();
++        expect(received).toEqual([[0, 1, 2, 3], [4, 5, 6, 7, 8, 9]]);
++      });
++
++      it('skips delivered bytes across chunk boundaries', async () => {
++        registerStreamScheme([
++          [[0, 1], [2, 3, 4]],
++          [[0, 1, 2], [3, 4, 5], [6]],
++        ]);
++        await streamRequest();
++        expect(received).toEqual([[0, 1], [2, 3, 4], [5], [6]]);
++      });
++
++      it('keeps the delivered bytes across several retries', async () => {
++        registerStreamScheme([
++          [[0, 1, 2]],
++          [[0], [1]],
++          [[0, 1, 2, 3, 4]],
++        ]);
++        await streamRequest();
++        expect(received).toEqual([[0, 1, 2], [3, 4]]);
++      });
++
++      it('ignores late data from a failed attempt', async () => {
++        registerStreamScheme([
++          [[0, 1]],
++          [[0, 1, 2, 3]],
++        ]);
++        await streamRequest();
++        await callbacks[0](new Uint8Array([2, 3]));
++        expect(received).toEqual([[0, 1], [2, 3]]);
++      });
++    });
++
+     it('will retry twice', async () => {
+       const request = createRequest('reject://foo', {
+         maxAttempts: 3,

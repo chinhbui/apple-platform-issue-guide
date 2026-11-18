@@ -1,0 +1,6 @@
+const assert=require("node:assert/strict");require("./diagnostics.js");
+const requests=[],responses=[];
+const engine={registerRequestFilter:f=>requests.push(f),registerResponseFilter:f=>responses.push(f),unregisterRequestFilter:f=>requests.splice(requests.indexOf(f),1),unregisterResponseFilter:f=>responses.splice(responses.indexOf(f),1)};
+const player=new EventTarget();player.getNetworkingEngine=()=>engine;
+const video=new EventTarget();Object.assign(video,{currentTime:1,paused:false,seeking:false,readyState:4,networkState:2,currentSrc:"https://secret.invalid/stream?token=SECRET",buffered:{length:0}});
+const d=installShakaDiagnostics(player,video);video.dispatchEvent(new Event("waitingforkey"));requests[0](2,{body:"SECRET",uris:[video.currentSrc]});responses[0](2,{status:200,data:"SECRET"});const e=new Event("buffering");e.buffering=true;player.dispatchEvent(e);d.stop();const before=d.rows.length;video.dispatchEvent(new Event("playing"));d.stop();assert.equal(d.rows.length,before);assert.equal(requests.length,0);assert.equal(responses.length,0);assert(d.rows.some(r=>r.kind==="shaka.buffering"&&r.buffering));assert(!JSON.stringify(d.rows).includes("SECRET"));assert(!JSON.stringify(d.rows).includes("secret.invalid"));console.log("PASS collector records media/buffering/network types; no URL or payload; stop removes hooks and is idempotent");

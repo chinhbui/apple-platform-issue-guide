@@ -1,0 +1,159 @@
+Running tests on: ChromeHeadless
+Chrome Headless 158.0.0.0 (macOS 10.15.7) DUMP: [36m'User agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36'[39m
+
+Chrome Headless 158.0.0.0 (macOS 10.15.7) DUMP: [36m'Platform support: {
+  "manifest": {
+    "application/dash+xml": true,
+    "video/vnd.mpeg.dash.mpd": true,
+    "application/x-mpegurl": true,
+    "application/vnd.apple.mpegurl": true,
+    "audio/x-mpegurl": true,
+    "video/x-matroska": true,
+    "video/matroska": true,
+    "audio/x-matroska": true,
+    "audio/matroska": true,
+    "application/msf": true,
+    "application/x-offline-manifest": true,
+    "application/x-test-manifest": true
+  },
+  "media": {
+    "video/mp4; codecs=\"avc1.42E01E\"": true,
+    "video/mp4": true,
+    "video/mp4; codecs=\"avc3.42E01E\"": true,
+    "video/mp4; codecs=\"hev1.1.6.L93.90\"": false,
+    "video/mp4; codecs=\"hvc1.1.6.L93.90\"": false,
+    "video/mp4; codecs=\"hev1.2.4.L153.B0\"; eotf=\"smpte2084\"": false,
+    "video/mp4; codecs=\"hvc1.2.4.L153.B0\"; eotf=\"smpte2084\"": false,
+    "video/mp4; codecs=\"hvc1.2.20000000.L153.B0\"": false,
+    "video/mp4; codecs=\"hvc1.2.4.L120.b0\"": false,
+    "video/mp4; codecs=\"hvc1.2.4.L123.b0\"": false,
+    "video/mp4; codecs=\"vp9\"": false,
+    "video/mp4; codecs=\"vp09.00.10.08\"": true,
+    "video/mp4; codecs=\"av01.0.01M.08\"": true,
+    "video/mp4; codecs=\"av01.0.31M.10.0.111.09.16.09.0\"": true,
+    "video/mp4; codecs=\"av01.0.31M.10.0.112.09.18.09.0\"": true,
+    "video/mp4; codecs=\"dvh1.05.01\"": false,
+    "video/mp4; codecs=\"dvh1.08.01\"": false,
+    "video/mp4; codecs=\"dav1.10.01\"": false,
+    "video/mp4; codecs=\"dvh1.20.01\"": false,
+    "audio/mp4; codecs=\"mp4a.40.2\"": true,
+    "audio/mp4": true,
+    "audio/mp4; codecs=\"ac-3\"": false,
+    "audio/mp4; codecs=\"ec-3\"": false,
+    "audio/mp4; codecs=\"ac-4.02.01.03\"": false,
+    "audio/mp4; codecs=\"opus\"": true,
+    "audio/mp4; codecs=\"flac\"": true,
+    "audio/mp4; codecs=\"mp3\"": false,
+    "audio/mp4; codecs=\"mp4a.6B\"": false,
+    "audio/mp4; codecs=\"mp4a.69\"": false,
+    "audio/mp4; codecs=\"dtsc\"": false,
+    "audio/mp4; codecs=\"dtse\"": false,
+    "audio/mp4; codecs=\"dtsx\"": false,
+    "audio/mp4; codecs=\"apac.31.00\"": false,
+    "audio/mp4; codecs=\"iamf.000.000.Opus\"": true,
+    "audio/mp4; codecs=\"iamf.000.000.mp4a.40.2\"": true,
+    "audio/mp4; codecs=\"iamf.000.000.fLaC\"": true,
+    "audio/mp4; codecs=\"iamf.000.000.ipcm\"": true,
+    "video/webm; codecs=\"vp8\"": true,
+    "video/webm": true,
+    "video/webm; codecs=\"vp9\"": true,
+    "video/webm; codecs=\"vp09.00.10.08\"": true,
+    "audio/webm; codecs=\"vorbis\"": true,
+    "audio/webm": true,
+    "audio/webm; codecs=\"opus\"": true,
+    "video/mp2t; codecs=\"avc1.42E01E\"": true,
+    "video/mp2t": true,
+    "video/mp2t; codecs=\"avc3.42E01E\"": true,
+    "video/mp2t; codecs=\"hvc1.1.6.L93.90\"": false,
+    "video/mp2t; codecs=\"mp4a.40.2\"": true,
+    "video/mp2t; codecs=\"ac-3\"": false,
+    "video/mp2t; codecs=\"ec-3\"": false,
+    "text/vtt": true,
+    "application/mp4; codecs=\"wvtt\"": true,
+    "application/mp4": true,
+    "application/ttml+xml": true,
+    "application/mp4; codecs=\"stpp\"": true,
+    "audio/aac": true,
+    "audio/ac3": false,
+    "audio/ec3": false,
+    "audio/mpeg": true
+  },
+  "drm": {
+    "org.w3.clearkey": {
+      "persistentState": false,
+      "encryptionSchemes": [
+        "cenc",
+        "cbcs"
+      ],
+      "videoRobustnessLevels": [],
+      "audioRobustnessLevels": [],
+      "minHdcpVersions": [
+        "1.0",
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "2.0",
+        "2.1",
+        "2.2",
+        "2.3"
+      ]
+    },
+    "com.widevine.alpha": {
+      "persistentState": false,
+      "encryptionSchemes": [
+        "cenc",
+        "cbcs"
+      ],
+      "videoRobustnessLevels": [
+        "SW_SECURE_CRYPTO",
+        "SW_SECURE_DECODE"
+      ],
+      "audioRobustnessLevels": [
+        "SW_SECURE_CRYPTO"
+      ],
+      "minHdcpVersions": []
+    },
+    "com.microsoft.playready": null,
+    "com.microsoft.playready.hardware": null,
+    "com.microsoft.playready.recommendation": null,
+    "com.microsoft.playready.recommendation.3000": null,
+    "com.microsoft.playready.recommendation.3000.clearlead": null,
+    "com.chromecast.playready": null,
+    "com.apple.fps.1_0": null,
+    "com.apple.fps": null,
+    "com.huawei.wiseplay": null
+  },
+  "hardwareResolution": {
+    "width": null,
+    "height": null
+  },
+  "offline": true
+}'[39m
+
+Chrome Headless 158.0.0.0 (macOS 10.15.7) DUMP: [36m'Platform support check took 104 ms.'[39m
+
+Chrome Headless 158.0.0.0 (macOS 10.15.7) DUMP: [36m'Device: Chrome v158; Type: DESKTOP'[39m
+
+
+[1A[2KChrome Headless 158.0.0.0 (macOS 10.15.7): Executed 0 of 4809[32m SUCCESS[39m (0 secs / 0 secs) (4809 left)
+[1A[2K[31mChrome Headless 158.0.0.0 (macOS 10.15.7) H265 parseFrame preserves RASL slice type 8 during continuous decoding FAILED[39m
+	Expected $.length = 1 to equal 2.
+	Expected $[1] = undefined to equal 8.
+	Error: Expected $.length = 1 to equal 2.
+	Expected $[1] = undefined to equal 8.
+	    at <Jasmine>
+	    at UserContext.<anonymous> (test/codec/h265_unit.js:62:45)
+	    at <Jasmine>
+Chrome Headless 158.0.0.0 (macOS 10.15.7): Executed 1 of 4809[31m (1 FAILED)[39m (skipped 429) (0 secs / 0.001 secs) (4379 left)
+[1A[2K[31mChrome Headless 158.0.0.0 (macOS 10.15.7) H265 parseFrame preserves RASL slice type 9 during continuous decoding FAILED[39m
+	Expected $.length = 1 to equal 2.
+	Expected $[1] = undefined to equal 9.
+	Error: Expected $.length = 1 to equal 2.
+	Expected $[1] = undefined to equal 9.
+	    at <Jasmine>
+	    at UserContext.<anonymous> (test/codec/h265_unit.js:62:45)
+	    at <Jasmine>
+Chrome Headless 158.0.0.0 (macOS 10.15.7): Executed 2 of 4809[31m (2 FAILED)[39m (skipped 429) (0 secs / 0.001 secs) (4378 left)
+[1A[2KChrome Headless 158.0.0.0 (macOS 10.15.7): Executed 2 of 4809[31m (2 FAILED)[39m (skipped 4807) (0.138 secs / 0.001 secs) (0 left)
+[31mTOTAL: 2 FAILED, 0 SUCCESS[39m

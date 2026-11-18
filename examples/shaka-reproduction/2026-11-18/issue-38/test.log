@@ -1,0 +1,19 @@
+{"file":"source-before/lib/util/stream_utils.js","method":"html5TrackId","line":1501,"end":1506,"sha256":"88bbe3287230b28848539471272a179ba46b0e36ed5cb9711b602676abc6124b"}
+{"file":"source-before/lib/util/stream_utils.js","method":"html5AudioTrackToTrack","line":1572,"end":1612,"sha256":"88bbe3287230b28848539471272a179ba46b0e36ed5cb9711b602676abc6124b"}
+{"file":"source-before/lib/player.js","method":"selectAudioTrack","line":6343,"end":6432,"sha256":"faa8618d9ee5197baa3abd71252094e0f44055e19057ab175c9a6071bde511e1"}
+{"file":"source-before/lib/player.js","method":"switchHtml5Track_","line":8731,"end":8761,"sha256":"faa8618d9ee5197baa3abd71252094e0f44055e19057ab175c9a6071bde511e1"}
+before: FAIL empty native IDs deactivate previous
+before: FAIL missing role permits selection
+before: FAIL same metadata preserves rendition identity
+before: FAIL A B A repeated switches remain exclusive
+before: FAIL recover multiple enabled tracks
+{"file":"source-after/lib/util/stream_utils.js","method":"html5TrackId","line":1501,"end":1506,"sha256":"4f97525118fc9a9a65d0dcd14829915a465d4038a71a64cd5370bcde2640dc19"}
+{"file":"source-after/lib/util/stream_utils.js","method":"html5AudioTrackToTrack","line":1572,"end":1613,"sha256":"4f97525118fc9a9a65d0dcd14829915a465d4038a71a64cd5370bcde2640dc19"}
+{"file":"source-after/lib/player.js","method":"selectAudioTrack","line":6343,"end":6441,"sha256":"6039f84ea5866a0ebc1d9779ff8ee1311a0ed475d02c24333387c2b7145f89b3"}
+{"file":"source-after/lib/player.js","method":"switchHtml5Track_","line":8740,"end":8763,"sha256":"6039f84ea5866a0ebc1d9779ff8ee1311a0ed475d02c24333387c2b7145f89b3"}
+after: PASS empty native IDs deactivate previous
+after: PASS missing role permits selection
+after: PASS same metadata preserves rendition identity
+after: PASS A B A repeated switches remain exclusive
+after: PASS recover multiple enabled tracks
+PASS: 5 red / 5 green against actual pinned Shaka methods

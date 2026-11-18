@@ -1,0 +1,83 @@
+{
+  "auditedAt": "2026-11-18T02:25:24.759Z",
+  "coveredOpenIssues": 16,
+  "uniqueUpstreamCases": 15,
+  "localReportLinksChecked": 40,
+  "counts": {
+    "regression_fix_verified": 8,
+    "original_symptom_unreproduced": 5,
+    "workaround_verified": 1,
+    "physical_device_outside_mac_scope": 1,
+    "mitigation_only": 1
+  },
+  "compiledCandidate": {
+    "old3018": true,
+    "fixedAvcFrames": 100,
+    "fixedHevcFrames": 100,
+    "continuousBuffer": [
+      0.08,
+      4.08
+    ],
+    "seekControls": true
+  },
+  "airplayModern6006": 2,
+  "legacyRouteReturned": true,
+  "mseResidualDecodeErrorRetained": true,
+  "originalGoalComplete": false,
+  "remainingOriginalCases": [
+    {
+      "number": 48,
+      "status": "original_symptom_unreproduced",
+      "remaining": [
+        "Need a failing public/original fixture with one required key request missing; current older modern stall occurs after licenses and usable keys."
+      ]
+    },
+    {
+      "number": 46,
+      "status": "original_symptom_unreproduced",
+      "remaining": [
+        "Original live provider/configuration or a captured failing buffering trace needed.",
+        "Generated sliding-window public VOD is not the original live stream."
+      ]
+    },
+    {
+      "number": 44,
+      "status": "physical_device_outside_mac_scope",
+      "remaining": [
+        "Original iPhone/provider failure not reproduced on hardware."
+      ]
+    },
+    {
+      "number": 43,
+      "status": "mitigation_only",
+      "remaining": [
+        "Original signed-CDN410 recovery not reproduced in Safari.",
+        "Helper requires authoritative expiry/fresh URL API and can interrupt playback; it does not intercept native media requests."
+      ]
+    },
+    {
+      "number": 39,
+      "status": "original_symptom_unreproduced",
+      "remaining": [
+        "Parent is extending exact Shaka5.0.4 modern/legacy A/B; new results require interpretation.",
+        "Post-license4.16.6 stall is not the reported pre-license failure; broad DRM early-attach patch remains unverified."
+      ]
+    },
+    {
+      "number": 36,
+      "status": "original_symptom_unreproduced",
+      "remaining": [
+        "Need failing release/debug A-to-B trace to prove first negotiation/MediaKeys divergence.",
+        "A passing public control does not establish the original capability-query race or a timeout fix."
+      ]
+    },
+    {
+      "number": 34,
+      "status": "original_symptom_unreproduced",
+      "remaining": [
+        "Same missing evidence as issue48; do not count as independent reproduction."
+      ]
+    }
+  ],
+  "scope": "Complete the work runnable on Mac; physical iPhone acceptance remains unverified."
+}

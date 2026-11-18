@@ -1,0 +1,232 @@
+[
+  {
+    "name": "Tears of Steel (HLS AVC - FairPlay - SingleKey)",
+    "playlists": [
+      {
+        "role": "master",
+        "status": 200,
+        "bytes": 1703,
+        "sha256": "cf201b79617098fddf57e6c5d640bfe78be0ed0097ca8ed1ccf1829a0eb539f1",
+        "keys": [],
+        "discontinuities": 0,
+        "boundaries": [],
+        "duration": 0
+      },
+      {
+        "role": "audio",
+        "status": 200,
+        "bytes": 5861,
+        "sha256": "f49d086db93c24ee7edee78be476717b0d316b106fcf6d975b45d791c3fb20b3",
+        "keys": [
+          {
+            "method": "SAMPLE-AES",
+            "format": "com.apple.streamingkeydelivery",
+            "uriHash": "dcdb23d402e21a76d93f59a1464cfffc6e012a751f774825d8fe56856fb90a2a"
+          }
+        ],
+        "discontinuities": 0,
+        "boundaries": [],
+        "duration": 734.2100000000031
+      },
+      {
+        "role": "video",
+        "status": 200,
+        "bytes": 8253,
+        "sha256": "d622eea1349b1d338c08afbb341e3f46ae7d4b2a113bf0b81b287627ab936c9c",
+        "keys": [
+          {
+            "method": "SAMPLE-AES",
+            "format": "com.apple.streamingkeydelivery",
+            "uriHash": "dcdb23d402e21a76d93f59a1464cfffc6e012a751f774825d8fe56856fb90a2a"
+          }
+        ],
+        "discontinuities": 0,
+        "boundaries": [],
+        "duration": 734.167
+      }
+    ],
+    "certificate": {
+      "status": 200,
+      "bytes": 1242,
+      "sha256": "b394d4c8c4acb8c8454e423bfb0dbc3f850465caf4e7fa9851dcb130a6cd5556"
+    },
+    "distinctAudioVideoKeys": false
+  },
+  {
+    "name": "Tears of Steel (HLS AVC - FairPlay - MultiKey)",
+    "playlists": [
+      {
+        "role": "master",
+        "status": 200,
+        "bytes": 1703,
+        "sha256": "7faff9567a4a75be13c6c28cab22a479316fd642d7339d3ee1405d99d2e7ee6e",
+        "keys": [],
+        "discontinuities": 0,
+        "boundaries": [],
+        "duration": 0
+      },
+      {
+        "role": "audio",
+        "status": 200,
+        "bytes": 5861,
+        "sha256": "5d374edd21ea7352a0aa7a13dd74ec9cbae363d72663a5ef3fe0d72029038768",
+        "keys": [
+          {
+            "method": "SAMPLE-AES",
+            "format": "com.apple.streamingkeydelivery",
+            "uriHash": "e827e24d6b12e3523a14f6576e23150b6f6143015403bd9b880684182e3ad7e7"
+          }
+        ],
+        "discontinuities": 0,
+        "boundaries": [],
+        "duration": 734.2100000000031
+      },
+      {
+        "role": "video",
+        "status": 200,
+        "bytes": 8253,
+        "sha256": "5f3195cd282042a7c839c6aa66dc7be3fa70a61cc369848b726758129f482cfe",
+        "keys": [
+          {
+            "method": "SAMPLE-AES",
+            "format": "com.apple.streamingkeydelivery",
+            "uriHash": "fbc0ec11704cb50ac1541dce7aee48d07ad4c40f558e2e49cc8d381a688f98fd"
+          }
+        ],
+        "discontinuities": 0,
+        "boundaries": [],
+        "duration": 734.167
+      }
+    ],
+    "certificate": {
+      "status": 200,
+      "bytes": 1242,
+      "sha256": "b394d4c8c4acb8c8454e423bfb0dbc3f850465caf4e7fa9851dcb130a6cd5556"
+    },
+    "distinctAudioVideoKeys": true
+  },
+  {
+    "name": "mixed-fairplay",
+    "playlists": [
+      {
+        "role": "master",
+        "status": 200,
+        "bytes": 312,
+        "sha256": "a7f17d1b3310bd3c95091966f76276487ec25681ad134defe8ccf796a2565399",
+        "keys": [],
+        "discontinuities": 0,
+        "boundaries": [],
+        "duration": 0
+      },
+      {
+        "role": "audio",
+        "status": 200,
+        "bytes": 12710,
+        "sha256": "9033639a8da658dd0917ff30fafc0ebf5c355482f3afb1ed95a855a511dc6a1e",
+        "keys": [
+          {
+            "method": "SAMPLE-AES",
+            "format": "com.apple.streamingkeydelivery",
+            "uriHash": "8eb97c1328b529b287aa112277eb7e2f5251f2bda99648a398fda912703ad06f"
+          },
+          {
+            "method": "NONE",
+            "format": "identity",
+            "uriHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "discontinuities": 1,
+        "boundaries": [
+          120.00500000000004
+        ],
+        "duration": 492.357
+      },
+      {
+        "role": "video",
+        "status": 200,
+        "bytes": 12756,
+        "sha256": "d8f3680da84f1ddd4cdf99fa17b6589d9798054cd398e956f10fcc4ff29bcc27",
+        "keys": [
+          {
+            "method": "SAMPLE-AES",
+            "format": "com.apple.streamingkeydelivery",
+            "uriHash": "8eb97c1328b529b287aa112277eb7e2f5251f2bda99648a398fda912703ad06f"
+          },
+          {
+            "method": "NONE",
+            "format": "identity",
+            "uriHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "discontinuities": 1,
+        "boundaries": [
+          120.001
+        ],
+        "duration": 492.334
+      }
+    ],
+    "certificate": {
+      "status": 200,
+      "bytes": 1228,
+      "sha256": "31608a23165c8921af965fdb3c6cc163c3440e7c1afa8e3863b54ecac53e0f91"
+    },
+    "distinctAudioVideoKeys": false
+  },
+  {
+    "name": "fairplay-mixed",
+    "playlists": [
+      {
+        "role": "master",
+        "status": 200,
+        "bytes": 328,
+        "sha256": "9d50e2ab5d64594b2f947f984606980fce91fae9505ffbf1a84a93c64e59c833",
+        "keys": [],
+        "discontinuities": 0,
+        "boundaries": [],
+        "duration": 0
+      },
+      {
+        "role": "audio",
+        "status": 200,
+        "bytes": 12687,
+        "sha256": "fc457cb3f9cd96ed716100df815b9b94a0c7e5e356f6a4142adb9add56ca30e3",
+        "keys": [
+          {
+            "method": "SAMPLE-AES",
+            "format": "com.apple.streamingkeydelivery",
+            "uriHash": "8eb97c1328b529b287aa112277eb7e2f5251f2bda99648a398fda912703ad06f"
+          }
+        ],
+        "discontinuities": 1,
+        "boundaries": [
+          372.35200000000003
+        ],
+        "duration": 492.3570000000002
+      },
+      {
+        "role": "video",
+        "status": 200,
+        "bytes": 12733,
+        "sha256": "570adaee108449b47d48f5f45e9f9e825e78931ae95f8de7847323d2da49d718",
+        "keys": [
+          {
+            "method": "SAMPLE-AES",
+            "format": "com.apple.streamingkeydelivery",
+            "uriHash": "8eb97c1328b529b287aa112277eb7e2f5251f2bda99648a398fda912703ad06f"
+          }
+        ],
+        "discontinuities": 1,
+        "boundaries": [
+          372.333
+        ],
+        "duration": 492.33399999999995
+      }
+    ],
+    "certificate": {
+      "status": 200,
+      "bytes": 1228,
+      "sha256": "31608a23165c8921af965fdb3c6cc163c3440e7c1afa8e3863b54ecac53e0f91"
+    },
+    "distinctAudioVideoKeys": false
+  }
+]

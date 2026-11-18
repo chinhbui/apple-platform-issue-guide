@@ -1,0 +1,836 @@
+{
+  "run": "airplay-41611-legacy-handoff",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.3.1 Safari/605.1.15",
+  "version": "v4.16.11",
+  "rows": [
+    {
+      "at": 315,
+      "kind": "airplay.availability",
+      "availability": "not-available"
+    },
+    {
+      "at": 428,
+      "kind": "airplay.availability",
+      "availability": "available"
+    },
+    {
+      "at": 5864,
+      "kind": "load.start"
+    },
+    {
+      "at": 5867,
+      "kind": "shaka.buffering",
+      "buffering": true
+    },
+    {
+      "at": 5870,
+      "kind": "network.request",
+      "type": 5
+    },
+    {
+      "at": 5872,
+      "kind": "network.response",
+      "type": 5,
+      "status": 200
+    },
+    {
+      "at": 5873,
+      "kind": "shaka.buffering",
+      "buffering": true
+    },
+    {
+      "at": 6599,
+      "kind": "media.loadedmetadata",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "wireless": false,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 6780,
+      "kind": "media.encrypted",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "wireless": false,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 6783,
+      "kind": "media.waitingforkey",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "wireless": false,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 6798,
+      "kind": "network.request",
+      "type": 2
+    },
+    {
+      "at": 7017,
+      "kind": "network.response",
+      "type": 2,
+      "status": 200
+    },
+    {
+      "at": 7101,
+      "kind": "load.complete",
+      "time": 0,
+      "readyState": 1,
+      "paused": true,
+      "error": null,
+      "wireless": false,
+      "source": "url",
+      "buffered": [],
+      "live": false
+    },
+    {
+      "at": 7107,
+      "kind": "media.waiting",
+      "time": 0,
+      "readyState": 1,
+      "paused": false,
+      "error": null,
+      "wireless": false,
+      "source": "url",
+      "buffered": []
+    },
+    {
+      "at": 7114,
+      "kind": "airplay.availability",
+      "availability": "available"
+    },
+    {
+      "at": 7529,
+      "kind": "media.playing",
+      "time": 0.000002,
+      "readyState": 3,
+      "paused": false,
+      "error": null,
+      "wireless": false,
+      "source": "url",
+      "buffered": [
+        [
+          0.41649773242630383,
+          4
+        ]
+      ]
+    },
+    {
+      "at": 7529,
+      "kind": "shaka.buffering",
+      "buffering": false
+    },
+    {
+      "at": 8531,
+      "kind": "sample",
+      "time": 0.7277863366661742,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": false,
+      "source": "url",
+      "buffered": [
+        [
+          0.41649773242630383,
+          4
+        ]
+      ]
+    },
+    {
+      "at": 9532,
+      "kind": "sample",
+      "time": 1.7284280859998664,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": false,
+      "source": "url",
+      "buffered": [
+        [
+          0.41649773242630383,
+          27.916666666666668
+        ]
+      ]
+    },
+    {
+      "at": 10532,
+      "kind": "sample",
+      "time": 2.7291079610004947,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": false,
+      "source": "url",
+      "buffered": [
+        [
+          0.41649773242630383,
+          27.916666666666668
+        ]
+      ]
+    },
+    {
+      "at": 11532,
+      "kind": "sample",
+      "time": 3.7291853783330215,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": false,
+      "source": "url",
+      "buffered": [
+        [
+          0.41649773242630383,
+          67.70792630385488
+        ]
+      ]
+    },
+    {
+      "at": 12530,
+      "kind": "control.complete",
+      "time": 4.726532502999835,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": false,
+      "source": "url",
+      "buffered": [
+        [
+          0.41649773242630383,
+          67.70792630385488
+        ]
+      ],
+      "progress": 4.726573919666648
+    },
+    {
+      "at": 30425,
+      "kind": "media.stalled",
+      "time": 22.621656710667033,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": false,
+      "source": "url",
+      "buffered": [
+        [
+          0.41649773242630383,
+          231.54792630385487
+        ]
+      ]
+    },
+    {
+      "at": 48057,
+      "kind": "airplay.picker"
+    },
+    {
+      "at": 53973,
+      "kind": "airplay.wireless",
+      "wireless": true,
+      "time": 46.169779627333654,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          0.41649773242630383,
+          231.54792630385487
+        ]
+      ]
+    },
+    {
+      "at": 53974,
+      "kind": "airplay.availability",
+      "availability": "available"
+    },
+    {
+      "at": 54975,
+      "kind": "airplay.sample",
+      "time": 47.17150787079193,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          0.41649773242630383,
+          231.54792630385487
+        ]
+      ]
+    },
+    {
+      "at": 55710,
+      "kind": "media.encrypted",
+      "time": 47.90681816245872,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          0.41649773242630383,
+          231.54792630385487
+        ]
+      ]
+    },
+    {
+      "at": 55712,
+      "kind": "media.encrypted",
+      "time": 47.90858441245912,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          0.41649773242630383,
+          231.54792630385487
+        ]
+      ]
+    },
+    {
+      "at": 56437,
+      "kind": "network.request",
+      "type": 2
+    },
+    {
+      "at": 56441,
+      "kind": "airplay.sample",
+      "time": 48.63748703745917,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          0.41649773242630383,
+          231.54792630385487
+        ]
+      ]
+    },
+    {
+      "at": 56641,
+      "kind": "network.response",
+      "type": 2,
+      "status": 200
+    },
+    {
+      "at": 57437,
+      "kind": "airplay.sample",
+      "time": 49.63433224579224,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          0.41649773242630383,
+          231.54792630385487
+        ]
+      ]
+    },
+    {
+      "at": 58438,
+      "kind": "airplay.sample",
+      "time": 50.63485803745864,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          0.41649773242630383,
+          231.54792630385487
+        ]
+      ]
+    },
+    {
+      "at": 59438,
+      "kind": "airplay.sample",
+      "time": 51.63522212079245,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          0.41649773242630383,
+          231.54792630385487
+        ]
+      ]
+    },
+    {
+      "at": 60439,
+      "kind": "airplay.sample",
+      "time": 52.635596245792684,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          0.41649773242630383,
+          231.54792630385487
+        ]
+      ]
+    },
+    {
+      "at": 61439,
+      "kind": "airplay.sample",
+      "time": 53.635639620791906,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          0.41649773242630383,
+          231.54792630385487
+        ]
+      ]
+    },
+    {
+      "at": 62439,
+      "kind": "airplay.sample",
+      "time": 54.636308245792705,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          0.41649773242630383,
+          231.54792630385487
+        ]
+      ]
+    },
+    {
+      "at": 63440,
+      "kind": "airplay.sample",
+      "time": 55.63666249579258,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          0.41649773242630383,
+          231.54792630385487
+        ]
+      ]
+    },
+    {
+      "at": 64441,
+      "kind": "airplay.sample",
+      "time": 56.40579099579266,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          0.41649773242630383,
+          231.54792630385487
+        ]
+      ]
+    },
+    {
+      "at": 65442,
+      "kind": "airplay.sample",
+      "time": 56.40579099579266,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          0.41649773242630383,
+          231.54792630385487
+        ]
+      ]
+    },
+    {
+      "at": 66442,
+      "kind": "airplay.sample",
+      "time": 56.40579099579266,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          55.916666667
+        ]
+      ]
+    },
+    {
+      "at": 67443,
+      "kind": "airplay.sample",
+      "time": 56.40579099579266,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          55.916666667
+        ]
+      ]
+    },
+    {
+      "at": 68443,
+      "kind": "airplay.sample",
+      "time": 56.40579099579266,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          67.958333333
+        ]
+      ]
+    },
+    {
+      "at": 69444,
+      "kind": "airplay.sample",
+      "time": 56.40579099579266,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          67.958333333
+        ]
+      ]
+    },
+    {
+      "at": 70444,
+      "kind": "airplay.sample",
+      "time": 56.40579099579266,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          71.957177551
+        ]
+      ]
+    },
+    {
+      "at": 71445,
+      "kind": "airplay.sample",
+      "time": 56.40579099579266,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          71.957177551
+        ]
+      ]
+    },
+    {
+      "at": 72446,
+      "kind": "airplay.sample",
+      "time": 56.40579099579266,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          75.974230839
+        ]
+      ]
+    },
+    {
+      "at": 73447,
+      "kind": "airplay.sample",
+      "time": 56.40579099579266,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          75.974230839
+        ]
+      ]
+    },
+    {
+      "at": 74448,
+      "kind": "airplay.sample",
+      "time": 56.40579099579266,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          79.96806644
+        ]
+      ]
+    },
+    {
+      "at": 75449,
+      "kind": "airplay.sample",
+      "time": 57.03673665100003,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          79.96806644
+        ]
+      ]
+    },
+    {
+      "at": 75892,
+      "kind": "media.stalled",
+      "time": 57.47952323433375,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          79.96806644
+        ]
+      ]
+    },
+    {
+      "at": 76449,
+      "kind": "airplay.sample",
+      "time": 58.03110963333338,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          79.96806644
+        ]
+      ]
+    },
+    {
+      "at": 77450,
+      "kind": "airplay.sample",
+      "time": 59.04023985766618,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          79.96806644
+        ]
+      ]
+    },
+    {
+      "at": 78450,
+      "kind": "airplay.sample",
+      "time": 60.029675035666415,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          86
+        ]
+      ]
+    },
+    {
+      "at": 79451,
+      "kind": "airplay.sample",
+      "time": 61.03858458266623,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          86
+        ]
+      ]
+    },
+    {
+      "at": 80451,
+      "kind": "airplay.sample",
+      "time": 62.03671080799956,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          90
+        ]
+      ]
+    },
+    {
+      "at": 81451,
+      "kind": "airplay.sample",
+      "time": 63.03539012733306,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          90
+        ]
+      ]
+    },
+    {
+      "at": 82452,
+      "kind": "airplay.sample",
+      "time": 64.03584895799982,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          90.916666667
+        ]
+      ]
+    },
+    {
+      "at": 83452,
+      "kind": "airplay.sample",
+      "time": 65.0052098043335,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          90.916666667
+        ]
+      ]
+    },
+    {
+      "at": 84452,
+      "kind": "airplay.sample",
+      "time": 66.04545805033348,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          91.958333333
+        ]
+      ]
+    },
+    {
+      "at": 84453,
+      "kind": "airplay.complete",
+      "time": 66.04614730033308,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "wireless": true,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          91.958333333
+        ]
+      ],
+      "progress": 19.875881464667017
+    },
+    {
+      "at": 101141,
+      "kind": "airplay.picker"
+    },
+    {
+      "at": 120446,
+      "kind": "airplay.wireless",
+      "wireless": false,
+      "time": 102.03493555733347,
+      "readyState": 4,
+      "paused": false,
+      "error": null,
+      "source": "url",
+      "buffered": [
+        [
+          46.008590794,
+          155.208333333
+        ]
+      ]
+    }
+  ],
+  "state": "airplay-progress",
+  "fixture": "Tears of Steel (HLS AVC - FairPlay - SingleKey)",
+  "mode": "legacy"
+}

@@ -1,0 +1,160 @@
+{
+  "reviewedAt": "2026-11-18T15:51:09.521Z",
+  "runs": [
+    {
+      "run": "mixed-410-modern",
+      "rawState": "no-progress",
+      "reviewedVerdict": "reproduced_3016",
+      "licenseResponses": 1,
+      "errors": [
+        {
+          "at": 12998,
+          "kind": "media.error",
+          "code": 3
+        },
+        {
+          "at": 12998,
+          "kind": "shaka.error",
+          "code": 3016
+        },
+        {
+          "at": 13813,
+          "kind": "shaka.error",
+          "code": 3014
+        },
+        {
+          "at": 17762,
+          "kind": "media.error",
+          "code": 3
+        },
+        {
+          "at": 17762,
+          "kind": "shaka.error",
+          "code": 3016
+        },
+        {
+          "at": 18085,
+          "kind": "shaka.error",
+          "code": 3015
+        },
+        {
+          "at": 18526,
+          "kind": "shaka.error",
+          "code": 3014
+        }
+      ]
+    },
+    {
+      "run": "mixed-512-modern",
+      "rawState": "playback-progress",
+      "reviewedVerdict": "short_encrypted_to_clear_control_pass",
+      "licenseResponses": 1,
+      "errors": []
+    },
+    {
+      "run": "clear-encrypted-512-long",
+      "rawState": "playback-progress",
+      "reviewedVerdict": "decode_error_recovered_not_clean_pass",
+      "licenseResponses": 1,
+      "errors": [
+        {
+          "at": 29331,
+          "kind": "media.error",
+          "code": 3
+        }
+      ]
+    },
+    {
+      "run": "clear-encrypted-512-native-legacy",
+      "rawState": "playback-progress",
+      "reviewedVerdict": "native_legacy_boundary_control_pass_with_startup_delay",
+      "licenseResponses": 1,
+      "errors": []
+    },
+    {
+      "run": "multikey-4166-legacy-30",
+      "rawState": "playback-progress",
+      "reviewedVerdict": "thirty_legacy_load_play_cycles_pass",
+      "licenseResponses": 90,
+      "errors": []
+    },
+    {
+      "run": "multikey-4166-30",
+      "rawState": "stalled-play-promise",
+      "reviewedVerdict": "one_modern_trial_stalled_after_licenses",
+      "licenseResponses": 2,
+      "errors": []
+    },
+    {
+      "run": "multikey-504-modern",
+      "rawState": "failed",
+      "reviewedVerdict": "related_public_multikey_3016_one_license_observed",
+      "licenseResponses": 1,
+      "errors": [
+        {
+          "at": 10354,
+          "kind": "media.error",
+          "code": 3
+        },
+        {
+          "at": 10355,
+          "kind": "shaka.error",
+          "code": 3016
+        }
+      ]
+    },
+    {
+      "run": "multikey-504-legacy",
+      "rawState": "playback-progress",
+      "reviewedVerdict": "same_version_legacy_control_pass",
+      "licenseResponses": 3,
+      "errors": []
+    },
+    {
+      "run": "airplay-41611-modern-handoff",
+      "rawState": "airplay-progress",
+      "reviewedVerdict": "failed_6006_despite_advancing_clock",
+      "licenseResponses": 1,
+      "errors": [
+        {
+          "at": 24226,
+          "kind": "shaka.error",
+          "code": 6006
+        },
+        {
+          "at": 44316,
+          "kind": "shaka.error",
+          "code": 6006
+        }
+      ]
+    },
+    {
+      "run": "airplay-41611-legacy-handoff",
+      "rawState": "airplay-progress",
+      "reviewedVerdict": "legacy_handoff_workaround_pass_with_delay",
+      "licenseResponses": 2,
+      "errors": []
+    },
+    {
+      "run": "live-510-native",
+      "rawState": "playback-progress",
+      "reviewedVerdict": "generated_live_native_control_pass",
+      "licenseResponses": 1,
+      "errors": []
+    },
+    {
+      "run": "live-510-mse",
+      "rawState": "failed",
+      "reviewedVerdict": "forced_mse_encrypted_ts_unsupported",
+      "licenseResponses": 0,
+      "errors": []
+    },
+    {
+      "run": "second-title-414-legacy",
+      "rawState": "playback-progress",
+      "reviewedVerdict": "public_second_title_control_pass",
+      "licenseResponses": 4,
+      "errors": []
+    }
+  ]
+}

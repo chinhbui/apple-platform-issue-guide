@@ -1,0 +1,41 @@
+{
+  "baseCommit": "ed8e14db624bea92239f46ec24fa319149e20699",
+  "patchSha256": "7f59f08763635ad1b9eb197aa25dd4fd925359527dc6b8c748a4ad19c000998b",
+  "bundle": {
+    "path": "private-source/dist/shaka-player.hevc-continuity.js",
+    "sha256": "a39f34a1186f0ad176b8257461c7d71021536b442e7d231f6c105f22bcea79e9"
+  },
+  "workerSha256": "adceffbca9feef5541b64536c1750f0342bf40548bfb436d3f36f8f19399e941",
+  "source": [
+    {
+      "file": "lib/codec/h265.js",
+      "sha256": "a17445ce6a0153a3f80bdc7a01e45f875e1df0711e2cb9d9f91061f36823a2ef"
+    },
+    {
+      "file": "lib/util/ts_parser.js",
+      "sha256": "6a3e9c56ce230a51ebcd3e31629cdea94341bc6a675589dc1700008e462bb001"
+    },
+    {
+      "file": "lib/media/media_source_engine.js",
+      "sha256": "178f6308cc866adda87cc49177061cd66a11ed54bed0a30f73f2d9d8b0d60da3"
+    },
+    {
+      "file": "test/codec/h265_unit.js",
+      "sha256": "425e660809daa45e287cd5abdb28f0f9452f66be651103728cafd4b2ec7c495b"
+    },
+    {
+      "file": "test/media/media_source_engine_unit.js",
+      "sha256": "426c6a85f18c12bceb14e18cd32a46acdd465071193330a291fde50eae4cb452"
+    }
+  ],
+  "verified": {
+    "old3018": true,
+    "fixedAvcFrames": 100,
+    "fixedHevcFrames": 100,
+    "continuousBuffer": [
+      0.08,
+      4.08
+    ],
+    "seekControls": true
+  }
+}

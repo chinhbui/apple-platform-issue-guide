@@ -1,0 +1,1 @@
+PASS collector records media/buffering/network types; no URL or payload; stop removes hooks and is idempotent
