@@ -207,3 +207,45 @@ If root cause is not experimentally established, label it ROOT CAUSE UNVERIFIED.
 ## Current status
 
 This is a research draft on a separate branch. It is not merged into the default branch and is not represented as a published Apple platform finding.
+
+## Verification update — 13 December 2026
+
+### Current upstream status
+
+Re-fetched the issue through GitHub on 13 December 2026:
+
+- #8194 remains **OPEN**; no close timestamp is present.
+- The issue still has three comments. The maintainer's latest response asks for a hosted reproduction and says the false-gap classification should be fixed first.
+- The reporter supplied the hosted six-second synthetic sample on 8 December, including the `elst media_time = 2048` setup and a stable/dev version comparison.
+- The only matching resolving PR found for #8194 is [#8195](https://github.com/video-dev/hls.js/pull/8195). It is **CLOSED and NOT MERGED**. No accepted or merged resolving PR was found.
+- The issue's GitHub Development section shows no linked branches or pull requests.
+- A fresh repository search for the issue number, `BUFFER_EOS`, `edit list`, `elst`, and AAC priming did not surface a separate accepted resolution or duplicate.
+
+### Workaround qualification
+
+One other reporter said a local build containing the #8195 change fixed a related short, silent trailing-video-segment reproduction. This is useful corroborating evidence for the end-of-stream symptom, but it does not establish a complete workaround for the primary AAC edit-list false-gap reproduction.
+
+The #8195 approach changes end-of-stream eligibility while leaving the final fragment incorrectly classified as a gap. The maintainer explicitly requested fixing the false gap first. Therefore, the primary defect remains eligible under the strict gate: the limited local patch is not treated as a complete resolution of the false-gap defect.
+
+### Scope and evidence correction
+
+The current report remains an **hls.js + MSE** defect, not a demonstrated native AVPlayer defect. The primary AAC edit-list reproduction was reported in Chromium MSE. The second reporter's broader cross-browser result concerns a related short trailing video-only segment and should not be conflated with the exact AAC priming reproduction.
+
+### New evidence still required
+
+The reporter's sample is hosted and described, but this investigation has not downloaded or executed it. Next work must capture, in one synchronized run:
+
+- parsed fragment `startPTS` / `endPTS`;
+- raw `elst`, `tfdt`, `trun`, and AAC sample durations;
+- `SourceBuffer.buffered` immediately after each append;
+- `FragmentTracker` state and `frag.gap`;
+- `endListFragments` / `isEndListAppended('audio')`;
+- audio/video `BUFFER_EOS`, `MediaSource.readyState`, and media-element `ended`.
+
+Do not claim independent reproduction until those artifacts are captured.
+
+### Apple documentation relevance
+
+Apple's [Preparing Audio for HTTP Live Streaming](https://developer.apple.com/documentation/http-live-streaming/preparing-audio-for-http-live-streaming) explains AAC encoder priming and the need to account for it when preparing synchronized HLS audio. This is authoritative background for why priming exists; it does **not** document or confirm the hls.js/MSE false-gap behavior.
+
+**Status as of 13 December 2026:** upstream eligibility remains verified; technical mechanism is supported by reporter traces and pinned hls.js source; independent execution and native AVPlayer applicability remain unverified. Article remains a draft on this branch and is not published or merged.
