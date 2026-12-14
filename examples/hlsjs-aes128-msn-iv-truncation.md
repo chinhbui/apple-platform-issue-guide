@@ -58,6 +58,10 @@ PR #8193 proposes arithmetic byte extraction using division/remainder and adds t
 
 Precision caveat: JavaScript Number represents integers exactly only through Number.MAX_SAFE_INTEGER (2^53 - 1). RFC 8216's MSN field is wider. Do not claim that an arithmetic fix using Number supports the entire 64-bit RFC range. Preserving MSN as BigInt/string through parsing may be required for full-range correctness.
 
+## Pinned source audit
+
+The affected file was fetched from hls.js commit `c4637e53bb` at `src/loader/level-key.ts` (blob SHA `0302660e7e4ea43310cdf5ddbfc2b550358a1678`). The inspected `createInitializationVector(segmentNumber: number)` creates a 16-byte array and writes only indices 12–15 using `(segmentNumber >> (8 * (15 - i))) & 0xff`. The same file shows `getDecryptData` calls this helper for full-segment encryption when the key has no IV. This independently confirms the source expression and call path at that pinned commit; it does not independently run the reporter's test.
+
 ## Evidence grade
 
 - Specification-confirmed: RFC 8216 defines implicit AES-128 IV construction.
