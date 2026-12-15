@@ -94,6 +94,25 @@ The affected file was fetched from hls.js commit `c4637e53bb` at `src/loader/lev
 
 > When a protocol field is wider than the language's bitwise integer width, serialize it with explicit-width arithmetic and test boundary values across the full parser-to-consumer path.
 
+## Status recheck — 15 December 2026
+
+The issue and proposed fix were re-fetched on 15 December 2026.
+
+| Gate | Current finding |
+|---|---|
+| #8185 issue | OPEN; no close timestamp |
+| #8193 resolving PR | OPEN, not merged |
+| PR review | COMMENTED; no approval or maintainer acceptance verified |
+| Complete confirmed workaround | None found |
+| Duplicate/follow-up | #8186 remains a separate explicit-IV-length issue |
+| Eligibility | Still qualifies for investigation |
+
+The PR diff uses arithmetic division/remainder to serialize bytes and adds helper-level tests for 2^32 + 1 and Number.MAX_SAFE_INTEGER. A reviewer specifically notes that the parser reads MEDIA-SEQUENCE with parseInt; values above 2^53 - 1 therefore cannot be represented exactly as a JavaScript Number. The PR's helper-level arithmetic does not, by itself, establish full RFC 64-bit MSN support.
+
+The reviewer also recommends an end-to-end test that parses a playlist containing MEDIA-SEQUENCE:4294967297 and an implicit METHOD=AES-128 IV, then asserts the parsed fragment's decryptdata.iv. That parser-path coverage was not present in the PR diff inspected on 15 December.
+
+No independent execution was performed for this status update. The PR's own test and CI statements remain author-reported.
+
 ## Remaining work
 
 - Re-fetch #8185 and #8193 immediately before publication.
