@@ -46,9 +46,9 @@ Expected:
 
 Reported parser result:
 - `initSegment.byteRange = [24000, 34000]`
-- The media fragment does not receive the intended range.
+- The media fragment also receives the intended range, but the initialization fragment incorrectly retains a duplicate copy of that range.
 
-If consumed as reported, the initialization request can carry a range intended for the media resource. The issue report describes the resulting incorrect Range request.
+If consumed as reported, the initialization request can carry a Range header intended for the media resource, while the media request also uses that range. The bug is unintended range inheritance by the init segment, not a missing range on the media fragment.
 
 ### Case B — GAP before MAP
 
