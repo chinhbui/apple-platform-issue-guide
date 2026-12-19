@@ -9,7 +9,8 @@
 - Issue #8221 is OPEN; last updated 4 December 2026.
 - The issue has zero conversation comments at the check.
 - The report says it supersedes #8220 and notes #7632 as a possibly related symptom.
-- No linked resolving PR or accepted fix is identified in the issue record inspected.
+- A linked resolving PR now exists: #8227. It remains OPEN and unmerged at the 19 December 2026 check.
+- No maintainer approval or accepted resolution is recorded in the fetched PR reviews.
 - No complete confirmed workaround is reported.
 - No authoritative root-cause resolution is present.
 
@@ -150,3 +151,43 @@ Eligibility audit; exact source commit and line references; binary/timestamp evi
 - Related symptom #7632: https://github.com/video-dev/hls.js/issues/7632
 - hls.js v1.7.4 MP4Remuxer: https://github.com/video-dev/hls.js/blob/v1.7.4/src/remux/mp4-remuxer.ts#L758-L769
 - hls.js issues: https://github.com/video-dev/hls.js/issues
+
+
+## Status and review re-check — 19 December 2026
+
+The issue remains OPEN. The earlier eligibility note has been corrected: PR #8227 is explicitly linked and says it resolves #8221. It is **OPEN, not merged**, so it is a proposed fix rather than an accepted/merged resolution under this investigation's gate.
+
+PR #8227:
+https://github.com/video-dev/hls.js/pull/8227
+
+The PR author reports that the 12-segment fixture's A/V start difference falls from 0.000–11.611 s to 0.000–0.016 s after bounding the final video sample duration. The author also reports 1,300/1,300 Chrome Headless unit tests passing, plus lint, type-check, and Prettier checks. These are author-reported results, not independently executed here.
+
+A reviewer identified a potential regression in the video-only branch: integer-rounded `#EXTINF` values can make `chunkMeta.duration` shorter than the actual segment end. The PR author responded by changing the threshold for whole-second `#EXTINF` values to tolerate up to 0.5 s of rounding and added a regression test for the reviewer's 10.0 s versus 10.4 s example. The author then requested another review; the latest fetched PR record still shows OPEN, unmerged, and no subsequent approval.
+
+This review exchange strengthens the evidence that the proposed fix is being exercised against a competing edge case. It does not establish maintainer acceptance or release inclusion.
+
+### Current eligibility decision
+
+| Gate | 19 Dec 2026 result |
+|---|---|
+| Issue #8221 OPEN | Pass |
+| Linked resolving PR #8227 | Exists; OPEN, unmerged |
+| Accepted/approved fix | Not established |
+| Complete workaround | Not reported |
+| Reviewer regression concern | Author added a test and adjustment; no final approval observed |
+| Independent reproduction by this article author | Not performed |
+| Current decision | Retain as an unresolved candidate, subject to re-check |
+
+### New screening exclusion: hls.js #8261
+
+https://github.com/video-dev/hls.js/issues/8261
+
+This newly opened subtitle-playlist recovery report is **not selected**. The reporter demonstrates that setting `ignorePlaylistParsingErrors: true` keeps subtitle playlist reloads and cues arriving in the supplied reproduction. A maintainer also explains that the playlist changes the URI associated with an already-listed media sequence number, which violates the HLS server rules, and suggests deselect/reselect or stop/start loading plus clearing stale subtitle details as recovery options. Given the confirmed reproduction workaround and the invalid playlist sequence mapping, it does not meet the strict selection gate for this run.
+
+### Re-check of #8248
+
+Issue #8248 is excluded. PR #8256 is CLOSED and MERGED on 17 December 2026 and explicitly fixes #8248 by changing QuotaExceededError recovery to avoid evicting the playing segment's IDR.
+
+### Evidence boundary
+
+No new TS binary inspection, ffprobe run, remuxer instrumentation, native AVPlayer test, or independent regression execution was performed on 19 December. The first-divergence explanation remains a reporter-supported hypothesis corroborated by a proposed PR and its author-reported tests, not an independently established root cause.
