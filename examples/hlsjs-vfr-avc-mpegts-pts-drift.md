@@ -191,3 +191,40 @@ Issue #8248 is excluded. PR #8256 is CLOSED and MERGED on 17 December 2026 and e
 ### Evidence boundary
 
 No new TS binary inspection, ffprobe run, remuxer instrumentation, native AVPlayer test, or independent regression execution was performed on 19 December. The first-divergence explanation remains a reporter-supported hypothesis corroborated by a proposed PR and its author-reported tests, not an independently established root cause.
+
+
+## Status re-check — 20 December 2026
+
+The upstream issue and proposed PR were fetched again through GitHub on 20 December 2026.
+
+| Gate | Finding |
+|---|---|
+| Issue #8221 | OPEN; no close timestamp; no issue comments returned |
+| Resolving PR #8227 | OPEN and not merged |
+| PR reviews | Two COMMENTED reviews; no APPROVED review found |
+| Maintainer acceptance | Not established |
+| Complete workaround | None verified |
+| Eligibility | Still qualifies for investigation |
+
+### Review-driven regression discovered in PR #8227
+
+A reviewer identified a video-only case where using integer-rounded `#EXTINF:10` as a hard upper bound could shorten a segment whose actual final sample ends at 10.4 s. With frames at 9.2 s and 9.8 s, the original PR version ended the first segment at 10.0 s and left a 0.4 s gap before the next segment at 10.4 s.
+
+The PR author replied on 12 December that this case was reproduced as a unit test. Commit `4d9131c` changed the whole-second video-only tolerance to 0.5 s; commit `203f51b` added a regression test. The author reported that the new test fails before the change and passes after it, while the existing VFR tests and full unit suite still pass.
+
+This is a valuable adversarial regression case, but the reported test execution is PR-author evidence, not an independent run in this investigation. The latest PR comment retrieved was from 14 December and said the build workflow was waiting for approval (`action_required`). No subsequent maintainer approval or merge was found in the current PR snapshot.
+
+### Other status correction
+
+Issue #8248 (Tizen IDR eviction after QuotaExceededError) is CLOSED. Its resolving PR #8256 is MERGED on 17 December 2026. It must remain excluded from unresolved-issue counts.
+
+Issue #8261 (subtitle playlist media-sequence mismatch) is an invalid-packaging/recovery report. The maintainer states that a media-sequence mismatch is severe and does not expect reliable recovery; suggested client recovery steps require clearing stale subtitle `LevelDetails`. Do not classify this as a clean player-only defect or a confirmed complete workaround without reporter verification.
+
+### Next verification
+
+- Obtain the exact #8221 fixture and record its SHA-256.
+- Inspect TS packet DTS/PTS and final-sample duration independently.
+- Run the 10.0 s versus 10.4 s integer-`EXTINF` regression case.
+- Recheck PR #8227's workflow and review state before publication.
+- Keep native AVPlayer applicability unverified until the identical compliant stream is tested with AVPlayer.
+
